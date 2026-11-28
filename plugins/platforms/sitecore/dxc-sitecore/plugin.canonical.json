@@ -48,6 +48,13 @@
       "description": "Blocks legacy @sitecore-jss, Sitecore.Mvc, and Glass.Mapper patterns in modern SitecoreAI and Content SDK projects."
     }
   ],
+  "agents": [
+    {
+      "name": "sitecore-arch-reviewer",
+      "path": "agents/sitecore-arch-reviewer.md",
+      "description": "Context-quarantined SitecoreAI, XM Cloud, Content SDK 1.x+, OrderCloud B2B, and OneWeb multi-brand architecture reviewer."
+    }
+  ],
   "mcpServers": {
     "sc-developer": {
       "url": "https://edge-platform.sitecorecloud.io/mcp/developer",

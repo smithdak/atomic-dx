@@ -5,30 +5,43 @@ description: "Sitecore OrderCloud headless B2B and B2C commerce: Buyer Groups, P
 
 # Sitecore OrderCloud B2B/B2C Commerce (`sitecore-ordercloud-b2b`)
 
-Architect and validate **Sitecore OrderCloud** headless B2B and B2C commerce flows with strict RBAC security profiles, **Buyer Groups**, **Product Collections**, and reliable **ERP/OMS** event webhooks.
+Architect and validate **Sitecore OrderCloud** headless B2B and B2C commerce flows with strict RBAC security profiles, Fortune 500 **Buyer Groups**, **Cost Centers**, **cXML/OCI PunchOut**, **LTL freight**, and resilient **ERP/OMS** event webhooks.
 
 ## When to Use
 
-- Designing OrderCloud security profiles, API clients, and B2B buyer organization hierarchies.
-- Modeling **Buyer Groups** (contract pricing, catalog visibility, approval workflows) and **Product Collections** (bundles, recurring subscriptions, gift/project registries).
-- Auditing post-checkout order modification endpoints or configuring **ERP/OMS** integration webhooks.
+- Designing OrderCloud security profiles, API clients, Buyer Organizations, **Cost Centers**, and **Approval Rules**.
+- Modeling **Buyer Groups** (contract pricing, catalog visibility, async bulk budget uploads) and **Product Collections** (bundles, subscriptions, registries).
+- Implementing **Avalara/Vertex Tax Exemption Certificates**, **LTL dimensional freight & split-shipments**, **Ariba/Coupa cXML/OCI PunchOut**, or **ERP outage circuit-breakers**.
+- Auditing post-checkout order mutation endpoints (`OrderEditAfterSubmit` / `OrderAdmin`) and `X-oc-hash` webhooks.
 
-## Core Implementation Workflow
+## Core B2B & RBAC Workflow
 
 1. **Enforce Post-Checkout RBAC Separation**:
-   - Validate all OrderCloud role assignments with `node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-ordercloud-b2b/scripts/check-ordercloud-roles.mjs --self-test` (or `--fixture <dir>`).
-   - **Mandatory Rule**: Any integration, middleware, or CSR workflow that modifies, cancels, splits, or patches an order *after* submission MUST authenticate with `OrderEditAfterSubmit` or `OrderAdmin` roles.
-   - **Never** assign `OrderEditAfterSubmit` or `OrderAdmin` to public `Shopper` security profiles; `Shopper` tokens are restricted to pre-submit cart (`Unsubmitted`) operations only.
-2. **Model Buyer Groups & Catalog Entitlements**:
-   - Group B2B accounts into Buyer Organizations with explicit `BuyerGroup` assignments driving `PriceSchedule` overrides, `Catalog` visibility, and `ApprovalRule` thresholds.
-   - Store `ORDERCLOUD_CLIENT_SECRET` exclusively in server-side middleware / Next.js Route Handlers; storefront clients receive scoped anonymous or authenticated JWTs with minimal roles.
-3. **Configure Product Collections**:
-   - Model curated groupings using Product Collections typed for `bundle` (kitted SKUs with collective fulfillment), `subscription` (cadence + renewal metadata in `xp`), or `registry` (shared buyer wishlists/project BOMs).
-4. **Harden ERP/OMS Webhooks**:
-   - Verify every OrderCloud webhook (`order.submit`, `order.return`, `shipment.created`) using the `X-oc-hash` HMAC-SHA256 signature header against the configured webhook secret before dispatching to ERP/OMS queues.
-   - Ensure idempotent order-sync handlers keyed by `Order.ID` and `EventID`.
+   - Validate role assignments with `node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-ordercloud-b2b/scripts/check-ordercloud-roles.mjs --self-test` (or `--fixture <dir>`).
+   - **Mandatory Rule**: Any middleware, CSR, or OMS worker that modifies, cancels, splits, or patches an order *after* submission MUST authenticate with `OrderEditAfterSubmit` or `OrderAdmin`.
+   - **Never** assign `OrderEditAfterSubmit` or `OrderAdmin` to public `Shopper` security profiles; `Shopper` tokens remain restricted to pre-submit (`Unsubmitted`) cart actions.
+2. **Buyer Groups, Cost Centers, Approval Rules & Bulk Budgets**:
+   - Map B2B accounts to `BuyerGroup` assignments controlling `PriceSchedule` tiers, `Catalog` visibility, and `CostCenter` spend limits.
+   - Enforce `ApprovalRule` expressions (order threshold, non-contract SKU, margin floor) before submission.
+   - Process asynchronous bulk customer budget uploads via staged blob ingestion, idempotent `BudgetAssignment` batch workers, and dead-letter retry queues.
+3. **Product Collections & Tax Exemption Certificates**:
+   - Model curated `ProductCollection` entries typed as `bundle`, `subscription` (renewal cadence in `xp`), or `registry` (shared BOMs).
+   - Integrate **Avalara CertCapture / Vertex** in `OrderCalculate` integration events keyed by `Buyer.ID` and ship-to jurisdiction, attaching verified exemption token references to `OrderWorksheet` without exposing raw tax IDs in browser storage.
+4. **LTL Freight, Split-Shipment & cXML/OCI PunchOut**:
+   - Store dimensional LTL metadata (`FreightClass`, `NmfcCode`, `PalletCount`, `RequiresLiftgate`, `DockAppointment`) on `LineItem.xp` / `Order.xp` and route multi-origin fulfillment via split `OrderShipments`.
+   - Implement **Ariba / Coupa cXML & OCI PunchOut**: validate `PunchOutSetupRequest`, issue a scoped buyer session JWT, return `PunchOutOrderMessage` cart lines, and reconcile incoming PO `OrderSubmit` payloads.
+5. **Harden ERP/OMS Webhooks & Outage Circuit-Breakers**:
+   - Verify every OrderCloud webhook (`order.submit`, `order.return`, `shipment.created`) via `X-oc-hash` HMAC-SHA256 against raw body bytes and key idempotent sync handlers by `Order.ID` + `EventID`.
+   - During ERP maintenance or timeouts, open an integration circuit-breaker: serve cached `PriceSchedule` tiers + safety-stock rules and mark orders `xp.ErpSyncStatus = "PendingErpSync"` for deterministic replay.
+   - Consult [references/b2b-ordercloud-enterprise.md](references/b2b-ordercloud-enterprise.md) for payload contracts, PunchOut flow, and circuit-breaker state transitions.
+
+## AX Self-Correction & Failure Recovery
+
+- **`Shopper` Post-Checkout Violation**: Remove `OrderEditAfterSubmit`/`OrderAdmin` from storefront `Shopper` profiles and isolate post-submit edits behind server-side OMS/CSR API routes.
+- **Webhook `X-oc-hash` Failure**: Compute HMAC-SHA256 over the raw UTF-8 request stream using `ORDERCLOUD_WEBHOOK_SECRET` prior to JSON deserialization.
+- **ERP Circuit-Breaker Open**: Flag captured orders with `PricingSource: "CachedSchedule"` and run reconciliation replay once ERP health probes recover.
 
 ## Guardrails
 
-- Reject any security profile that pairs `Shopper` with post-checkout order mutation privileges or exposes `ORDERCLOUD_CLIENT_SECRET` to browser code.
-- Always require explicit human confirmation before altering live Buyer Group pricing or production ERP webhook endpoints.
+- Store `ORDERCLOUD_CLIENT_SECRET` strictly server-side; never expose client secrets or raw tax/payment credentials to browser code.
+- Require explicit human confirmation before mutating live `BuyerGroup` pricing or production ERP webhook endpoints.

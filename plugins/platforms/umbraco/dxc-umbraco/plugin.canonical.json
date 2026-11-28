@@ -49,6 +49,13 @@
       "description": "Block legacy AngularJS angular.module('umbraco') and legacy package.manifest patterns in modern Umbraco 17+ projects."
     }
   ],
+  "agents": [
+    {
+      "name": "umbraco-arch-reviewer",
+      "path": "agents/umbraco-arch-reviewer.md",
+      "description": "Context-quarantined Umbraco 17 LTS (.NET 10), Bellissima Lit backoffice, Delivery API, SchedulingPublisher load-balancing, Compose, and Commerce 17-18 reviewer."
+    }
+  ],
   "mcpServers": {
     "umbraco-hosted": {
       "command": "npx",

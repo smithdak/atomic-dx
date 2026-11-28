@@ -60,6 +60,13 @@
       "description": "Blocks access to secrets, cross-client sibling workspaces, raw PANs, and live API keys before any tool call executes."
     }
   ],
+  "agents": [
+    {
+      "name": "secops-reviewer",
+      "path": "agents/secops-reviewer.md",
+      "description": "Context-quarantined security reviewer for client workspace isolation, PCI/PII egress hygiene, live credential scanning, and Toxic-Flow manifest governance."
+    }
+  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": true,

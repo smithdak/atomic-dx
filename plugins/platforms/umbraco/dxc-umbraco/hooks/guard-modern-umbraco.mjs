@@ -5,7 +5,12 @@
  * `angular.module('umbraco')`, or legacy `package.manifest` AngularJS patterns).
  */
 
+const EXPLAIN_MODE = process.argv.includes("--explain");
+
 function readStdin() {
+  if (process.stdin.isTTY) {
+    return Promise.resolve("");
+  }
   return new Promise((resolve) => {
     let data = "";
     process.stdin.setEncoding("utf8");
@@ -38,14 +43,25 @@ function collectStrings(node, acc = []) {
 function detectLegacyPattern(payload) {
   const target =
     payload && typeof payload === "object"
-      ? payload.tool_input ?? payload.input ?? payload.arguments ?? payload
+      ? payload.toolCall?.args ?? payload.tool_input ?? payload.input ?? payload.arguments ?? payload
       : payload;
 
   const strings = collectStrings(target);
   const combined = strings.join("\n");
 
   if (/angular\s*\.\s*module\s*\(\s*["']umbraco["']/i.test(combined)) {
-    return "Legacy AngularJS `angular.module('umbraco')` pattern is forbidden in modern Umbraco 17+ (Bellissima). Use Lit Web Components (`UmbLitElement`) and `umbraco-package.json`.";
+    return {
+      code: "UMBRACO_LEGACY_ANGULARJS_BLOCKED",
+      severity: "error",
+      message: "Legacy AngularJS `angular.module('umbraco')` pattern is forbidden in modern Umbraco 17+ (Bellissima).",
+      remediation: {
+        action: "Use Lit Web Components (`UmbLitElement`) registered via `umbraco-package.json`, or switch to the umbraco-legacy pack.",
+        from: "angular.module('umbraco')",
+        to: "UmbLitElement + umbraco-package.json",
+        docs: "plugins/platforms/umbraco/dxc-umbraco/skills/umbraco-bellissima-commerce/SKILL.md",
+        alternativePack: "umbraco-legacy (dxc-umbraco-legacy)"
+      }
+    };
   }
 
   const hasPackageManifest = /(?:^|[\\/])package\.manifest\b|\bpackage\.manifest\b/i.test(combined);
@@ -55,10 +71,57 @@ function detectLegacyPattern(payload) {
     /\bangular(?:js)?\b/i.test(combined);
 
   if (hasPackageManifest && hasLegacyManifestKeys) {
-    return "Legacy AngularJS `package.manifest` pattern is forbidden in modern Umbraco 17+ (Bellissima). Register extensions with `umbraco-package.json` instead.";
+    return {
+      code: "UMBRACO_LEGACY_MANIFEST_BLOCKED",
+      severity: "error",
+      message: "Legacy AngularJS `package.manifest` pattern is forbidden in modern Umbraco 17+ (Bellissima).",
+      remediation: {
+        action: "Register backoffice extensions using `umbraco-package.json` and Lit Web Components, or switch to the umbraco-legacy pack.",
+        from: "package.manifest (AngularJS)",
+        to: "umbraco-package.json (Bellissima)",
+        docs: "plugins/platforms/umbraco/dxc-umbraco/skills/umbraco-bellissima-commerce/SKILL.md",
+        alternativePack: "umbraco-legacy (dxc-umbraco-legacy)"
+      }
+    };
   }
 
   return null;
+}
+
+function emit(finding) {
+  if (!finding) {
+    if (EXPLAIN_MODE) {
+      process.stdout.write(
+        `${JSON.stringify({
+          decision: "allow",
+          code: "OK",
+          severity: "info",
+          message: "Tool call complies with modern Umbraco 17 LTS / Bellissima guardrails.",
+          remediation: null
+        })}\n`
+      );
+      return;
+    }
+    process.stdout.write(`${JSON.stringify({ decision: "allow" })}\n`);
+    return;
+  }
+
+  if (EXPLAIN_MODE) {
+    process.stdout.write(
+      `${JSON.stringify({
+        decision: "deny",
+        code: finding.code,
+        severity: finding.severity,
+        message: finding.message,
+        remediation: finding.remediation
+      })}\n`
+    );
+    return;
+  }
+
+  const altPack = finding.remediation.alternativePack ?? "none";
+  const reason = `[${finding.code}] ${finding.message} Remediation: ${finding.remediation.action} (Docs: ${finding.remediation.docs} | Alt Pack: ${altPack})`;
+  process.stdout.write(`${JSON.stringify({ decision: "deny", reason })}\n`);
 }
 
 async function main() {
@@ -72,15 +135,10 @@ async function main() {
     }
   }
 
-  const reason = detectLegacyPattern(payload);
-  if (reason) {
-    process.stdout.write(`${JSON.stringify({ decision: "deny", reason })}\n`);
-    return;
-  }
-
-  process.stdout.write(`${JSON.stringify({ decision: "allow" })}\n`);
+  const finding = detectLegacyPattern(payload);
+  emit(finding);
 }
 
 main().catch(() => {
-  process.stdout.write(`${JSON.stringify({ decision: "allow" })}\n`);
+  emit(null);
 });

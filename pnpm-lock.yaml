@@ -176,8 +176,17 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
 
+  packages/atomic-codegen:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
   packages/cli:
     dependencies:
+      '@atomic-dx/atomic-codegen':
+        specifier: workspace:*
+        version: link:../atomic-codegen
       '@atomic-dx/compiler':
         specifier: workspace:*
         version: link:../compiler

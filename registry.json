@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T17:29:02.723Z",
+  "generatedAt": "2026-11-28T17:55:08.513Z",
   "pluginCount": 15,
   "targets": [
     "skills-sh",
@@ -32,6 +32,7 @@
         "multi-runtime-compiler",
         "skillshift-drift-audit"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -61,6 +62,9 @@
         "client-isolation-guard",
         "toxic-skills-auditor",
         "pci-pii-egress-check"
+      ],
+      "agents": [
+        "secops-reviewer"
       ],
       "hookCount": 1,
       "capabilities": {
@@ -96,6 +100,7 @@
         "composable-commerce-mesh",
         "catalog-pricing-feed-audit"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -125,6 +130,7 @@
         "exec-steerco-raid",
         "uat-cutover-orchestrator"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -156,6 +162,7 @@
         "dxc-edge-storefront",
         "atomic-ui-craft"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -187,6 +194,7 @@
         "content-catalog-etl",
         "seo-redirect-parity"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -225,6 +233,9 @@
         "optimizely-commerce-15-configured",
         "optimizely-mark-experimentation-geo"
       ],
+      "agents": [
+        "optimizely-arch-reviewer"
+      ],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -260,6 +271,7 @@
         "optimizely-find-to-graph-migrator",
         "optimizely-12-to-13-bridge"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -290,6 +302,9 @@
         "peak-launch-gate",
         "cro-analytics-geo",
         "launch-eval-scorecard"
+      ],
+      "agents": [
+        "launch-readiness-auditor"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -327,6 +342,9 @@
         "sitecore-ordercloud-b2b",
         "sitecore-mcp-orchestrator"
       ],
+      "agents": [
+        "sitecore-arch-reviewer"
+      ],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -363,6 +381,7 @@
         "sitecore-xp-eol-triage",
         "sitecore-xp-to-sitecoreai-bridge"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -392,6 +411,7 @@
         "dxc-platform-selector",
         "sow-sizing-estimator"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -429,6 +449,9 @@
         "umbraco-bellissima-commerce",
         "umbraco-mcp-chaining-ops"
       ],
+      "agents": [
+        "umbraco-arch-reviewer"
+      ],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -463,6 +486,7 @@
         "umbraco-angularjs-inventory",
         "umbraco-13-to-17-bridge"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -492,6 +516,7 @@
         "ux-ia-checkout-teardown",
         "wcag-inclusive-design"
       ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,

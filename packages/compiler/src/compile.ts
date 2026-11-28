@@ -179,6 +179,25 @@ async function resolveRulesMarkdown(plugin: DiscoveredPlugin): Promise<string> {
     .join("\n");
 }
 
+async function resolvePluginAgents(plugin: DiscoveredPlugin): Promise<string[]> {
+  const names = new Set<string>();
+  if (Array.isArray(plugin.manifest.agents)) {
+    for (const agent of plugin.manifest.agents) {
+      if (agent?.name) names.add(agent.name);
+    }
+  }
+  const agentsDir = path.join(plugin.pluginDir, "agents");
+  if (await pathExists(agentsDir)) {
+    const entries = await readdir(agentsDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isFile() && entry.name.toLowerCase().endsWith(".md")) {
+        names.add(entry.name.replace(/\.md$/i, ""));
+      }
+    }
+  }
+  return [...names].sort((a, b) => a.localeCompare(b));
+}
+
 async function compilePluginSkills(plugin: DiscoveredPlugin, skillsOutDir: string): Promise<void> {
   for (const skill of plugin.manifest.skills) {
     const srcSkillDir = path.resolve(plugin.pluginDir, skill.path);
@@ -427,12 +446,8 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
   });
 
   // Root registry.json and packs.json
-  const registry = {
-    schemaVersion: "1.0.0",
-    generatedAt: new Date().toISOString(),
-    pluginCount: plugins.length,
-    targets,
-    plugins: plugins.map((p) => ({
+  const registryPlugins = await Promise.all(
+    plugins.map(async (p) => ({
       name: p.manifest.name,
       displayName: p.manifest.displayName,
       version: p.manifest.version,
@@ -443,6 +458,7 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
       conflictsWith: p.manifest.conflictsWith,
       roles: p.manifest.roles,
       skills: p.manifest.skills.map((s) => s.name),
+      agents: await resolvePluginAgents(p),
       hookCount: p.manifest.hooks.length,
       capabilities: {
         humanApprovalRequired: p.manifest.capabilities.humanApprovalRequired,
@@ -451,6 +467,14 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
       },
       source: p.relativePluginDir
     }))
+  );
+
+  const registry = {
+    schemaVersion: "1.0.0",
+    generatedAt: new Date().toISOString(),
+    pluginCount: plugins.length,
+    targets,
+    plugins: registryPlugins
   };
 
   const packsOutput = {

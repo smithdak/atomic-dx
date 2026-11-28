@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@atomic-dx/atomic-codegen": "workspace:*",
     "@atomic-dx/compiler": "workspace:*",
     "@atomic-dx/security-scanner": "workspace:*",
     "@atomic-dx/eval-harness": "workspace:*"

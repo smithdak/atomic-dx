@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { access, readFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { generateFromAtomicModel, type GenerateTargetOption } from "@atomic-dx/atomic-codegen";
 import { compileAll, discoverPlugins, PACK_TEMPLATES, resolvePacks, type PackDefinition } from "@atomic-dx/compiler";
 import { runAudit } from "@atomic-dx/security-scanner";
 import { runEvals } from "@atomic-dx/eval-harness";
@@ -15,13 +16,39 @@ const INSTALL_TARGETS = [
   "skills-sh"
 ] as const;
 
+const CODEGEN_TARGETS = ["all", "sitecore", "optimizely", "umbraco", "gherkin"] as const;
+const CLIENT_RUNTIMES = ["all", "antigravity", "claude-code", "cursor", "codex", "gemini-cli"] as const;
+const CLIENT_SLUG_RE = /^[a-z0-9-]+$/;
+
 type InstallTarget = (typeof INSTALL_TARGETS)[number];
+type ClientRuntime = (typeof CLIENT_RUNTIMES)[number];
 
 function getArgValue(args: string[], flag: string): string | undefined {
   const idx = args.indexOf(flag);
   if (idx === -1 || idx + 1 >= args.length) return undefined;
   const val = args[idx + 1];
   return val.startsWith("-") ? undefined : val;
+}
+
+function getPositionalArgs(args: string[], valueFlags: Set<string>): string[] {
+  const positional: string[] = [];
+  for (let i = 1; i < args.length; i += 1) {
+    const token = args[i];
+    if (token.startsWith("-")) {
+      if (valueFlags.has(token) && i + 1 < args.length && !args[i + 1].startsWith("-")) {
+        i += 1;
+      }
+      continue;
+    }
+    positional.push(token);
+  }
+  return positional;
+}
+
+async function writeTextLf(filePath: string, content: string): Promise<void> {
+  await mkdir(path.dirname(filePath), { recursive: true });
+  const normalized = content.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  await writeFile(filePath, normalized.endsWith("\n") ? normalized : `${normalized}\n`, "utf8");
 }
 
 async function findWorkspaceRoot(startDir: string): Promise<string> {
@@ -46,6 +73,10 @@ function printUsage(): void {
 Usage:
   atomic-dx compile                  Compile all plugins into 6 IDE/CLI targets + registry.json + packs.json
   atomic-dx detect <dir> [--json]    Detect DXP platform, generation, EOL flags, and recommended pack
+  atomic-dx generate --model <path> [--out <dir>] [--target all|sitecore|optimizely|umbraco|gherkin] [--json]
+                                     Generate Sitecore, Optimizely, Umbraco, and Gherkin artifacts from canonical model
+  atomic-dx init-client <client-slug> --pack <pack-id> [--dir <target-dir>] [--runtime all|antigravity|claude-code|cursor|codex|gemini-cli] [--json]
+                                     Scaffold client-isolated workspace (.atomic-dx.json, .agents/plugins.json, AGENTS.md)
   atomic-dx packs [--json]           List all 16 Role+Generation packs
   atomic-dx install-cmd --pack <pack-id> [--target all|antigravity|claude-code|cursor|codex|gemini-cli|skills-sh] [--json]
                                      Print ready-to-copy install commands for a Role+Generation pack
@@ -126,6 +157,72 @@ function buildTargetCommands(
   }
 }
 
+function buildClientPackRules(pack: PackDefinition): string[] {
+  const rules: string[] = [
+    `- Active Pack: \`${pack.id}\` (${pack.displayName})`,
+    `- Platform / Generation: \`${pack.platform}\` / \`${pack.generation}\``,
+    `- Active Plugins: ${pack.plugins.join(", ")}`
+  ];
+
+  if (pack.platform === "sitecore" && pack.generation === "modern") {
+    rules.push("- SitecoreAI Guardrail: Use `@sitecore-content-sdk/nextjs` (1.x+); never introduce `@sitecore-jss/*`, `Sitecore.Mvc`, or `Glass.Mapper`.");
+  } else if (pack.platform === "sitecore" && pack.generation === "legacy") {
+    rules.push("- Sitecore Legacy Guardrail: Scope maintenance to Helix / XP 9-10.4 (`net48`, MVC, SXA, JSS); do not mix modern `dxc-sitecore` plugins into this workspace.");
+  } else if (pack.platform === "optimizely" && pack.generation === "modern") {
+    rules.push("- Optimizely Modern Guardrail: Target CMS 13 (`.NET 10`), Optimizely Graph, and `System.Text.Json`; never introduce `EPiServer.Find` or `BinaryFormatter`.");
+  } else if (pack.platform === "optimizely" && pack.generation === "legacy") {
+    rules.push("- Optimizely Legacy Guardrail: Scope stabilization to CMS 11/12 and `EPiServer.Find` remediation; do not mix `dxc-optimizely` modern plugins.");
+  } else if (pack.platform === "umbraco" && pack.generation === "modern") {
+    rules.push("- Umbraco 17 LTS Guardrail: Target `.NET 10`, Bellissima Lit (`UmbLitElement`), and `umbraco-package.json`; never introduce `angular.module('umbraco')`.");
+  } else if (pack.platform === "umbraco" && pack.generation === "legacy") {
+    rules.push("- Umbraco Legacy Guardrail: Scope maintenance to Umbraco 8/10/13 LTS (`App_Plugins` AngularJS inventory & EOL triage); do not mix modern `dxc-umbraco`.");
+  } else if (pack.generation === "bridge") {
+    rules.push("- Migration Bridge Guardrail: Treat legacy APIs as source-only inputs and emit modern target-state artifacts.");
+  }
+
+  return rules;
+}
+
+function buildClientAgentsMd(
+  clientSlug: string,
+  pack: PackDefinition,
+  runtime: ClientRuntime,
+  commands: Record<string, string[]>
+): string {
+  const lines: string[] = [
+    `# AGENTS.md — ${clientSlug} (${pack.displayName})`,
+    "",
+    `Client workspace initialized by \`atomic-dx init-client\` with strict client isolation enabled.`,
+    "",
+    "## Client Workspace Isolation (`atomic-secops`)",
+    "",
+    `- \`clientSlug\`: \`${clientSlug}\``,
+    "- `strictClientIsolation`: `true`",
+    "- `allowedWorkspaceRoot`: `.`",
+    "- Never read, write, or traverse (`../`) into sibling client folders or paths outside this workspace root.",
+    "- Never read or emit `.env*`, `.ssh`, private keys, cloud credentials, or raw payment card numbers (PANs).",
+    "",
+    "## Pack & Platform Rules",
+    "",
+    ...buildClientPackRules(pack),
+    "",
+    `## Configured Runtime Installation (${runtime})`,
+    ""
+  ];
+
+  for (const [rt, cmds] of Object.entries(commands)) {
+    lines.push(`### ${rt}`);
+    lines.push("```bash");
+    for (const cmd of cmds) {
+      lines.push(cmd);
+    }
+    lines.push("```");
+    lines.push("");
+  }
+
+  return lines.join("\n");
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const command = args[0];
@@ -187,6 +284,141 @@ async function main(): Promise<void> {
       }
     }
     console.log(`Next Step:        atomic-dx install-cmd --pack ${result.recommendedPack}`);
+    return;
+  }
+
+  if (command === "generate") {
+    const modelArg = getArgValue(args, "--model");
+    const outArg = getArgValue(args, "--out") ?? "atomic-codegen-out";
+    const targetArg = getArgValue(args, "--target") ?? "all";
+    const asJson = args.includes("--json");
+
+    if (!modelArg) {
+      console.error("Missing required flag: --model <path>");
+      process.exitCode = 1;
+      return;
+    }
+
+    if (!(CODEGEN_TARGETS as readonly string[]).includes(targetArg)) {
+      console.error(`Invalid --target '${targetArg}'. Expected one of: ${CODEGEN_TARGETS.join(", ")}`);
+      process.exitCode = 1;
+      return;
+    }
+
+    const result = await generateFromAtomicModel({
+      modelPath: path.resolve(process.cwd(), modelArg),
+      outDir: path.resolve(process.cwd(), outArg),
+      target: targetArg as GenerateTargetOption
+    });
+
+    if (asJson) {
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+
+    console.log(`Generated ${result.filesWritten.length} file(s) for '${result.modelName}' into ${result.outDir}`);
+    console.log(`Targets: ${result.targetsGenerated.join(", ")}`);
+    for (const f of result.filesWritten) {
+      console.log(`  - ${f}`);
+    }
+    return;
+  }
+
+  if (command === "init-client") {
+    const positional = getPositionalArgs(args, new Set(["--pack", "--dir", "--runtime"]));
+    const clientSlug = positional[0];
+    const packId = getArgValue(args, "--pack");
+    const dirArg = getArgValue(args, "--dir");
+    const runtimeArg = getArgValue(args, "--runtime") ?? "all";
+    const asJson = args.includes("--json");
+
+    if (!clientSlug || !CLIENT_SLUG_RE.test(clientSlug)) {
+      console.error("Invalid or missing <client-slug>. Expected lowercase kebab-case matching ^[a-z0-9-]+$.");
+      process.exitCode = 1;
+      return;
+    }
+
+    if (!packId) {
+      console.error("Missing required flag: --pack <pack-id>");
+      process.exitCode = 1;
+      return;
+    }
+
+    if (!(CLIENT_RUNTIMES as readonly string[]).includes(runtimeArg)) {
+      console.error(`Invalid --runtime '${runtimeArg}'. Expected one of: ${CLIENT_RUNTIMES.join(", ")}`);
+      process.exitCode = 1;
+      return;
+    }
+
+    const packs = await loadPacksWithMembers(rootDir);
+    const pack = packs.find((p) => p.id === packId);
+    if (!pack) {
+      console.error(`Unknown pack '${packId}'. Run 'atomic-dx packs' to list valid packs.`);
+      process.exitCode = 1;
+      return;
+    }
+
+    const targetDir = path.resolve(process.cwd(), dirArg ?? clientSlug);
+    const runtime = runtimeArg as ClientRuntime;
+    const selectedRuntimes: InstallTarget[] =
+      runtime === "all" ? ["antigravity", "claude-code", "cursor", "codex", "gemini-cli"] : [runtime];
+    const skillsMap = await loadPluginSkillsMap(rootDir);
+    const installCommands: Record<string, string[]> = {};
+    for (const rt of selectedRuntimes) {
+      installCommands[rt] = buildTargetCommands(pack, rt, skillsMap);
+    }
+
+    const generatedAt = new Date().toISOString();
+    const atomicDxJson = {
+      schemaVersion: "1.0.0",
+      clientSlug,
+      pack: pack.id,
+      plugins: pack.plugins,
+      allowedWorkspaceRoot: ".",
+      strictClientIsolation: true,
+      generatedAt
+    };
+
+    const agentsPluginsJson = {
+      schemaVersion: "1.0.0",
+      clientSlug,
+      pack: pack.id,
+      displayName: pack.displayName,
+      platform: pack.platform,
+      generation: pack.generation,
+      runtime,
+      plugins: pack.plugins,
+      installCommands,
+      generatedAt
+    };
+
+    const atomicDxPath = path.join(targetDir, ".atomic-dx.json");
+    const pluginsJsonPath = path.join(targetDir, ".agents", "plugins.json");
+    const agentsMdPath = path.join(targetDir, "AGENTS.md");
+
+    await writeTextLf(atomicDxPath, JSON.stringify(atomicDxJson, null, 2));
+    await writeTextLf(pluginsJsonPath, JSON.stringify(agentsPluginsJson, null, 2));
+    await writeTextLf(agentsMdPath, buildClientAgentsMd(clientSlug, pack, runtime, installCommands));
+
+    const payload = {
+      ok: true,
+      clientSlug,
+      pack: pack.id,
+      runtime,
+      plugins: pack.plugins,
+      targetDir,
+      filesWritten: [".atomic-dx.json", ".agents/plugins.json", "AGENTS.md"]
+    };
+
+    if (asJson) {
+      console.log(JSON.stringify(payload, null, 2));
+      return;
+    }
+
+    console.log(`Initialized client workspace '${clientSlug}' at ${targetDir}`);
+    console.log(`Pack:    ${pack.id} (${pack.plugins.join(", ")})`);
+    console.log(`Runtime: ${runtime}`);
+    console.log("Files:   .atomic-dx.json, .agents/plugins.json, AGENTS.md");
     return;
   }
 

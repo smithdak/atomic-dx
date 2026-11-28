@@ -332,6 +332,194 @@ async function checkNegativeScriptInputs() {
   }
 }
 
+async function walkGeneratedFiles(dir, acc = []) {
+  if (!(await exists(dir))) return acc;
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await walkGeneratedFiles(full, acc);
+    } else if (entry.isFile()) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+async function checkAtomicCodegenCli() {
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "atomic-dx-codegen-"));
+  try {
+    const res = await runNode("packages/cli/dist/cli.js", [
+      "generate",
+      "--model",
+      "plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/assets/sample-atomic-model.json",
+      "--out",
+      tmpDir,
+      "--target",
+      "all",
+      "--json"
+    ]);
+    assert(res.code === 0, `atomic-dx generate failed (exit ${res.code}): ${res.stderr}`);
+    const parsed = JSON.parse(res.stdout);
+    assert(parsed.ok === true, `atomic-dx generate returned ok !== true`);
+    assert(
+      Array.isArray(parsed.targetsGenerated) && parsed.targetsGenerated.length === 4,
+      `Expected 4 generated targets, got ${JSON.stringify(parsed.targetsGenerated)}`
+    );
+
+    const byTarget = { sitecore: [], optimizely: [], umbraco: [], gherkin: [] };
+    for (const target of Object.keys(byTarget)) {
+      const targetDir = path.join(tmpDir, target);
+      assert(await exists(targetDir), `Missing codegen target folder: ${target}`);
+      const files = await walkGeneratedFiles(targetDir);
+      assert(files.length > 0, `No files generated in ${target}/`);
+      for (const file of files) {
+        const content = await readFile(file, "utf8");
+        assert(!content.includes("\r\n"), `Generated file uses CRLF instead of LF: ${file}`);
+        assert(!content.includes("@sitecore-jss"), `Forbidden @sitecore-jss reference in ${file}`);
+        assert(!content.includes("EPiServer.Find"), `Forbidden EPiServer.Find reference in ${file}`);
+        assert(!content.includes("angular.module"), `Forbidden angular.module reference in ${file}`);
+        byTarget[target].push(content);
+      }
+    }
+
+    const sitecoreText = byTarget.sitecore.join("\n");
+    const optimizelyText = byTarget.optimizely.join("\n");
+    const umbracoText = byTarget.umbraco.join("\n");
+    const gherkinText = byTarget.gherkin.join("\n");
+
+    assert(sitecoreText.includes("@sitecore-content-sdk/nextjs"), "sitecore/ missing @sitecore-content-sdk/nextjs");
+    assert(optimizelyText.includes("Optimizely"), "optimizely/ missing Optimizely");
+    assert(umbracoText.includes("uSync"), "umbraco/ missing uSync");
+    assert(umbracoText.includes("UmbLitElement"), "umbraco/ missing UmbLitElement");
+    assert(gherkinText.includes("Feature:"), "gherkin/ missing Feature:");
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+}
+
+async function checkInitClientCli() {
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "atomic-dx-client-"));
+  try {
+    const res = await runNode("packages/cli/dist/cli.js", [
+      "init-client",
+      "acme-industrial",
+      "--pack",
+      "sitecore-legacy",
+      "--dir",
+      tmpDir,
+      "--json"
+    ]);
+    assert(res.code === 0, `atomic-dx init-client failed (exit ${res.code}): ${res.stderr}`);
+    const cliOut = JSON.parse(res.stdout);
+    assert(cliOut.ok === true && cliOut.clientSlug === "acme-industrial", "init-client JSON mismatch");
+
+    const atomicDxPath = path.join(tmpDir, ".atomic-dx.json");
+    const pluginsJsonPath = path.join(tmpDir, ".agents", "plugins.json");
+    const agentsMdPath = path.join(tmpDir, "AGENTS.md");
+
+    assert(await exists(atomicDxPath), "init-client missing .atomic-dx.json");
+    assert(await exists(pluginsJsonPath), "init-client missing .agents/plugins.json");
+    assert(await exists(agentsMdPath), "init-client missing AGENTS.md");
+
+    const atomicDx = JSON.parse(await readFile(atomicDxPath, "utf8"));
+    assert(atomicDx.clientSlug === "acme-industrial", `.atomic-dx.json expected clientSlug 'acme-industrial', got '${atomicDx.clientSlug}'`);
+    assert(atomicDx.pack === "sitecore-legacy", `.atomic-dx.json expected pack 'sitecore-legacy', got '${atomicDx.pack}'`);
+    assert(atomicDx.strictClientIsolation === true, ".atomic-dx.json expected strictClientIsolation: true");
+    assert(Array.isArray(atomicDx.plugins) && atomicDx.plugins.includes("dxc-sitecore-legacy"), ".atomic-dx.json missing dxc-sitecore-legacy");
+
+    const pluginsJson = JSON.parse(await readFile(pluginsJsonPath, "utf8"));
+    assert(pluginsJson.clientSlug === "acme-industrial", ".agents/plugins.json expected clientSlug 'acme-industrial'");
+    assert(Array.isArray(pluginsJson.plugins) && pluginsJson.plugins.includes("dxc-sitecore-legacy"), ".agents/plugins.json missing dxc-sitecore-legacy");
+
+    const agentsMd = await readFile(agentsMdPath, "utf8");
+    assert(agentsMd.includes("acme-industrial"), "AGENTS.md missing acme-industrial");
+    assert(agentsMd.includes("dxc-sitecore-legacy"), "AGENTS.md missing dxc-sitecore-legacy");
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+}
+
+async function checkSpecialistSubagents() {
+  const expectedAgents = [
+    { plugin: "atomic-secops", sourceDir: "plugins/core/atomic-secops", file: "secops-reviewer.md" },
+    { plugin: "dxc-sitecore", sourceDir: "plugins/platforms/sitecore/dxc-sitecore", file: "sitecore-arch-reviewer.md" },
+    { plugin: "dxc-optimizely", sourceDir: "plugins/platforms/optimizely/dxc-optimizely", file: "optimizely-arch-reviewer.md" },
+    { plugin: "dxc-umbraco", sourceDir: "plugins/platforms/umbraco/dxc-umbraco", file: "umbraco-arch-reviewer.md" },
+    { plugin: "dxc-qa-launch-growth", sourceDir: "plugins/cross-cutting/dxc-qa-launch-growth", file: "launch-readiness-auditor.md" }
+  ];
+
+  const registry = await readValidJson("registry.json");
+  const byName = new Map((registry.plugins ?? []).map((p) => [p.name, p]));
+
+  for (const agent of expectedAgents) {
+    const srcFile = path.join(rootDir, agent.sourceDir, "agents", agent.file);
+    const agFile = path.join(rootDir, "dist", "antigravity", "plugins", agent.plugin, "agents", agent.file);
+    const ccFile = path.join(rootDir, "dist", "claude-code", "plugins", agent.plugin, "agents", agent.file);
+
+    assert(await exists(srcFile), `Missing source subagent: ${agent.sourceDir}/agents/${agent.file}`);
+    assert(await exists(agFile), `Missing Antigravity compiled subagent: dist/antigravity/plugins/${agent.plugin}/agents/${agent.file}`);
+    assert(await exists(ccFile), `Missing Claude Code compiled subagent: dist/claude-code/plugins/${agent.plugin}/agents/${agent.file}`);
+
+    const regEntry = byName.get(agent.plugin);
+    const agentName = agent.file.replace(/\.md$/i, "");
+    assert(
+      regEntry && Array.isArray(regEntry.agents) && regEntry.agents.includes(agentName),
+      `registry.json entry for '${agent.plugin}' missing agent '${agentName}'`
+    );
+  }
+}
+
+async function checkExplainHooksAndNoOpalAi() {
+  const hookExplainTests = [
+    {
+      name: "atomic-secops",
+      script: "plugins/core/atomic-secops/hooks/client-isolation-guard.mjs",
+      denyInput: { toolCall: { name: "read_file", args: { path: ".env.production" } } }
+    },
+    {
+      name: "dxc-sitecore",
+      script: "plugins/platforms/sitecore/dxc-sitecore/hooks/guard-modern-sitecore.mjs",
+      denyInput: { toolCall: { name: "write_file", args: { content: "import { Layout } from '@sitecore-jss/sitecore-jss-nextjs';" } } }
+    },
+    {
+      name: "dxc-optimizely",
+      script: "plugins/platforms/optimizely/dxc-optimizely/hooks/guard-modern-optimizely.mjs",
+      denyInput: { toolCall: { name: "write_file", args: { content: "using EPiServer.Find;" } } }
+    },
+    {
+      name: "dxc-umbraco",
+      script: "plugins/platforms/umbraco/dxc-umbraco/hooks/guard-modern-umbraco.mjs",
+      denyInput: { toolCall: { name: "write_file", args: { content: "angular.module('umbraco').controller('LegacyCtrl', () => {});" } } }
+    }
+  ];
+
+  for (const t of hookExplainTests) {
+    const res = await runNode(t.script, ["--explain"], JSON.stringify(t.denyInput));
+    assert(res.code === 0, `${t.name} --explain exited ${res.code}: ${res.stderr}`);
+    const parsed = JSON.parse(res.stdout);
+    assert(parsed.decision === "deny", `${t.name} --explain expected decision 'deny', got ${res.stdout}`);
+    assert(typeof parsed.code === "string" && parsed.code.length > 0, `${t.name} --explain missing non-empty 'code'`);
+    assert(
+      parsed.remediation && typeof parsed.remediation === "object" && typeof parsed.remediation.action === "string" && parsed.remediation.action.length > 0,
+      `${t.name} --explain missing structured 'remediation' object`
+    );
+  }
+
+  const pluginFiles = await walkFiles(path.join(rootDir, "plugins"));
+  for (const file of pluginFiles) {
+    const raw = await readFile(file, "utf8");
+    const rel = path.relative(rootDir, file).replace(/\\/g, "/");
+    const lines = raw.split(/\r?\n/);
+    for (let idx = 0; idx < lines.length; idx += 1) {
+      const line = lines[idx];
+      if (/\bOpal\s+AI\b/i.test(line) && !/\bMark\s+AI\b/i.test(line)) {
+        assert(false, `Stale standalone 'Opal AI' mention without 'Mark AI' in ${rel}:${idx + 1}`);
+      }
+    }
+  }
+}
+
 async function main() {
   const checks = [
     ["1. Zero stale sitecore-xp / dxc-sitecore-xp references", checkNoStaleSitecoreXp],
@@ -339,14 +527,18 @@ async function main() {
     ["3. PreToolUse hooks deny + allow tests (4/4)", checkPreToolUseHooks],
     ["4. Antigravity plugin.json & hooks.json spec compliance", checkAntigravityCompiledOutputs],
     ["5. All 6 dist targets & root manifests valid JSON", checkAllSixDistTargets],
-    ["6. Negative-input exit non-zero tests on CLI scripts (5/5)", checkNegativeScriptInputs]
+    ["6. Negative-input exit non-zero tests on CLI scripts (5/5)", checkNegativeScriptInputs],
+    ["7. Cross-DXP atomic-dx generate CLI + output validation", checkAtomicCodegenCli],
+    ["8. Client-isolated atomic-dx init-client workspace scaffolding", checkInitClientCli],
+    ["9. Specialist subagents (5/5) in source, dist, and registry.json", checkSpecialistSubagents],
+    ["10. PreToolUse hooks --explain JSON & zero stale Opal AI mentions", checkExplainHooksAndNoOpalAi]
   ];
 
   for (const [label, fn] of checks) {
     await fn();
     console.log(`[PASS] ${label}`);
   }
-  console.log("Repository verification complete: all 6 checks passed.");
+  console.log(`Repository verification complete: all ${checks.length} checks passed.`);
 }
 
 main().catch((err) => {

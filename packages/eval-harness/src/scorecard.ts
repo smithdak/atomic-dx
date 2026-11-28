@@ -41,6 +41,25 @@ const START_MARKER = '<!-- SCORECARD:START -->';
 const END_MARKER = '<!-- SCORECARD:END -->';
 const HTML_START_MARKER = '/* SCORECARD_DATA:START */';
 const HTML_END_MARKER = '/* SCORECARD_DATA:END */';
+const HTML_PACKS_START_MARKER = '/* PACKS_DATA:START */';
+const HTML_PACKS_END_MARKER = '/* PACKS_DATA:END */';
+
+function replaceHtmlMarkerBlock(
+  content: string,
+  startMarker: string,
+  endMarker: string,
+  payload: unknown
+): string {
+  const startIdx = content.indexOf(startMarker);
+  const endIdx = content.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+    return content;
+  }
+  const before = content.slice(0, startIdx + startMarker.length);
+  const after = content.slice(endIdx);
+  const jsonBlob = JSON.stringify(payload, null, 2).replace(/<\//g, '<\\/');
+  return `${before}\n${jsonBlob}\n    ${after}`;
+}
 
 function formatPercent(val: number): string {
   return `${(val * 100).toFixed(1)}%`;
@@ -74,7 +93,7 @@ function buildScorecardMarkdown(report: EvalReport): string {
 /**
  * Writes benchmarks/scorecard.json, updates README.md between
  * <!-- SCORECARD:START --> and <!-- SCORECARD:END -->, and syncs
- * benchmarks/scorecard.html between SCORECARD_DATA markers.
+ * benchmarks/scorecard.html between SCORECARD_DATA and PACKS_DATA markers.
  */
 export async function writeScorecard(
   rootDir: string,
@@ -108,15 +127,32 @@ export async function writeScorecard(
   if (options?.updateHtml !== false) {
     const htmlPath = path.join(benchmarksDir, 'scorecard.html');
     try {
-      const htmlContent = await fs.readFile(htmlPath, 'utf8');
-      const startIdx = htmlContent.indexOf(HTML_START_MARKER);
-      const endIdx = htmlContent.indexOf(HTML_END_MARKER);
-      if (startIdx !== -1 && endIdx !== -1 && endIdx >= startIdx) {
-        const before = htmlContent.slice(0, startIdx + HTML_START_MARKER.length);
-        const after = htmlContent.slice(endIdx);
-        const jsonBlob = JSON.stringify(report, null, 2).replace(/<\//g, '<\\/');
-        const updatedHtml = `${before}\n${jsonBlob}\n    ${after}`.replace(/\r\n/g, '\n');
-        await fs.writeFile(htmlPath, updatedHtml, 'utf8');
+      let updatedHtml = await fs.readFile(htmlPath, 'utf8');
+      const originalHtml = updatedHtml;
+
+      updatedHtml = replaceHtmlMarkerBlock(
+        updatedHtml,
+        HTML_START_MARKER,
+        HTML_END_MARKER,
+        report
+      );
+
+      try {
+        const packsRaw = await fs.readFile(path.join(rootDir, 'packs.json'), 'utf8');
+        const packsJson = JSON.parse(packsRaw) as unknown;
+        updatedHtml = replaceHtmlMarkerBlock(
+          updatedHtml,
+          HTML_PACKS_START_MARKER,
+          HTML_PACKS_END_MARKER,
+          packsJson
+        );
+      } catch {
+        // packs.json absent or invalid JSON; preserve existing PACKS_DATA block
+      }
+
+      const normalized = updatedHtml.replace(/\r\n/g, '\n');
+      if (normalized !== originalHtml) {
+        await fs.writeFile(htmlPath, normalized, 'utf8');
       }
     } catch {
       // scorecard.html absent or unreadable

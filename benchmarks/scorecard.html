@@ -3,22 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>atomic-dx Scorecard &amp; Hallucination Cliff Viewer</title>
+  <title>atomic-dx — DXC Command Center</title>
   <style>
     :root {
-      --bg-canvas: #0b1120;
-      --bg-surface: #111827;
-      --bg-elevated: #1e293b;
-      --border-subtle: #334155;
-      --fg-primary: #f8fafc;
-      --fg-muted: #94a3b8;
+      --bg-canvas: #090d16;
+      --bg-surface: #0f1623;
+      --bg-elevated: #162032;
+      --bg-code: #070b12;
+      --border-subtle: #243249;
+      --border-strong: #364968;
+      --fg-primary: #f1f5f9;
+      --fg-secondary: #cbd5e1;
+      --fg-muted: #8b9bb4;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
       --accent-strong: #0284c7;
-      --ok: #22c55e;
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
       --warn: #f59e0b;
-      --danger: #ef4444;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --bridge: #a78bfa;
+      --bridge-soft: rgba(167, 139, 250, 0.14);
       --baseline-bar: #475569;
       --uplift-bar: #38bdf8;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
       --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -27,16 +37,26 @@
       --bg-canvas: #f8fafc;
       --bg-surface: #ffffff;
       --bg-elevated: #f1f5f9;
-      --border-subtle: #cbd5e1;
+      --bg-code: #0f172a;
+      --border-subtle: #dbe3ee;
+      --border-strong: #b6c4d8;
       --fg-primary: #0f172a;
-      --fg-muted: #475569;
+      --fg-secondary: #334155;
+      --fg-muted: #52637a;
       --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.1);
       --accent-strong: #075985;
       --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.1);
       --warn: #b45309;
-      --danger: #b91c1c;
+      --warn-soft: rgba(180, 83, 9, 0.1);
+      --danger: #be123c;
+      --danger-soft: rgba(190, 18, 60, 0.1);
+      --bridge: #6d28d9;
+      --bridge-soft: rgba(109, 40, 217, 0.1);
       --baseline-bar: #94a3b8;
       --uplift-bar: #0284c7;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -47,41 +67,64 @@
       color: var(--fg-primary);
       line-height: 1.5;
       font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 24px 20px 56px;
+      padding: 24px 20px 64px;
     }
 
-    header {
+    .masthead {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      display: inline-block;
     }
 
     h1 {
       margin: 0 0 6px;
       font-size: 1.65rem;
-      letter-spacing: -0.02em;
+      font-weight: 750;
+      letter-spacing: -0.025em;
     }
 
     .subtitle {
       margin: 0;
       color: var(--fg-muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      max-width: 72ch;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -92,7 +135,8 @@
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.875rem;
+      font-size: 0.84rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     button {
@@ -100,8 +144,24 @@
       font-weight: 600;
     }
 
-    button:hover {
+    button:hover, select:hover {
       border-color: var(--accent);
+    }
+
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #04111d;
     }
 
     .source-banner {
@@ -109,42 +169,62 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      font-size: 0.85rem;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
       color: var(--fg-muted);
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+    /* Accessible Tab Navigation */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+      padding-bottom: 10px;
     }
 
-    .kpi-card {
-      background: var(--bg-surface);
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      background: var(--bg-surface);
       color: var(--fg-muted);
-      margin-bottom: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
     }
 
-    .kpi-value {
-      font-size: 1.6rem;
-      font-weight: 700;
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--fg-primary);
+    }
+
+    .tab-count {
       font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--fg-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tabpanel[hidden] {
+      display: none;
     }
 
     .panel {
@@ -152,7 +232,8 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
     }
 
     .panel-header {
@@ -166,20 +247,57 @@
 
     .panel-title {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-desc {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--fg-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--fg-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 750;
+      font-family: var(--font-mono);
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+      align-items: center;
     }
 
     .cliff-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .cliff-card {
@@ -199,13 +317,10 @@
 
     .mono {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .bar-row {
-      margin: 8px 0;
-    }
-
+    .bar-row { margin: 8px 0; }
     .bar-meta {
       display: flex;
       justify-content: space-between;
@@ -216,7 +331,7 @@
 
     .bar-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.2);
       overflow: hidden;
@@ -234,19 +349,16 @@
       border-radius: 999px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
+    .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
     }
 
     th, td {
       text-align: left;
-      padding: 11px 10px;
+      padding: 10px 10px;
       border-bottom: 1px solid var(--border-subtle);
       white-space: nowrap;
     }
@@ -254,171 +366,489 @@
     th {
       color: var(--fg-muted);
       font-weight: 600;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .badge {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       border: 1px solid var(--border-subtle);
+      color: var(--fg-secondary);
     }
 
-    .badge-modern { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
-    .badge-legacy { color: #f59e0b; border-color: rgba(245, 158, 11, 0.4); }
-    .badge-universal { color: #a78bfa; border-color: rgba(167, 139, 250, 0.4); }
-    .badge-healthy { color: var(--ok); border-color: rgba(34, 197, 94, 0.4); }
-    .badge-drift { color: var(--danger); border-color: rgba(239, 68, 68, 0.4); }
-    .badge-delta { color: var(--ok); background: rgba(34, 197, 94, 0.12); border-color: transparent; }
+    .badge-modern { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); background: var(--accent-soft); }
+    .badge-legacy { color: var(--warn); border-color: rgba(245, 158, 11, 0.4); background: var(--warn-soft); }
+    .badge-bridge { color: var(--bridge); border-color: rgba(167, 139, 250, 0.4); background: var(--bridge-soft); }
+    .badge-universal { color: var(--fg-secondary); border-color: var(--border-strong); }
+    .badge-healthy { color: var(--ok); border-color: rgba(16, 185, 129, 0.4); background: var(--ok-soft); }
+    .badge-drift { color: var(--danger); border-color: rgba(244, 63, 94, 0.4); background: var(--danger-soft); }
+    .badge-delta { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
 
     .empty-note {
       color: var(--fg-muted);
-      font-size: 0.9rem;
-      padding: 12px 0;
+      font-size: 0.88rem;
+      padding: 10px 0;
+    }
+
+    /* Tab 2: Pack Explorer */
+    .pack-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .pack-layout { grid-template-columns: 1fr; }
+    }
+
+    .pack-list {
+      display: grid;
+      gap: 8px;
+      max-height: 680px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .pack-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pack-item[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pack-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .pack-item-desc {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--fg-muted);
+      line-height: 1.4;
+    }
+
+    .detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .safety-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--ok-soft);
+      font-size: 0.84rem;
+    }
+
+    .conflict-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--warn-soft);
+      font-size: 0.84rem;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .plugin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .runtime-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .runtime-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      border-radius: 7px;
+      background: var(--bg-elevated);
+    }
+
+    .runtime-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .code-shell {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+
+    /* Tab 3: Atomic Codegen Preview */
+    .codegen-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .codegen-split {
+      display: grid;
+      grid-template-columns: minmax(300px, 420px) 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .codegen-targets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .codegen-targets.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 1080px) {
+      .codegen-split { grid-template-columns: 1fr; }
+      .codegen-targets { grid-template-columns: 1fr; }
+    }
+
+    .target-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .target-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .target-card-head strong {
+      font-size: 0.86rem;
+    }
+
+    .cli-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      margin-bottom: 16px;
+    }
+
+    .cli-bar code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
+    <header class="masthead">
       <div>
-        <h1>atomic-dx Scorecard &amp; Hallucination Cliff Viewer</h1>
-        <p class="subtitle">Cross-catalog BM25 Trigger F1, Baseline vs. With-Skill pass@1 uplift, SkillShift drift, and Modern/Legacy generation isolation</p>
+        <div class="brand-eyebrow"><span class="brand-dot" aria-hidden="true"></span> atomic-dx · Enterprise DXC Engineering Suite</div>
+        <h1>atomic-dx DXC Command Center</h1>
+        <p class="subtitle">Offline-capable engineering workbench: BM25 Trigger F1 &amp; Hallucination Cliff telemetry, 16 Role+Generation Packs with 6-runtime installers, and deterministic Cross-DXP Atomic Codegen.</p>
       </div>
       <div class="toolbar">
-        <button id="copyMdBtn" type="button">Copy Markdown Summary</button>
-        <button id="exportCsvBtn" type="button">Export CSV</button>
         <button id="themeToggle" type="button" aria-label="Toggle color theme">Toggle Light / Dark</button>
-        <button id="reloadBtn" type="button">Reload scorecard.json</button>
+        <button id="reloadBtn" type="button">Reload Live JSON</button>
       </div>
     </header>
 
     <div class="source-banner" id="sourceBanner">
-      <span id="sourceStatus">Loading ./scorecard.json...</span>
+      <span id="sourceStatus">Loading ./scorecard.json and ../packs.json...</span>
       <span class="mono" id="generatedAt">--</span>
     </div>
 
-    <section class="kpi-grid" aria-label="Aggregate evaluation metrics">
-      <div class="kpi-card">
-        <div class="kpi-label">Plugins Evaluated</div>
-        <div class="kpi-value" id="kpiPlugins">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Skills Evaluated</div>
-        <div class="kpi-value" id="kpiSkills">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Trigger F1</div>
-        <div class="kpi-value" id="kpiF1">0.0%</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Tasks Passed</div>
-        <div class="kpi-value" id="kpiTasks">0/0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Trigger Collisions</div>
-        <div class="kpi-value" id="kpiCollisions">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Drift Flags</div>
-        <div class="kpi-value" id="kpiDrift">0</div>
-      </div>
-    </section>
+    <div class="tablist" role="tablist" aria-label="atomic-dx Command Center Sections" id="commandTabs">
+      <button class="tab-btn" role="tab" id="tab-evals" aria-selected="true" aria-controls="panel-evals" tabindex="0">
+        Eval Scorecard &amp; Cliff <span class="tab-count" id="tabCountEvals">15</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-packs" aria-selected="false" aria-controls="panel-packs" tabindex="-1">
+        Role + Generation Packs <span class="tab-count" id="tabCountPacks">16</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-codegen" aria-selected="false" aria-controls="panel-codegen" tabindex="-1">
+        Cross-DXP Atomic Codegen <span class="tab-count">4 targets</span>
+      </button>
+    </div>
 
-    <section class="panel" aria-labelledby="cliffHeading">
-      <div class="panel-header">
-        <h2 class="panel-title" id="cliffHeading">Hallucination Cliff &amp; Pass@1 Uplift</h2>
-        <div class="filters">
-          <input id="searchInput" type="search" placeholder="Filter plugin or platform..." aria-label="Filter plugins" />
-          <select id="platformFilter" aria-label="Filter by platform">
-            <option value="all">All Platforms</option>
-            <option value="sitecore">Sitecore</option>
-            <option value="optimizely">Optimizely</option>
-            <option value="umbraco">Umbraco</option>
-            <option value="universal">Universal</option>
-          </select>
-          <select id="genFilter" aria-label="Filter by generation">
-            <option value="all">All Generations</option>
-            <option value="modern">Modern</option>
-            <option value="legacy">Legacy</option>
-            <option value="universal">Universal</option>
-          </select>
-          <select id="driftFilter" aria-label="Filter by drift status">
-            <option value="all">All Drift States</option>
-            <option value="healthy">Healthy (&gt;= +2%)</option>
-            <option value="candidate-for-deprecation">Candidate for Deprecation</option>
-          </select>
-          <select id="sortSelect" aria-label="Sort plugins">
-            <option value="uplift-desc">Uplift (High -&gt; Low)</option>
-            <option value="name-asc">Plugin Name (A -&gt; Z)</option>
-            <option value="f1-desc">Trigger F1</option>
-          </select>
+    <!-- TAB 1: EVAL SCORECARD & HALLUCINATION CLIFF -->
+    <section class="tabpanel" role="tabpanel" id="panel-evals" aria-labelledby="tab-evals" tabindex="0">
+      <section class="kpi-grid" aria-label="Aggregate evaluation metrics">
+        <div class="kpi-card">
+          <div class="kpi-label">Plugins Evaluated</div>
+          <div class="kpi-value" id="kpiPlugins">0</div>
         </div>
-      </div>
-      <div class="cliff-grid" id="cliffGrid"></div>
+        <div class="kpi-card">
+          <div class="kpi-label">Skills Evaluated</div>
+          <div class="kpi-value" id="kpiSkills">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Trigger F1</div>
+          <div class="kpi-value" id="kpiF1">0.0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tasks Passed</div>
+          <div class="kpi-value" id="kpiTasks">0/0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Trigger Collisions</div>
+          <div class="kpi-value" id="kpiCollisions">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Drift Flags</div>
+          <div class="kpi-value" id="kpiDrift">0</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="cliffHeading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="cliffHeading">Hallucination Cliff &amp; Pass@1 Uplift</h2>
+            <p class="panel-desc">Baseline (no skill) vs. with atomic-dx skill pass@1 uplift across modern and legacy DXP estates.</p>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Filter plugin or platform..." aria-label="Filter plugins" />
+            <select id="platformFilter" aria-label="Filter by platform">
+              <option value="all">All Platforms</option>
+              <option value="sitecore">Sitecore</option>
+              <option value="optimizely">Optimizely</option>
+              <option value="umbraco">Umbraco</option>
+              <option value="universal">Universal</option>
+            </select>
+            <select id="genFilter" aria-label="Filter by generation">
+              <option value="all">All Generations</option>
+              <option value="modern">Modern</option>
+              <option value="legacy">Legacy</option>
+              <option value="universal">Universal</option>
+            </select>
+            <select id="driftFilter" aria-label="Filter by drift status">
+              <option value="all">All Drift States</option>
+              <option value="healthy">Healthy (&gt;= +2%)</option>
+              <option value="candidate-for-deprecation">Candidate for Deprecation</option>
+            </select>
+            <select id="sortSelect" aria-label="Sort plugins">
+              <option value="uplift-desc">Uplift (High -&gt; Low)</option>
+              <option value="name-asc">Plugin Name (A -&gt; Z)</option>
+              <option value="f1-desc">Trigger F1</option>
+            </select>
+            <button id="copyMdBtn" type="button">Copy Markdown Summary</button>
+            <button id="exportCsvBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="cliff-grid" id="cliffGrid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="matrixHeading">
+        <div class="panel-header">
+          <h2 class="panel-title" id="matrixHeading">Plugin Evaluation Matrix</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plugin</th>
+                <th>Platform</th>
+                <th>Generation</th>
+                <th>Skills</th>
+                <th>Recall</th>
+                <th>Precision</th>
+                <th>Trigger F1</th>
+                <th>Tasks</th>
+                <th>Baseline -&gt; Current</th>
+                <th>Uplift</th>
+                <th>Drift Status</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="collisionsHeading">
+        <div class="panel-header">
+          <h2 class="panel-title" id="collisionsHeading">Cross-Catalog &amp; Cross-Generation Collisions</h2>
+        </div>
+        <div id="collisionsPanel" class="empty-note">No collisions detected.</div>
+      </section>
     </section>
 
-    <section class="panel" aria-labelledby="matrixHeading">
-      <div class="panel-header">
-        <h2 class="panel-title" id="matrixHeading">Plugin Evaluation Matrix</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Plugin</th>
-              <th>Platform</th>
-              <th>Generation</th>
-              <th>Skills</th>
-              <th>Recall</th>
-              <th>Precision</th>
-              <th>Trigger F1</th>
-              <th>Tasks</th>
-              <th>Baseline -&gt; Current</th>
-              <th>Uplift</th>
-              <th>Drift Status</th>
-            </tr>
-          </thead>
-          <tbody id="matrixBody"></tbody>
-        </table>
-      </div>
+    <!-- TAB 2: ROLE + GENERATION PACK EXPLORER -->
+    <section class="tabpanel" role="tabpanel" id="panel-packs" aria-labelledby="tab-packs" tabindex="0" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Role + Generation Pack Explorer</h2>
+            <p class="panel-desc">Select any of the 16 curated packs to inspect included plugins, active <code>atomic-secops</code> floor, generation conflict boundaries, and 6-runtime install commands.</p>
+          </div>
+          <div class="filters">
+            <input id="packSearchInput" type="search" placeholder="Filter packs or roles..." aria-label="Filter packs" />
+            <select id="packGenFilter" aria-label="Filter packs by generation">
+              <option value="all">All Generations</option>
+              <option value="modern">Modern</option>
+              <option value="legacy">Legacy</option>
+              <option value="bridge">Bridge</option>
+              <option value="universal">Universal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pack-layout">
+          <div class="pack-list" id="packList" aria-label="Available packs"></div>
+          <div class="detail-stack" id="packDetail"></div>
+        </div>
+      </section>
     </section>
 
-    <section class="panel" aria-labelledby="collisionsHeading">
-      <div class="panel-header">
-        <h2 class="panel-title" id="collisionsHeading">Cross-Catalog &amp; Cross-Generation Collisions</h2>
-      </div>
-      <div id="collisionsPanel" class="empty-note">No collisions detected.</div>
+    <!-- TAB 3: CROSS-DXP ATOMIC CODEGEN PREVIEW -->
+    <section class="tabpanel" role="tabpanel" id="panel-codegen" aria-labelledby="tab-codegen" tabindex="0" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Cross-DXP Atomic Codegen Preview (<code>atomic-dx generate</code>)</h2>
+            <p class="panel-desc">One vendor-neutral <code>atomic-content-model.json</code> compiles deterministically into SitecoreAI Content SDK 1.x, Optimizely CMS 13 (.NET 10), Umbraco 17 LTS, and BA/QA Gherkin with zero legacy API bleed.</p>
+          </div>
+          <div class="filters">
+            <label for="codegenEntitySelect" class="mono">Entity:</label>
+            <select id="codegenEntitySelect" aria-label="Select canonical entity">
+              <option value="heroBanner">heroBanner (Organism)</option>
+              <option value="productTile">productTile (Molecule)</option>
+              <option value="ctaButton">ctaButton (Atom)</option>
+              <option value="landingPageTemplate">landingPageTemplate (Template)</option>
+            </select>
+            <label for="codegenTargetSelect" class="mono">Target:</label>
+            <select id="codegenTargetSelect" aria-label="Select codegen target view">
+              <option value="all">All 4 Targets (Side-by-Side)</option>
+              <option value="sitecore">SitecoreAI Content SDK 1.x</option>
+              <option value="optimizely">Optimizely CMS 13 (.NET 10)</option>
+              <option value="umbraco">Umbraco 17 LTS (uSync + Lit)</option>
+              <option value="gherkin">BA / QA Gherkin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cli-bar">
+          <code id="codegenCliCmd">pnpm exec tsx packages/cli/src/cli.ts generate --model plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/assets/sample-atomic-model.json --out ./generated --target all</code>
+          <button id="copyCodegenCmdBtn" class="btn-primary" type="button">Copy atomic-dx generate Command</button>
+        </div>
+
+        <div class="codegen-split">
+          <div class="code-shell">
+            <div class="code-head">
+              <span>Canonical Input · atomic-content-model.json</span>
+              <span class="badge badge-universal" id="codegenEntityBadge">organism</span>
+            </div>
+            <pre id="canonicalJsonPreview"></pre>
+          </div>
+          <div class="codegen-targets" id="codegenTargetsGrid"></div>
+        </div>
+      </section>
     </section>
   </div>
 
   <script>
     const FALLBACK_META = {
-      "atomic-core": { platform: "universal", generation: "universal" },
-      "atomic-secops": { platform: "universal", generation: "universal" },
-      "dxc-strategy-presales": { platform: "universal", generation: "universal" },
-      "dxc-ux-design-systems": { platform: "universal", generation: "universal" },
-      "dxc-ba-delivery": { platform: "universal", generation: "universal" },
-      "dxc-sitecore": { platform: "sitecore", generation: "modern" },
-      "dxc-sitecore-legacy": { platform: "sitecore", generation: "legacy" },
-      "dxc-optimizely": { platform: "optimizely", generation: "modern" },
-      "dxc-optimizely-legacy": { platform: "optimizely", generation: "legacy" },
-      "dxc-umbraco": { platform: "umbraco", generation: "modern" },
-      "dxc-umbraco-legacy": { platform: "umbraco", generation: "legacy" },
-      "dxc-agentic-commerce": { platform: "universal", generation: "modern" },
-      "dxc-composable-fe": { platform: "universal", generation: "modern" },
-      "dxc-migration-data": { platform: "universal", generation: "universal" },
-      "dxc-qa-launch-growth": { platform: "universal", generation: "universal" }
+      "atomic-core": { platform: "universal", generation: "universal", skills: ["skill-author-eval", "multi-runtime-compiler", "skillshift-drift-audit"], conflictsWith: [] },
+      "atomic-secops": { platform: "universal", generation: "universal", skills: ["client-isolation-guard", "toxic-skills-auditor", "pci-pii-egress-check"], conflictsWith: [] },
+      "dxc-strategy-presales": { platform: "universal", generation: "universal", skills: ["rfp-discovery-synthesizer", "dxc-platform-selector", "sow-sizing-estimator"], conflictsWith: [] },
+      "dxc-ux-design-systems": { platform: "universal", generation: "universal", skills: ["atomic-design-to-schema", "ux-ia-checkout-teardown", "wcag-inclusive-design"], conflictsWith: [] },
+      "dxc-ba-delivery": { platform: "universal", generation: "universal", skills: ["dxc-story-ac-craft", "exec-steerco-raid", "uat-cutover-orchestrator"], conflictsWith: [] },
+      "dxc-sitecore": { platform: "sitecore", generation: "modern", skills: ["sitecore-content-sdk-arch", "sitecore-ordercloud-b2b", "sitecore-mcp-orchestrator"], conflictsWith: ["dxc-sitecore-legacy"] },
+      "dxc-sitecore-legacy": { platform: "sitecore", generation: "legacy", skills: ["sitecore-xp-helix-maint", "sitecore-xp-eol-triage", "sitecore-xp-to-sitecoreai-bridge"], conflictsWith: ["dxc-sitecore"] },
+      "dxc-optimizely": { platform: "optimizely", generation: "modern", skills: ["optimizely-cms13-graph-arch", "optimizely-commerce-15-configured", "optimizely-mark-experimentation-geo"], conflictsWith: ["dxc-optimizely-legacy"] },
+      "dxc-optimizely-legacy": { platform: "optimizely", generation: "legacy", skills: ["optimizely-cms11-12-maint", "optimizely-find-to-graph-migrator", "optimizely-12-to-13-bridge"], conflictsWith: ["dxc-optimizely"] },
+      "dxc-umbraco": { platform: "umbraco", generation: "modern", skills: ["umbraco-17-lts-compose", "umbraco-bellissima-commerce", "umbraco-mcp-chaining-ops"], conflictsWith: ["dxc-umbraco-legacy"] },
+      "dxc-umbraco-legacy": { platform: "umbraco", generation: "legacy", skills: ["umbraco-8-10-13-eol-maint", "umbraco-angularjs-inventory", "umbraco-13-to-17-bridge"], conflictsWith: ["dxc-umbraco"] },
+      "dxc-agentic-commerce": { platform: "universal", generation: "modern", skills: ["agentic-checkout-ucp-acp", "composable-commerce-mesh", "catalog-pricing-feed-audit"], conflictsWith: [] },
+      "dxc-composable-fe": { platform: "universal", generation: "modern", skills: ["dxc-edge-storefront", "atomic-ui-craft"], conflictsWith: [] },
+      "dxc-migration-data": { platform: "universal", generation: "universal", skills: ["content-catalog-etl", "seo-redirect-parity"], conflictsWith: [] },
+      "dxc-qa-launch-growth": { platform: "universal", generation: "universal", skills: ["peak-launch-gate", "cro-analytics-geo", "launch-eval-scorecard"], conflictsWith: [] }
     };
+
+    const RUNTIMES = ["antigravity", "claude-code", "cursor", "codex", "gemini-cli", "skills-sh"];
 
     const FALLBACK_SCORECARD = /* SCORECARD_DATA:START */
 {
   "ok": true,
-  "generatedAt": "2026-11-28T17:29:07.257Z",
+  "generatedAt": "2026-11-28T17:55:13.136Z",
   "mode": "deterministic",
   "aggregate": {
     "pluginsEvaluated": 15,
@@ -633,8 +1063,383 @@
 }
     /* SCORECARD_DATA:END */;
 
+    const FALLBACK_PACKS = /* PACKS_DATA:START */
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-28T17:55:08.513Z",
+  "packCount": 16,
+  "packs": [
+    {
+      "id": "strategy",
+      "displayName": "Strategy & Discovery",
+      "description": "Product discovery, domain architecture, content strategy, and governance.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "strategy",
+        "architect"
+      ],
+      "plugins": [
+        "atomic-core",
+        "atomic-secops",
+        "dxc-strategy-presales"
+      ]
+    },
+    {
+      "id": "design",
+      "displayName": "Atomic Design & UX",
+      "description": "Vendor-neutral Atomic Design systems, Figma contracts, and UX accessibility specs.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "ux",
+        "frontend"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-composable-fe",
+        "dxc-ux-design-systems"
+      ]
+    },
+    {
+      "id": "delivery",
+      "displayName": "BA & QA Delivery",
+      "description": "Business analysis acceptance criteria, content-model verification, and QA gates.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "ba",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-ba-delivery",
+        "dxc-qa-launch-growth",
+        "dxc-strategy-presales"
+      ]
+    },
+    {
+      "id": "sitecore",
+      "displayName": "SitecoreAI / XM Cloud (Modern)",
+      "description": "Modern SitecoreAI / XM Cloud headless delivery using @sitecore-content-sdk/nextjs.",
+      "platform": "sitecore",
+      "generation": "modern",
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-sitecore"
+      ]
+    },
+    {
+      "id": "sitecore-legacy",
+      "displayName": "Sitecore Legacy (XP / XM 9–10.4)",
+      "description": "Legacy Sitecore XP / XM 9–10.4 (net48, MVC, Helix, JSS) maintenance and hardening.",
+      "platform": "sitecore",
+      "generation": "legacy",
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-sitecore-legacy"
+      ]
+    },
+    {
+      "id": "sitecore-migrate",
+      "displayName": "Sitecore XP -> SitecoreAI Migrate",
+      "description": "Upgrade bridge from Sitecore XP / JSS to SitecoreAI Content SDK and XM Cloud.",
+      "platform": "sitecore",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-sitecore-legacy"
+      ]
+    },
+    {
+      "id": "optimizely",
+      "displayName": "Optimizely CMS 13 + Graph (Modern)",
+      "description": "Modern Optimizely CMS 13 (net10.0) with Optimizely Graph and SaaS Core.",
+      "platform": "optimizely",
+      "generation": "modern",
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-optimizely"
+      ]
+    },
+    {
+      "id": "optimizely-legacy",
+      "displayName": "Optimizely CMS 12 + Find (Legacy)",
+      "description": "Legacy Optimizely CMS 12 (net8.0) with EPiServer.Find and Commerce 14.",
+      "platform": "optimizely",
+      "generation": "legacy",
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-optimizely-legacy"
+      ]
+    },
+    {
+      "id": "optimizely-migrate",
+      "displayName": "Optimizely CMS 12 -> CMS 13 Migrate",
+      "description": "Upgrade bridge from Optimizely CMS 12 / Find to CMS 13 / Optimizely Graph.",
+      "platform": "optimizely",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-optimizely-legacy"
+      ]
+    },
+    {
+      "id": "umbraco",
+      "displayName": "Umbraco 17 Bellissima (Modern)",
+      "description": "Modern Umbraco 17 (net10.0) with Bellissima Lit backoffice and Delivery API.",
+      "platform": "umbraco",
+      "generation": "modern",
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-umbraco"
+      ]
+    },
+    {
+      "id": "umbraco-legacy",
+      "displayName": "Umbraco 13 LTS (Legacy)",
+      "description": "Legacy Umbraco 13 LTS (net8.0) with AngularJS App_Plugins backoffice extensions.",
+      "platform": "umbraco",
+      "generation": "legacy",
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-umbraco-legacy"
+      ]
+    },
+    {
+      "id": "umbraco-migrate",
+      "displayName": "Umbraco 13 -> Umbraco 17 Migrate",
+      "description": "Upgrade bridge from Umbraco 13 AngularJS App_Plugins to Umbraco 17 Lit Bellissima.",
+      "platform": "umbraco",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-umbraco-legacy"
+      ]
+    },
+    {
+      "id": "commerce",
+      "displayName": "Agentic Commerce (UCP / ACP / MCP)",
+      "description": "B2B/B2C commerce contracts, UCP discovery, ACP delegated checkout, and MCP tools.",
+      "platform": "multi",
+      "generation": "modern",
+      "roles": [
+        "commerce",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-agentic-commerce",
+        "dxc-optimizely",
+        "dxc-sitecore",
+        "dxc-umbraco"
+      ]
+    },
+    {
+      "id": "frontend",
+      "displayName": "Composable Frontend",
+      "description": "Next.js, React, Lit Web Components, Core Web Vitals, and WCAG accessibility.",
+      "platform": "universal",
+      "generation": "modern",
+      "roles": [
+        "frontend",
+        "ux",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-composable-fe",
+        "dxc-optimizely",
+        "dxc-sitecore",
+        "dxc-umbraco"
+      ]
+    },
+    {
+      "id": "migration",
+      "displayName": "Cross-DXP Migration",
+      "description": "Cross-platform content-model parity, URL redirect mapping, and cutover verification.",
+      "platform": "multi",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "ba",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-optimizely-legacy",
+        "dxc-sitecore-legacy",
+        "dxc-umbraco-legacy"
+      ]
+    },
+    {
+      "id": "launch-growth",
+      "displayName": "Launch & Growth",
+      "description": "Technical SEO, structured data, experimentation, telemetry, and production readiness.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "growth",
+        "qa",
+        "strategy"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-qa-launch-growth"
+      ]
+    }
+  ]
+}
+    /* PACKS_DATA:END */;
+
+    const CANONICAL_MODEL = {
+      schemaVersion: "1.0.0",
+      project: {
+        name: "Enterprise Composable Storefront",
+        targetPlatform: "multi-dxp",
+        targetGeneration: "modern",
+        defaultLocale: "en-US",
+        supportedLocales: ["en-US", "de-DE", "ja-JP"]
+      },
+      entities: {
+        heroBanner: {
+          id: "heroBanner",
+          name: "Hero Banner",
+          atomicLevel: "organism",
+          category: "layout",
+          reusable: true,
+          fields: [
+            { key: "eyebrow", label: "Eyebrow", type: "text", required: false, localized: true },
+            { key: "headline", label: "Headline", type: "text", required: true, localized: true, validation: { maxLength: 90 } },
+            { key: "backgroundMedia", label: "Background Media", type: "media", required: true },
+            { key: "primaryCta", label: "Primary CTA", type: "reference", required: true, allowedTargets: ["ctaButton"] }
+          ],
+          compositionRefs: ["ctaButton"],
+          variants: ["split-left", "full-bleed"],
+          accessibility: {
+            wcagLevel: "AA",
+            ariaRequirements: ["Single h1 per page or semantic h2 when secondary", "Text contrast >= 4.5:1 over media scrim"]
+          },
+          qaAcceptanceCriteria: ["Maintains >= 4.5:1 contrast with scrim enabled"],
+          platformHints: {
+            sitecore: "HeroBanner rendering with Content SDK field helpers",
+            optimizely: "HeroBannerBlock mapped via Optimizely Graph",
+            umbraco: "heroBanner Element Type in Block Grid"
+          }
+        },
+        productTile: {
+          id: "productTile",
+          name: "Product Tile",
+          atomicLevel: "molecule",
+          category: "commerce",
+          reusable: true,
+          fields: [
+            { key: "sku", label: "SKU", type: "text", required: true },
+            { key: "title", label: "Product Title", type: "text", required: true, localized: true },
+            { key: "heroMedia", label: "Thumbnail", type: "media", required: true }
+          ],
+          compositionRefs: ["ctaButton"],
+          accessibility: {
+            wcagLevel: "AA",
+            ariaRequirements: ["Meaningful alt text on product thumbnail"]
+          },
+          qaAcceptanceCriteria: ["Displays localized title, price slot, and primary CTA"]
+        },
+        ctaButton: {
+          id: "ctaButton",
+          name: "CTA Button",
+          atomicLevel: "atom",
+          category: "content",
+          reusable: true,
+          fields: [
+            { key: "label", label: "Button Label", type: "text", required: true, localized: true, validation: { maxLength: 40 } },
+            { key: "href", label: "Destination Link", type: "link", required: true, localized: true },
+            { key: "variant", label: "Visual Variant", type: "enum", required: true, enumValues: ["primary", "secondary", "ghost"] }
+          ],
+          variants: ["primary", "secondary", "ghost"],
+          accessibility: {
+            wcagLevel: "AA",
+            ariaRequirements: ["Visible 3:1 focus indicator", "Accessible button or link name"]
+          },
+          qaAcceptanceCriteria: ["Renders keyboard-focusable control with non-empty label"]
+        },
+        landingPageTemplate: {
+          id: "landingPageTemplate",
+          name: "Landing Page Template",
+          atomicLevel: "template",
+          category: "layout",
+          reusable: true,
+          fields: [
+            { key: "sections", label: "Page Sections", type: "contentList", required: true, allowedTargets: ["heroBanner", "productTile"] }
+          ],
+          compositionRefs: ["heroBanner", "productTile"],
+          accessibility: {
+            wcagLevel: "AA",
+            ariaRequirements: ["Skip-to-main landmark", "Logical heading hierarchy"]
+          },
+          qaAcceptanceCriteria: ["Renders main landmark and ordered section slots"]
+        }
+      }
+    };
+
     let currentReport = FALLBACK_SCORECARD;
+    let currentPacks = FALLBACK_PACKS;
     let filteredPlugins = [];
+    let selectedPackId = "sitecore";
+    let selectedRuntime = "antigravity";
 
     function inferPlatform(pluginName) {
       if (FALLBACK_META[pluginName]) return FALLBACK_META[pluginName].platform;
@@ -665,7 +1470,82 @@
         .replace(/"/g, "&quot;");
     }
 
-    function render(report, sourceLabel) {
+    function pascalCase(id) {
+      return id.replace(/(^|[-_])([a-z])/g, (_, __, ch) => ch.toUpperCase());
+    }
+
+    function kebabCase(id) {
+      return id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+    }
+
+    function deterministicGuid(seed) {
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (let i = 0; i < seed.length; i++) {
+        h1 ^= seed.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ seed.charCodeAt(i), 0x85ebca6b) >>> 0;
+      }
+      const hex = (h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0")).repeat(2).slice(0, 32);
+      return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-5" + hex.slice(13, 16) + "-8" + hex.slice(17, 20) + "-" + hex.slice(20, 32);
+    }
+
+    async function copyTextWithFeedback(text, btn, feedbackLabel) {
+      const orig = btn.textContent;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        btn.textContent = feedbackLabel || "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch {
+        btn.textContent = "Copy Failed";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+    }
+
+    /* ---------- TAB SWITCHING & ARIA KEYBOARD NAV ---------- */
+    const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+    const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tabBtn, moveFocus) {
+      const targetPanelId = tabBtn.getAttribute("aria-controls");
+      for (const btn of tabButtons) {
+        const selected = btn === tabBtn;
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.setAttribute("tabindex", selected ? "0" : "-1");
+      }
+      for (const panel of tabPanels) {
+        panel.hidden = panel.id !== targetPanelId;
+      }
+      if (moveFocus) tabBtn.focus();
+    }
+
+    for (const btn of tabButtons) {
+      btn.addEventListener("click", () => activateTab(btn, false));
+      btn.addEventListener("keydown", (e) => {
+        const idx = tabButtons.indexOf(btn);
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabButtons.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          activateTab(tabButtons[nextIdx], true);
+        }
+      });
+    }
+
+    /* ---------- TAB 1: EVAL SCORECARD & HALLUCINATION CLIFF ---------- */
+    function renderScorecard(report, sourceLabel) {
       currentReport = report;
       const agg = report.aggregate || {};
       document.getElementById("sourceStatus").textContent = sourceLabel;
@@ -676,6 +1556,7 @@
       document.getElementById("kpiTasks").textContent = (agg.tasksPassed ?? 0) + "/" + (agg.tasksTotal ?? 0);
       document.getElementById("kpiCollisions").textContent = String(agg.collisionCount ?? 0);
       document.getElementById("kpiDrift").textContent = String(agg.driftFlagCount ?? 0);
+      document.getElementById("tabCountEvals").textContent = String(agg.pluginsEvaluated ?? (report.plugins || []).length);
 
       applyFilters();
       renderCollisions(report.collisions || []);
@@ -787,28 +1668,6 @@
       return lines.join("\n");
     }
 
-    async function copyMarkdownSummary() {
-      const md = buildMarkdownSummary();
-      const btn = document.getElementById("copyMdBtn");
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(md);
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = md;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
-        }
-        const orig = btn.textContent;
-        btn.textContent = "Copied Markdown!";
-        setTimeout(() => { btn.textContent = orig; }, 1600);
-      } catch {
-        btn.textContent = "Copy Failed";
-      }
-    }
-
     function exportCsv() {
       const header = ["plugin", "platform", "generation", "skillsEvaluated", "triggerRecall", "triggerPrecision", "triggerF1", "tasksPassed", "tasksTotal", "avgBaselinePassAt1", "avgCurrentPassAt1", "deltaPassAt1", "driftStatus"];
       const rows = filteredPlugins.map((p) => [
@@ -853,19 +1712,411 @@
         '</tbody></table>';
     }
 
-    async function loadScorecard() {
+    /* ---------- TAB 2: ROLE + GENERATION PACK EXPLORER ---------- */
+    function buildInstallCommands(pack, runtime) {
+      const plugins = pack.plugins || [];
+      if (runtime === "antigravity") {
+        return plugins.map((p) => "cp -r ./dist/antigravity/plugins/" + p + " ~/.gemini/antigravity/plugins/" + p).join("\n");
+      }
+      if (runtime === "claude-code") {
+        return [
+          "claude plugin marketplace add ./dist/claude-code",
+          ...plugins.map((p) => "claude plugin install " + p + "@atomic-dx")
+        ].join("\n");
+      }
+      if (runtime === "cursor") {
+        return [
+          "# Register ./dist/cursor/.cursor-plugin/marketplace.json or copy per plugin:",
+          ...plugins.map((p) => "cp -r ./dist/cursor/plugins/" + p + " .cursor/plugins/" + p)
+        ].join("\n");
+      }
+      if (runtime === "codex") {
+        return [
+          "# Register ./dist/codex/.agents/plugins/marketplace.json or copy per plugin:",
+          ...plugins.map((p) => "cp -r ./dist/codex/plugins/" + p + " .agents/plugins/" + p)
+        ].join("\n");
+      }
+      if (runtime === "gemini-cli") {
+        return plugins.map((p) => "gemini extensions install ./dist/gemini-cli/plugins/" + p).join("\n");
+      }
+      const skills = plugins.flatMap((p) => (FALLBACK_META[p] && FALLBACK_META[p].skills) ? FALLBACK_META[p].skills : []);
+      if (skills.length === 0) return "npx skills add ./dist/skills-sh --all";
+      return skills.map((s) => "npx skills add ./dist/skills-sh --skill " + s).join("\n");
+    }
+
+    function getPackConflicts(pack) {
+      const conflicts = [];
+      const plugins = pack.plugins || [];
+      for (const pluginName of plugins) {
+        const meta = FALLBACK_META[pluginName];
+        if (meta && Array.isArray(meta.conflictsWith)) {
+          for (const target of meta.conflictsWith) {
+            conflicts.push({ active: pluginName, excluded: target });
+          }
+        }
+      }
+      return conflicts;
+    }
+
+    function renderPacksExplorer() {
+      const packs = (currentPacks && Array.isArray(currentPacks.packs)) ? currentPacks.packs : [];
+      document.getElementById("tabCountPacks").textContent = String(packs.length);
+
+      const q = document.getElementById("packSearchInput").value.trim().toLowerCase();
+      const gen = document.getElementById("packGenFilter").value;
+
+      const filtered = packs.filter((pk) => {
+        if (gen !== "all" && pk.generation !== gen) return false;
+        if (q) {
+          const hay = [pk.id, pk.displayName, pk.description, pk.platform, ...(pk.roles || []), ...(pk.plugins || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("packList");
+      const detailEl = document.getElementById("packDetail");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-note">No packs match the active filter.</div>';
+        detailEl.innerHTML = '<div class="empty-note">Select a pack to inspect its plugins and install commands.</div>';
+        return;
+      }
+
+      if (!filtered.some((p) => p.id === selectedPackId)) {
+        selectedPackId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map((pk) => {
+        const active = pk.id === selectedPackId;
+        const genClass = "badge-" + esc(pk.generation || "universal");
+        return [
+          '<button type="button" class="pack-item" data-pack-id="' + esc(pk.id) + '" aria-pressed="' + (active ? "true" : "false") + '">',
+          '  <span class="pack-item-top">',
+          '    <strong class="mono">' + esc(pk.id) + '</strong>',
+          '    <span><span class="badge">' + esc(pk.platform) + '</span> <span class="badge ' + genClass + '">' + esc(pk.generation) + '</span></span>',
+          '  </span>',
+          '  <span style="font-weight:600; font-size:0.86rem;">' + esc(pk.displayName) + '</span>',
+          '  <span class="pack-item-desc">' + esc(pk.description) + '</span>',
+          '</button>'
+        ].join("\n");
+      }).join("\n");
+
+      for (const btn of listEl.querySelectorAll("[data-pack-id]")) {
+        btn.addEventListener("click", () => {
+          selectedPackId = btn.getAttribute("data-pack-id");
+          renderPacksExplorer();
+        });
+      }
+
+      const selected = filtered.find((p) => p.id === selectedPackId) || filtered[0];
+      const hasSecops = (selected.plugins || []).includes("atomic-secops");
+      const conflicts = getPackConflicts(selected);
+      const installCmd = buildInstallCommands(selected, selectedRuntime);
+      const cliGenCmd = "pnpm exec tsx packages/cli/src/cli.ts install-cmd --pack " + selected.id + " --target " + selectedRuntime;
+
+      const conflictHtml = conflicts.length > 0
+        ? '<div class="conflict-banner"><strong>Mutual-Exclusion Boundary (<code>conflictsWith</code>):</strong> ' +
+          conflicts.map((c) => '<span class="mono">' + esc(c.active) + '</span> isolates out <span class="mono">' + esc(c.excluded) + '</span>').join("; ") +
+          '. Legacy and modern platform APIs cannot cross-contaminate this workspace.</div>'
+        : '<div class="empty-note" style="padding:0;">No cross-generation conflicts declared; safe to combine with any platform generation pack.</div>';
+
+      detailEl.innerHTML = [
+        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start;">',
+        '  <div>',
+        '    <h3 style="margin:0 0 4px; font-size:1.15rem;">' + esc(selected.displayName) + ' <span class="mono" style="color:var(--accent);">(' + esc(selected.id) + ')</span></h3>',
+        '    <p class="panel-desc">' + esc(selected.description) + '</p>',
+        '  </div>',
+        '  <div class="pill-grid">',
+        '    <span class="badge">' + esc(selected.platform) + '</span>',
+        '    <span class="badge badge-' + esc(selected.generation) + '">' + esc(selected.generation) + '</span>',
+        '    <span class="badge">roles: ' + esc((selected.roles || []).join(", ")) + '</span>',
+        '  </div>',
+        '</div>',
+        hasSecops
+          ? '<div class="safety-banner"><span class="badge badge-healthy">SAFETY FLOOR ACTIVE</span><div><strong>atomic-secops</strong> enforced: <code>PreToolUse</code> client-workspace isolation guard (<code>.atomic-dx.json</code> boundary + secret/PAN blocking), toxic-flow capability checks, and PCI/PII egress rules.</div></div>'
+          : '',
+        '<div>',
+        '  <div class="kpi-label" style="margin-bottom:8px;">Included Plugins (' + (selected.plugins || []).length + ')</div>',
+        '  <div class="pill-grid">' + (selected.plugins || []).map((pl) => {
+            const g = inferGeneration(pl);
+            return '<span class="plugin-chip">' + esc(pl) + ' <span class="badge badge-' + esc(g) + '">' + esc(g) + '</span></span>';
+          }).join("") + '</div>',
+        '</div>',
+        '<div>',
+        '  <div class="kpi-label" style="margin-bottom:8px;">Generation Isolation &amp; Conflicts</div>',
+        '  ' + conflictHtml,
+        '</div>',
+        '<div>',
+        '  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">',
+        '    <div class="kpi-label" style="margin:0;">Install Commands (6 Compiled Runtimes)</div>',
+        '    <button type="button" id="copyCliInstallBtn">Copy CLI Lookup</button>',
+        '  </div>',
+        '  <div class="runtime-tabs" role="group" aria-label="Select target runtime">' +
+          RUNTIMES.map((rt) => '<button type="button" class="runtime-btn" data-runtime="' + rt + '" aria-pressed="' + (rt === selectedRuntime ? "true" : "false") + '">' + rt + '</button>').join("") +
+        '  </div>',
+        '  <div class="code-shell">',
+        '    <div class="code-head">',
+        '      <span>target: ' + esc(selectedRuntime) + ' · pack: ' + esc(selected.id) + '</span>',
+        '      <button type="button" class="btn-primary" id="copyRuntimeCmdBtn">Copy Install Command</button>',
+        '    </div>',
+        '    <pre id="packInstallPre">' + esc(installCmd) + '</pre>',
+        '  </div>',
+        '</div>'
+      ].join("\n");
+
+      for (const rtBtn of detailEl.querySelectorAll("[data-runtime]")) {
+        rtBtn.addEventListener("click", () => {
+          selectedRuntime = rtBtn.getAttribute("data-runtime");
+          renderPacksExplorer();
+        });
+      }
+
+      document.getElementById("copyRuntimeCmdBtn").addEventListener("click", (e) => {
+        copyTextWithFeedback(installCmd, e.currentTarget, "Copied Command!");
+      });
+      document.getElementById("copyCliInstallBtn").addEventListener("click", (e) => {
+        copyTextWithFeedback(cliGenCmd, e.currentTarget, "Copied CLI!");
+      });
+    }
+
+    /* ---------- TAB 3: CROSS-DXP ATOMIC CODEGEN PREVIEW ---------- */
+    function renderSitecorePreview(entity) {
+      const name = pascalCase(entity.id);
+      const variantType = entity.variants && entity.variants.length > 0
+        ? "\nexport type " + name + "Variant = " + entity.variants.map((v) => "'" + v + "'").join(" | ") + ";"
+        : "";
+      const fieldLines = entity.fields.map((f) => {
+        if (f.type === "media") return "  " + f.key + "?: ImageField;";
+        if (f.type === "link") return "  " + f.key + "?: LinkField;";
+        if (f.type === "richText") return "  " + f.key + "?: RichTextField;";
+        return "  " + f.key + "?: Field<string>;";
+      }).join("\n");
+      const firstText = entity.fields.find((f) => f.type === "text" || f.type === "richText");
+      const ariaNote = (entity.accessibility && entity.accessibility.ariaRequirements || []).join("; ");
+
+      return [
+        "// components/" + name + ".tsx (SitecoreAI Content SDK 1.x — Zero @sitecore-jss)",
+        "import React from 'react';",
+        "import { Text, type Field, type ImageField, type LinkField, type RichTextField } from '@sitecore-content-sdk/nextjs';",
+        variantType,
+        "",
+        "export interface " + name + "Fields {",
+        fieldLines,
+        "}",
+        "",
+        "// WCAG " + (entity.accessibility ? entity.accessibility.wcagLevel : "AA") + ": " + (ariaNote || "Semantic landmark"),
+        "export function " + name + "({ fields }: { fields: " + name + "Fields }) {",
+        "  return (",
+        '    <section data-component="' + entity.id + '" aria-label="' + entity.name + '">',
+        firstText ? '      <Text field={fields.' + firstText.key + '} />' : '      <span>' + entity.name + '</span>',
+        "    </section>",
+        "  );",
+        "}",
+        "",
+        "// serialization/atomic-model.module.json (SCS)",
+        '{ "namespace": "AtomicModel.' + name + '", "items": { "includes": [{ "name": "' + name + '", "path": "/sitecore/templates/Project/Atomic/' + name + '" }] } }'
+      ].join("\n");
+    }
+
+    function renderOptimizelyPreview(entity) {
+      const name = pascalCase(entity.id);
+      const guid = deterministicGuid("optimizely:" + entity.id);
+      const isPage = entity.atomicLevel === "template" || entity.atomicLevel === "page";
+      const baseClass = isPage ? "PageData" : "BlockData";
+      const props = entity.fields.map((f, idx) => {
+        const attrs = [
+          '    [Display(Name = "' + f.label + '", Order = ' + ((idx + 1) * 10) + ')]'
+        ];
+        if (f.required) attrs.push("    [Required]");
+        if (f.localized) attrs.push("    [CultureSpecific]");
+        let csType = "string";
+        if (f.type === "richText") csType = "XhtmlString";
+        else if (f.type === "media" || f.type === "reference") csType = "ContentReference";
+        else if (f.type === "contentList") csType = "ContentArea";
+        else if (f.type === "link") csType = "Url";
+        else if (f.type === "boolean") csType = "bool";
+        else if (f.type === "number") csType = "double";
+        return attrs.join("\n") + "\n    public virtual " + csType + (f.required ? "" : "?") + " " + pascalCase(f.key) + " { get; set; } = default!;";
+      }).join("\n\n");
+
+      const graphFields = entity.fields.map((f) => "  " + pascalCase(f.key)).join("\n");
+
+      return [
+        "// Models/" + name + ".cs (Optimizely CMS 13 .NET 10 — Zero EPiServer.Find / Newtonsoft)",
+        "using System.ComponentModel.DataAnnotations;",
+        "using EPiServer.Core;",
+        "using EPiServer.DataAnnotations;",
+        "",
+        '[ContentType(DisplayName = "' + entity.name + '", GUID = "' + guid + '")]',
+        "public class " + name + " : " + baseClass,
+        "{",
+        props,
+        "}",
+        "",
+        "# Graph/" + name + ".graphql",
+        "fragment " + name + "Fields on " + name + " {",
+        graphFields,
+        "}"
+      ].join("\n");
+    }
+
+    function renderUmbracoPreview(entity) {
+      const guid = deterministicGuid("umbraco:" + entity.id);
+      const tagName = "atomic-" + kebabCase(entity.id);
+      const className = pascalCase(entity.id) + "Element";
+      const isElement = entity.atomicLevel !== "template" && entity.atomicLevel !== "page";
+      const propsXml = entity.fields.map((f) => [
+        "    <GenericProperty>",
+        "      <Key>" + deterministicGuid("umbraco:" + entity.id + ":" + f.key) + "</Key>",
+        "      <Name>" + f.label + "</Name>",
+        "      <Alias>" + f.key + "</Alias>",
+        "      <Mandatory>" + String(Boolean(f.required)) + "</Mandatory>",
+        "      <Variations>" + (f.localized ? "Culture" : "Nothing") + "</Variations>",
+        "    </GenericProperty>"
+      ].join("\n")).join("\n");
+
+      return [
+        "<!-- uSync/v17/ContentTypes/" + entity.id + ".config (Umbraco 17 LTS) -->",
+        '<ContentType Key="' + guid + '" Alias="' + entity.id + '" Level="2">',
+        "  <Info>",
+        "    <Name>" + entity.name + "</Name>",
+        "    <IsElement>" + String(isElement) + "</IsElement>",
+        "    <Variations>Culture</Variations>",
+        "  </Info>",
+        "  <GenericProperties>",
+        propsXml,
+        "  </GenericProperties>",
+        "</ContentType>",
+        "",
+        "// bellissima/" + kebabCase(entity.id) + ".element.ts (Lit — Zero AngularJS)",
+        "import { html, customElement, property } from '@umbraco-cms/backoffice/external/lit';",
+        "import { UmbLitElement } from '@umbraco-cms/backoffice/lit-element';",
+        "",
+        "@customElement('" + tagName + "')",
+        "export class " + className + " extends UmbLitElement {",
+        "  @property({ type: Object }) value?: Record<string, unknown>;",
+        "  override render() {",
+        "    return html`<uui-box headline=\"" + entity.name + "\"><slot></slot></uui-box>`;",
+        "  }",
+        "}"
+      ].join("\n");
+    }
+
+    function renderGherkinPreview(entity) {
+      const reqFields = entity.fields.filter((f) => f.required).map((f) => f.key);
+      const a11y = (entity.accessibility && entity.accessibility.ariaRequirements) || [];
+      const ac = entity.qaAcceptanceCriteria || [];
+      const lines = [
+        "# features/" + kebabCase(entity.id) + ".feature",
+        "Feature: " + entity.name + " (" + entity.atomicLevel + ")",
+        "  Canonical entity '" + entity.id + "' verified across SitecoreAI, Optimizely CMS 13, and Umbraco 17",
+        "",
+        "  Scenario: Required schema fields and localized content parity",
+        "    Given the canonical model defines \"" + entity.id + "\"",
+        "    Then required fields [" + (reqFields.join(", ") || "none") + "] must be validated before publish",
+        "    And localized fields must resolve across locales \"en-US, de-DE, ja-JP\""
+      ];
+      for (const crit of ac) {
+        lines.push("", "  Scenario: QA acceptance — " + crit, "    When \"" + entity.name + "\" is rendered on storefront", "    Then " + crit);
+      }
+      if (a11y.length > 0) {
+        lines.push("", "  Scenario: WCAG " + (entity.accessibility ? entity.accessibility.wcagLevel : "AA") + " accessibility gate");
+        for (const req of a11y) {
+          lines.push("    And accessibility check verifies \"" + req + "\"");
+        }
+      }
+      return lines.join("\n");
+    }
+
+    function renderCodegenPreview() {
+      const entityId = document.getElementById("codegenEntitySelect").value;
+      const targetView = document.getElementById("codegenTargetSelect").value;
+      const entity = CANONICAL_MODEL.entities[entityId] || CANONICAL_MODEL.entities.heroBanner;
+
+      const cliCmd = "pnpm exec tsx packages/cli/src/cli.ts generate --model plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/assets/sample-atomic-model.json --out ./generated --target " + targetView;
+      document.getElementById("codegenCliCmd").textContent = cliCmd;
+      document.getElementById("codegenEntityBadge").textContent = entity.atomicLevel + " · " + entity.category;
+      document.getElementById("canonicalJsonPreview").textContent = JSON.stringify({
+        schemaVersion: CANONICAL_MODEL.schemaVersion,
+        project: CANONICAL_MODEL.project,
+        entity
+      }, null, 2);
+
+      const cards = [
+        {
+          id: "sitecore",
+          title: "SitecoreAI Content SDK 1.x",
+          badge: "TSX + SCS · Zero @sitecore-jss",
+          code: renderSitecorePreview(entity)
+        },
+        {
+          id: "optimizely",
+          title: "Optimizely CMS 13 (.NET 10)",
+          badge: "C# + Graph · Zero EPiServer.Find",
+          code: renderOptimizelyPreview(entity)
+        },
+        {
+          id: "umbraco",
+          title: "Umbraco 17 LTS",
+          badge: "uSync XML + Lit · Zero AngularJS",
+          code: renderUmbracoPreview(entity)
+        },
+        {
+          id: "gherkin",
+          title: "BA / QA Gherkin",
+          badge: "WCAG AA + Multi-Locale AC",
+          code: renderGherkinPreview(entity)
+        }
+      ].filter((c) => targetView === "all" || c.id === targetView);
+
+      const grid = document.getElementById("codegenTargetsGrid");
+      grid.className = targetView === "all" ? "codegen-targets" : "codegen-targets single-col";
+      grid.innerHTML = cards.map((c) => [
+        '<article class="target-card">',
+        '  <div class="target-card-head">',
+        '    <strong>' + esc(c.title) + '</strong>',
+        '    <span class="badge badge-modern">' + esc(c.badge) + '</span>',
+        '  </div>',
+        '  <pre>' + esc(c.code) + '</pre>',
+        '</article>'
+      ].join("\n")).join("\n");
+    }
+
+    /* ---------- DATA LOADING ---------- */
+    async function loadAllData() {
+      let scorecardLabel = "Offline / file:// mode — displaying inline synced baseline";
       try {
         const res = await fetch("./scorecard.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (Array.isArray(data.plugins) && data.plugins.length > 0) {
-          render(data, "Live data loaded from ./scorecard.json (" + (data.mode || "deterministic") + ")");
+          currentReport = data;
+          scorecardLabel = "Live data loaded from ./scorecard.json (" + (data.mode || "deterministic") + ")";
         } else {
-          render(FALLBACK_SCORECARD, "Live ./scorecard.json has 0 plugins yet — displaying reference baseline dataset");
+          currentReport = FALLBACK_SCORECARD;
+          scorecardLabel = "Live ./scorecard.json has 0 plugins — displaying inline baseline";
         }
-      } catch (err) {
-        render(FALLBACK_SCORECARD, "Offline / file:// mode — displaying inline fallback dataset");
+      } catch {
+        currentReport = FALLBACK_SCORECARD;
       }
+
+      try {
+        const packsRes = await fetch("../packs.json", { cache: "no-store" });
+        if (packsRes.ok) {
+          const packsData = await packsRes.json();
+          if (Array.isArray(packsData.packs) && packsData.packs.length > 0) {
+            currentPacks = packsData;
+            scorecardLabel += " + ../packs.json";
+          }
+        }
+      } catch {
+        currentPacks = FALLBACK_PACKS;
+      }
+
+      renderScorecard(currentReport, scorecardLabel);
+      renderPacksExplorer();
+      renderCodegenPreview();
     }
 
     document.getElementById("themeToggle").addEventListener("click", () => {
@@ -873,19 +2124,30 @@
       const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
     });
-    document.getElementById("copyMdBtn").addEventListener("click", copyMarkdownSummary);
+    document.getElementById("copyMdBtn").addEventListener("click", (e) => {
+      copyTextWithFeedback(buildMarkdownSummary(), e.currentTarget, "Copied Markdown!");
+    });
     document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
-    document.getElementById("reloadBtn").addEventListener("click", loadScorecard);
+    document.getElementById("reloadBtn").addEventListener("click", loadAllData);
     document.getElementById("searchInput").addEventListener("input", applyFilters);
     document.getElementById("platformFilter").addEventListener("change", applyFilters);
     document.getElementById("genFilter").addEventListener("change", applyFilters);
     document.getElementById("driftFilter").addEventListener("change", applyFilters);
     document.getElementById("sortSelect").addEventListener("change", applyFilters);
 
+    document.getElementById("packSearchInput").addEventListener("input", renderPacksExplorer);
+    document.getElementById("packGenFilter").addEventListener("change", renderPacksExplorer);
+
+    document.getElementById("codegenEntitySelect").addEventListener("change", renderCodegenPreview);
+    document.getElementById("codegenTargetSelect").addEventListener("change", renderCodegenPreview);
+    document.getElementById("copyCodegenCmdBtn").addEventListener("click", (e) => {
+      copyTextWithFeedback(document.getElementById("codegenCliCmd").textContent, e.currentTarget, "Copied Command!");
+    });
+
     if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
       document.documentElement.setAttribute("data-theme", "light");
     }
-    loadScorecard();
+    loadAllData();
   </script>
 </body>
 </html>
