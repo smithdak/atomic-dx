@@ -50,13 +50,6 @@
       "description": "Block legacy EPiServer.Find, BinaryFormatter, Newtonsoft.Json commerce order workflows, and direct card-storage APIs in modern Optimizely workspaces."
     }
   ],
-  "agents": [
-    {
-      "name": "optimizely-arch-reviewer",
-      "path": "agents/optimizely-arch-reviewer.md",
-      "description": "Context-quarantined Optimizely CMS 13 (.NET 10), Visual Builder, Optimizely Graph, Commerce Connect 15, Configured Commerce Spire, and Mark AI reviewer."
-    }
-  ],
   "mcpServers": {
     "opti-saas-cms": {
       "url": "https://cms.mcp.opal.optimizely.com/mcp",

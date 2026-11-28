@@ -65,9 +65,9 @@
   ],
   "agents": [
     {
-      "name": "secops-reviewer",
-      "path": "agents/secops-reviewer.md",
-      "description": "Context-quarantined security reviewer for client workspace isolation, PCI/PII egress hygiene, live credential scanning, and Toxic-Flow manifest governance."
+      "name": "secops-auditor",
+      "path": "agents/secops-auditor.md",
+      "description": "Independent read-only adversarial auditor for client workspace isolation, PCI/PII egress, ToxicSkills/DDIPE hygiene, and UCP/ACP payment guardrails."
     }
   ],
   "mcpServers": {},

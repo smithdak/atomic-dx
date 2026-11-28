@@ -2,7 +2,7 @@
   "$schema": "../schemas/playbook.schema.json",
   "id": "rfp-to-proposal",
   "title": "RFP Discovery to Executive Proposal & SOW",
-  "summary": "Transforms raw enterprise DXP/commerce RFPs into platform selection matrices, canonical Atomic content models, B2B/Cloud/Search architecture blueprints, INVEST SOW sizing, and SteerCo approval packs.",
+  "summary": "Transforms raw enterprise DXP/commerce RFPs into platform selection matrices, canonical Atomic content models, B2B/Cloud/Search architecture blueprints, INVEST SOW sizing, and SteerCo approval packs via 1 Principal FDE + 3 isolation boundaries.",
   "clientOutcomes": [
     "Defensible 3-year DXP & Commerce TCO comparison across SitecoreAI, Optimizely CMS 13, and Umbraco 17 LTS",
     "Vendor-neutral canonical Atomic Design content model validated via cross-DXP codegen",
@@ -31,8 +31,13 @@
     {
       "step": 1,
       "id": "rfp-strategy-selection",
-      "title": "RFP Synthesis & DXP Platform Selection Matrix",
-      "ownerAgent": "strategy-presales-partner",
+      "title": "RFP Context Quarantine & DXP Platform Selection Matrix",
+      "ownerAgent": "estate-scout",
+      "isolationBoundary": "context-quarantine",
+      "skills": [
+        "rfp-discovery-synthesizer",
+        "dxc-platform-selector"
+      ],
       "parallelWith": [],
       "inputs": [
         "Client RFP PDF/brief and stakeholder interview notes",
@@ -50,7 +55,12 @@
       "step": 2,
       "id": "canonical-atomic-schema",
       "title": "Canonical Atomic Design Content & Component Contract",
-      "ownerAgent": "ux-design-director",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "atomic-design-to-schema",
+        "wcag-inclusive-design"
+      ],
       "parallelWith": [
         "b2b-cloud-search-arch"
       ],
@@ -69,7 +79,13 @@
       "step": 3,
       "id": "b2b-cloud-search-arch",
       "title": "B2B Commerce, Azure Cloud & AI Search Reference Architecture",
-      "ownerAgent": "cloud-data-ai-architect",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "composable-commerce-mesh",
+        "azure-dxc-cloud-arch",
+        "coveo-enterprise-search"
+      ],
       "parallelWith": [
         "canonical-atomic-schema"
       ],
@@ -88,7 +104,13 @@
       "step": 4,
       "id": "ba-sow-effort-raid",
       "title": "BA Work Breakdown, SOW Effort Sizing & RAID Register",
-      "ownerAgent": "delivery-ba-lead",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "sow-sizing-estimator",
+        "dxc-story-ac-craft",
+        "exec-steerco-raid"
+      ],
       "parallelWith": [],
       "inputs": [
         "Canonical Atomic content model and component/template counts",
@@ -104,15 +126,20 @@
     {
       "step": 5,
       "id": "steerco-proposal-gate",
-      "title": "Executive SteerCo Proposal & Risk Sign-Off",
-      "ownerAgent": "agency-engagement-director",
+      "title": "Independent SteerCo Proposal, Architecture & Risk Verification",
+      "ownerAgent": "independent-reviewer",
+      "isolationBoundary": "independent-review",
+      "skills": [
+        "exec-steerco-raid",
+        "launch-eval-scorecard"
+      ],
       "parallelWith": [],
       "inputs": [
         "Scored platform TCO brief, Atomic schema, cloud/commerce blueprint, and SOW sizing",
         "RAID register and SecOps isolation boundary checklist"
       ],
       "outputs": [
-        "Client-ready executive proposal deck outline and SOW pricing schedule",
+        "Independent architecture & commercial coherence verdict (PASS / CONDITIONAL / BLOCK)",
         "Signed SteerCo commercial & risk approval record"
       ],
       "verifierCommand": "node plugins/team/dxc-ba-delivery/skills/exec-steerco-raid/scripts/check-raid-register.mjs",

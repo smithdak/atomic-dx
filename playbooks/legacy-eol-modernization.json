@@ -2,7 +2,7 @@
   "$schema": "../schemas/playbook.schema.json",
   "id": "legacy-eol-modernization",
   "title": "Legacy DXP EOL Triage & Zero-Downtime Modernization",
-  "summary": "Detects Sitecore XP 9-10.4, Optimizely CMS 11/12 + Find, and Umbraco 8/10/13 LTS estates facing 2026 EOL cliffs, enforces SecOps isolation, inventories legacy debt, and executes parallel target-platform + ETL/301 migration.",
+  "summary": "Quarantines legacy Sitecore XP 9-10.4, Optimizely CMS 11/12 + Find, and Umbraco 8/10/13 LTS estates in estate-scout, enforces secops-auditor isolation, builds modern clean-room targets in principal-fde main loop, and gates go-live with independent-reviewer.",
   "clientOutcomes": [
     "Automated codebase detection of legacy TFMs (net48/net8), EOL packages, and recommended upgrade bridge pack",
     "Zero cross-contamination between legacy source APIs and modern SitecoreAI, Optimizely CMS 13, or Umbraco 17 LTS targets",
@@ -33,8 +33,14 @@
     {
       "step": 1,
       "id": "estate-detection",
-      "title": "Automated DXP Estate & EOL Cliff Detection",
-      "ownerAgent": "agency-engagement-director",
+      "title": "Quarantined DXP Estate & EOL Cliff Detection",
+      "ownerAgent": "estate-scout",
+      "isolationBoundary": "context-quarantine",
+      "skills": [
+        "sitecore-xp-eol-triage",
+        "optimizely-cms11-12-maint",
+        "umbraco-8-10-13-eol-maint"
+      ],
       "parallelWith": [],
       "inputs": [
         "Target client solution directory (.sln, .csproj, packages.config, package.json, App_Plugins)"
@@ -48,8 +54,14 @@
     {
       "step": 2,
       "id": "eol-secops-audit",
-      "title": "SecOps Workspace Isolation & EOL Security Audit",
-      "ownerAgent": "secops-reviewer",
+      "title": "Adversarial SecOps Workspace Isolation & EOL Security Audit",
+      "ownerAgent": "secops-auditor",
+      "isolationBoundary": "adversarial-security",
+      "skills": [
+        "client-isolation-guard",
+        "pci-pii-egress-check",
+        "toxic-skills-auditor"
+      ],
       "parallelWith": [],
       "inputs": [
         "Estate Detection report and client workspace configuration",
@@ -66,15 +78,21 @@
     {
       "step": 3,
       "id": "legacy-code-inventory",
-      "title": "Legacy Helix / EPiServer.Find / AngularJS Inventory",
-      "ownerAgent": "sitecore-legacy-specialist",
+      "title": "Quarantined Legacy Helix / EPiServer.Find / AngularJS Inventory",
+      "ownerAgent": "estate-scout",
+      "isolationBoundary": "context-quarantine",
+      "skills": [
+        "sitecore-xp-to-sitecoreai-bridge",
+        "optimizely-find-to-graph-migrator",
+        "umbraco-angularjs-inventory"
+      ],
       "parallelWith": [],
       "inputs": [
         "Legacy source repository and App_Plugins / Helix / Find configuration",
         "Active production sitemap and URL traffic baseline"
       ],
       "outputs": [
-        "Component & serialization inventory (Glass.Mapper/MVC, EPiServer.Find facets, AngularJS package.manifest)",
+        "Compact component & serialization dossier (Glass.Mapper/MVC, EPiServer.Find facets, AngularJS package.manifest)",
         "Target-state Atomic content model parity mapping"
       ],
       "verifierCommand": "node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs",
@@ -83,13 +101,18 @@
     {
       "step": 4,
       "id": "parallel-platform-build",
-      "title": "Modern Target Platform Architecture & Codegen",
-      "ownerAgent": "sitecore-arch-reviewer",
+      "title": "Clean-Room Modern Target Platform Architecture & Codegen",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "atomic-design-to-schema",
+        "dxc-edge-storefront"
+      ],
       "parallelWith": [
         "parallel-etl-301-parity"
       ],
       "inputs": [
-        "Canonical Atomic content model and legacy component inventory",
+        "Canonical Atomic content model and quarantined legacy component dossier",
         "Target modern pack guardrails (Content SDK 1.x / CMS 13 Graph / Umbraco 17 Bellissima)"
       ],
       "outputs": [
@@ -103,7 +126,12 @@
       "step": 5,
       "id": "parallel-etl-301-parity",
       "title": "Resumable Content/DAM ETL & 100k+ URL 301 Parity",
-      "ownerAgent": "migration-factory-lead",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "content-catalog-etl",
+        "seo-redirect-parity"
+      ],
       "parallelWith": [
         "parallel-platform-build"
       ],
@@ -121,15 +149,21 @@
     {
       "step": 6,
       "id": "modernization-launch-gate",
-      "title": "Cutover Dry-Run, Peak Launch Gate & DNS Switch",
-      "ownerAgent": "launch-readiness-auditor",
+      "title": "Independent Cutover Dry-Run, Peak Launch Gate & DNS Switch",
+      "ownerAgent": "independent-reviewer",
+      "isolationBoundary": "independent-review",
+      "skills": [
+        "peak-launch-gate",
+        "seo-redirect-parity",
+        "uat-cutover-orchestrator"
+      ],
       "parallelWith": [],
       "inputs": [
         "Modern platform build, ETL parity ledger, and 301 redirect verification",
         "WCAG 2.2 AA, CWV/LCP, OWASP headers, and rollback runbook"
       ],
       "outputs": [
-        "Signed Launch Readiness scorecard and DNS TTL cutover checklist",
+        "Independent Launch Readiness scorecard and DNS TTL cutover checklist",
         "Production go-live & rollback verification pack"
       ],
       "verifierCommand": "node plugins/cross-cutting/dxc-qa-launch-growth/skills/peak-launch-gate/scripts/run-launch-gate.mjs",

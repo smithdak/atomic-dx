@@ -30,9 +30,9 @@
   "hooks": [],
   "agents": [
     {
-      "name": "launch-readiness-auditor",
-      "path": "agents/launch-readiness-auditor.md",
-      "description": "Context-quarantined production release auditor for E2E checkout, WCAG 2.2 AA, AEO/GEO @graph, Core Web Vitals, 301 redirect parity, and rollback readiness."
+      "name": "independent-reviewer",
+      "path": "agents/independent-reviewer.md",
+      "description": "Fresh-eyes read-only principal critic for DXP architecture, PRs, WCAG 2.2 AA, AEO/GEO, CWV, 301 redirect parity, and go-live readiness with zero confirmation bias."
     }
   ],
   "mcpServers": {},

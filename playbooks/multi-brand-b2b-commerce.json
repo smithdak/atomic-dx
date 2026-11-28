@@ -2,7 +2,7 @@
   "$schema": "../schemas/playbook.schema.json",
   "id": "multi-brand-b2b-commerce",
   "title": "Multi-Brand OneWeb & B2B Agentic Commerce Launch",
-  "summary": "Delivers OneWeb multi-brand DXP foundations with OrderCloud/Configured Commerce B2B PunchOut, LTL freight, ERP circuit-breakers, UCP/ACP agentic checkout, composable Next.js storefronts, and peak-load launch gating.",
+  "summary": "Delivers OneWeb multi-brand DXP foundations and B2B PunchOut/LTL/UCP/ACP commerce in Principal FDE's main loop, enforces adversarial PCI/isolation gating via secops-auditor, and executes peak-load go-live verification via independent-reviewer.",
   "clientOutcomes": [
     "Single OneWeb Atomic Design system powering multiple brands, locales, and tenant design tokens",
     "Enterprise B2B capabilities: Buyer Groups, Cost Centers, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, and ERP resilience",
@@ -36,7 +36,13 @@
       "step": 1,
       "id": "oneweb-atomic-schema",
       "title": "OneWeb Multi-Brand Atomic Schema & Checkout IA",
-      "ownerAgent": "ux-design-director",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "atomic-design-to-schema",
+        "ux-ia-checkout-teardown",
+        "wcag-inclusive-design"
+      ],
       "parallelWith": [],
       "inputs": [
         "Multi-brand taxonomy, locale fallback matrix, and B2B buyer journey",
@@ -53,7 +59,12 @@
       "step": 2,
       "id": "dxp-tenant-foundation",
       "title": "Multi-Brand DXP Tenant & Experience Edge Architecture",
-      "ownerAgent": "sitecore-arch-reviewer",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "sitecore-content-sdk-arch",
+        "dxc-edge-storefront"
+      ],
       "parallelWith": [
         "b2b-erp-agentic-commerce"
       ],
@@ -72,7 +83,13 @@
       "step": 3,
       "id": "b2b-erp-agentic-commerce",
       "title": "B2B OrderCloud/Configured Commerce, PunchOut & UCP/ACP Mesh",
-      "ownerAgent": "commerce-erp-architect",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "composable-commerce-mesh",
+        "agentic-checkout-ucp-acp",
+        "catalog-pricing-feed-audit"
+      ],
       "parallelWith": [
         "dxp-tenant-foundation"
       ],
@@ -90,9 +107,35 @@
     },
     {
       "step": 4,
+      "id": "commerce-pci-secops-gate",
+      "title": "Adversarial PCI Tokenization & Tenant Isolation Audit",
+      "ownerAgent": "secops-auditor",
+      "isolationBoundary": "adversarial-security",
+      "skills": [
+        "pci-pii-egress-check",
+        "client-isolation-guard"
+      ],
+      "parallelWith": [],
+      "inputs": [
+        "UCP/ACP delegated payment token flows and B2B PunchOut webhook handlers",
+        "Multi-brand client workspace boundaries and secret bindings"
+      ],
+      "outputs": [
+        "PCI DSS zero-raw-PAN egress attestation and client isolation clearance"
+      ],
+      "verifierCommand": "node plugins/core/atomic-secops/skills/pci-pii-egress-check/scripts/check-egress-hygiene.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 5,
       "id": "composable-edge-storefront",
       "title": "Multi-Brand Composable Next.js Edge Storefront & CWV Hardening",
-      "ownerAgent": "composable-fe-lead",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "dxc-edge-storefront",
+        "atomic-ui-craft"
+      ],
       "parallelWith": [],
       "inputs": [
         "DXP tenant cache-tag contracts and UCP/ACP commerce APIs",
@@ -106,10 +149,16 @@
       "humanApprovalGate": false
     },
     {
-      "step": 5,
+      "step": 6,
       "id": "commerce-peak-launch-gate",
-      "title": "Peak-Load, PCI Egress, AEO/GEO & Launch Readiness Gate",
-      "ownerAgent": "launch-readiness-auditor",
+      "title": "Independent Peak-Load, AEO/GEO & Launch Readiness Gate",
+      "ownerAgent": "independent-reviewer",
+      "isolationBoundary": "independent-review",
+      "skills": [
+        "peak-launch-gate",
+        "cro-analytics-geo",
+        "uat-cutover-orchestrator"
+      ],
       "parallelWith": [],
       "inputs": [
         "E2E B2B/agentic checkout suite and Black Friday load test telemetry",

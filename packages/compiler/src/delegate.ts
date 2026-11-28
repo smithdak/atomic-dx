@@ -4,11 +4,19 @@ import { PACK_TEMPLATES, resolvePacks } from "./packs.js";
 import type { Generation, PackDefinition, Platform, Role } from "./types.js";
 import { discoverPlugins } from "./validate.js";
 
+export type IsolationBoundary =
+  | "main-loop"
+  | "context-quarantine"
+  | "adversarial-security"
+  | "independent-review";
+
 export interface PlaybookPhase {
   step: number;
   id: string;
   title: string;
   ownerAgent: string;
+  isolationBoundary: IsolationBoundary;
+  skills: string[];
   parallelWith: string[];
   inputs: string[];
   outputs: string[];
@@ -33,6 +41,7 @@ export interface TeamSpecialist {
   plugin: string;
   displayName: string;
   description: string;
+  isolationBoundary: IsolationBoundary;
   platform: Platform;
   generation: Generation;
   roles: Role[];
@@ -70,6 +79,7 @@ export interface DelegationPlan {
   specialistsAssigned: Array<{
     agent: string;
     plugin: string;
+    isolationBoundary: IsolationBoundary;
     roles: Role[];
     stepIds: string[];
   }>;
@@ -78,11 +88,48 @@ export interface DelegationPlan {
   nextCommands: string[];
 }
 
-const PLATFORM_SPECIALISTS: Record<Exclude<Platform, "universal">, { modern: string; legacy: string }> = {
-  sitecore: { modern: "sitecore-arch-reviewer", legacy: "sitecore-legacy-specialist" },
-  optimizely: { modern: "optimizely-arch-reviewer", legacy: "optimizely-legacy-specialist" },
-  umbraco: { modern: "umbraco-arch-reviewer", legacy: "umbraco-legacy-specialist" }
+const AGENT_ISOLATION_BOUNDARIES: Record<string, IsolationBoundary> = {
+  "principal-fde": "main-loop",
+  "estate-scout": "context-quarantine",
+  "secops-auditor": "adversarial-security",
+  "independent-reviewer": "independent-review"
 };
+
+const AGENT_SORT_ORDER: Record<string, number> = {
+  "principal-fde": 0,
+  "estate-scout": 1,
+  "secops-auditor": 2,
+  "independent-reviewer": 3
+};
+
+const PLATFORM_SKILLS: Record<
+  Exclude<Platform, "universal">,
+  { modern: string[]; legacy: string[]; bridge: string[]; commerce: string }
+> = {
+  sitecore: {
+    modern: ["sitecore-content-sdk-arch", "sitecore-mcp-orchestrator"],
+    legacy: ["sitecore-xp-eol-triage", "sitecore-xp-helix-maint"],
+    bridge: ["sitecore-xp-to-sitecoreai-bridge"],
+    commerce: "sitecore-ordercloud-b2b"
+  },
+  optimizely: {
+    modern: ["optimizely-cms13-graph-arch", "optimizely-mark-experimentation-geo"],
+    legacy: ["optimizely-cms11-12-maint", "optimizely-find-to-graph-migrator"],
+    bridge: ["optimizely-12-to-13-bridge"],
+    commerce: "optimizely-commerce-15-configured"
+  },
+  umbraco: {
+    modern: ["umbraco-17-lts-compose", "umbraco-mcp-chaining-ops"],
+    legacy: ["umbraco-8-10-13-eol-maint", "umbraco-angularjs-inventory"],
+    bridge: ["umbraco-13-to-17-bridge"],
+    commerce: "umbraco-bellissima-commerce"
+  }
+};
+
+function allSkillsForPlatform(platform: Exclude<Platform, "universal">): Set<string> {
+  const entry = PLATFORM_SKILLS[platform];
+  return new Set([...entry.modern, ...entry.legacy, ...entry.bridge, entry.commerce]);
+}
 
 function tokenize(input: string): string[] {
   return input
@@ -239,7 +286,12 @@ async function loadPacksAndPlugins(rootDir: string): Promise<{
 export async function listTeam(
   rootDir: string,
   filters: { role?: string; platform?: string } = {}
-): Promise<{ teamCount: number; specialists: TeamSpecialist[] }> {
+): Promise<{
+  teamCount: number;
+  totalPlugins: number;
+  totalSkills: number;
+  specialists: TeamSpecialist[];
+}> {
   const { packs, plugins } = await loadPacksAndPlugins(rootDir);
 
   const packsByPlugin = new Map<string, string[]>();
@@ -251,15 +303,21 @@ export async function listTeam(
     }
   }
 
+  const totalPlugins = plugins.length;
+  const totalSkills = plugins.reduce((sum, p) => sum + p.skills.length, 0);
+
   const specialists: TeamSpecialist[] = [];
   for (const plugin of plugins) {
-    const agentList = plugin.agents.length > 0 ? plugin.agents : [plugin.name];
-    for (const agentName of agentList) {
+    if (!Array.isArray(plugin.agents) || plugin.agents.length === 0) {
+      continue;
+    }
+    for (const agentName of plugin.agents) {
       specialists.push({
         agent: agentName,
         plugin: plugin.name,
         displayName: plugin.displayName,
         description: plugin.agentDescriptions[agentName] ?? plugin.description,
+        isolationBoundary: AGENT_ISOLATION_BOUNDARIES[agentName] ?? "main-loop",
         platform: plugin.platform,
         generation: plugin.generation,
         roles: plugin.roles,
@@ -283,9 +341,16 @@ export async function listTeam(
     return true;
   });
 
-  filtered.sort((a, b) => a.plugin.localeCompare(b.plugin) || a.agent.localeCompare(b.agent));
+  filtered.sort(
+    (a, b) =>
+      (AGENT_SORT_ORDER[a.agent] ?? 99) - (AGENT_SORT_ORDER[b.agent] ?? 99) ||
+      a.agent.localeCompare(b.agent)
+  );
+
   return {
     teamCount: filtered.length,
+    totalPlugins,
+    totalSkills,
     specialists: filtered
   };
 }
@@ -349,21 +414,63 @@ function resolvePlatformPack(platform: Platform, generation: Generation, playboo
   return generation === "legacy" ? `${platform}-legacy` : platform;
 }
 
-function specializePhaseAgent(ownerAgent: string, platform: Platform, generation: Generation): string {
-  if (platform === "universal") return ownerAgent;
-  const targetSpec =
-    generation === "legacy" ? PLATFORM_SPECIALISTS[platform].legacy : PLATFORM_SPECIALISTS[platform].modern;
-  const allPlatformAgents = new Set(
-    Object.values(PLATFORM_SPECIALISTS).flatMap((pair) => [pair.modern, pair.legacy])
-  );
-  if (
-    ownerAgent === "platform-arch-reviewer" ||
-    ownerAgent === "dxp-architect" ||
-    allPlatformAgents.has(ownerAgent)
-  ) {
-    return targetSpec;
+function augmentPhaseSkills(
+  phase: PlaybookPhase,
+  platform: Platform,
+  generation: Generation,
+  playbookId: string
+): string[] {
+  const baseSkills = Array.isArray(phase.skills) ? [...phase.skills] : [];
+  if (platform === "universal" || phase.isolationBoundary === "adversarial-security") {
+    return baseSkills;
   }
-  return ownerAgent;
+
+  const otherPlatforms = (["sitecore", "optimizely", "umbraco"] as const).filter((p) => p !== platform);
+  const otherPlatformSkills = new Set<string>();
+  for (const other of otherPlatforms) {
+    for (const sk of allSkillsForPlatform(other)) {
+      otherPlatformSkills.add(sk);
+    }
+  }
+
+  const cleaned = baseSkills.filter((sk) => !otherPlatformSkills.has(sk));
+  const platformSkillPool = PLATFORM_SKILLS[platform];
+  const additions: string[] = [];
+
+  if (phase.isolationBoundary === "context-quarantine") {
+    if (generation === "legacy" || playbookId === "legacy-eol-modernization") {
+      if (phase.id.includes("inventory")) {
+        additions.push(...platformSkillPool.bridge, platformSkillPool.legacy[1]);
+      } else {
+        additions.push(platformSkillPool.legacy[0]);
+      }
+    } else if (phase.id.includes("rfp")) {
+      additions.push(platformSkillPool.modern[0]);
+    }
+  } else if (phase.isolationBoundary === "main-loop") {
+    if (generation === "legacy" && playbookId !== "legacy-eol-modernization") {
+      additions.push(platformSkillPool.legacy[0]);
+    } else if (phase.id.includes("commerce") || phase.id.includes("b2b")) {
+      additions.push(platformSkillPool.commerce);
+    } else if (
+      phase.id.includes("schema") ||
+      phase.id.includes("foundation") ||
+      phase.id.includes("build") ||
+      phase.id.includes("arch") ||
+      phase.id.includes("storefront")
+    ) {
+      additions.push(platformSkillPool.modern[0]);
+    }
+  } else if (phase.isolationBoundary === "independent-review") {
+    if (generation === "legacy" && playbookId !== "legacy-eol-modernization") {
+      additions.push(platformSkillPool.legacy[0]);
+    } else {
+      additions.push(platformSkillPool.modern[0]);
+    }
+  }
+
+  const merged = [...new Set([...cleaned, ...additions])];
+  return merged.length > 0 ? merged : baseSkills;
 }
 
 export async function planDelegation(options: PlanDelegationOptions): Promise<DelegationPlan>;
@@ -435,9 +542,11 @@ export async function planDelegation(
     }
   }
 
-  const phases = selected.phases.map((phase) => ({
+  const phases: PlaybookPhase[] = selected.phases.map((phase) => ({
     ...phase,
-    ownerAgent: specializePhaseAgent(phase.ownerAgent, platform, generation)
+    isolationBoundary:
+      phase.isolationBoundary ?? AGENT_ISOLATION_BOUNDARIES[phase.ownerAgent] ?? "main-loop",
+    skills: augmentPhaseSkills(phase, platform, generation, selected.id)
   }));
 
   const { specialists } = await listTeam(options.rootDir);
@@ -445,7 +554,13 @@ export async function planDelegation(
 
   const assignmentMap = new Map<
     string,
-    { agent: string; plugin: string; roles: Role[]; stepIds: string[] }
+    {
+      agent: string;
+      plugin: string;
+      isolationBoundary: IsolationBoundary;
+      roles: Role[];
+      stepIds: string[];
+    }
   >();
   for (const phase of phases) {
     const existing = assignmentMap.get(phase.ownerAgent);
@@ -456,6 +571,11 @@ export async function planDelegation(
       assignmentMap.set(phase.ownerAgent, {
         agent: phase.ownerAgent,
         plugin: spec?.plugin ?? "atomic-core",
+        isolationBoundary:
+          spec?.isolationBoundary ??
+          phase.isolationBoundary ??
+          AGENT_ISOLATION_BOUNDARIES[phase.ownerAgent] ??
+          "main-loop",
         roles: spec?.roles ?? ["architect"],
         stepIds: [phase.id]
       });

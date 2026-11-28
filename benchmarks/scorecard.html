@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>atomic-dx — Virtual DXC Agency Command Center</title>
+  <title>atomic-dx — Principal FDE &amp; DXC Agency Command Center</title>
   <style>
     :root {
       --bg-canvas: #090d16;
@@ -613,11 +613,62 @@
       word-break: break-all;
     }
 
-    /* Tab 4: Virtual Team & Delegation Studio */
-    .team-grid {
+    /* Tab 4: Principal FDE & Execution Studio */
+    .arch-callout {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arch-callout-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .arch-callout h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .arch-callout p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--fg-secondary);
+      line-height: 1.55;
+      max-width: 96ch;
+    }
+
+    .fde-hero-card {
+      background: linear-gradient(180deg, var(--accent-soft), var(--bg-elevated) 55%);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .isolation-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .isolation-grid { grid-template-columns: 1fr; }
     }
 
     .specialist-card {
@@ -635,11 +686,12 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .specialist-name {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--accent);
       word-break: break-word;
@@ -656,10 +708,55 @@
 
     .specialist-focus {
       margin: 0;
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       color: var(--fg-muted);
-      line-height: 1.45;
+      line-height: 1.5;
       flex: 1;
+    }
+
+    .badge-boundary-main { color: var(--accent); border-color: rgba(56, 189, 248, 0.5); background: var(--accent-soft); }
+    .badge-boundary-quarantine { color: var(--bridge); border-color: rgba(167, 139, 250, 0.45); background: var(--bridge-soft); }
+    .badge-boundary-security { color: var(--danger); border-color: rgba(244, 63, 94, 0.45); background: var(--danger-soft); }
+    .badge-boundary-review { color: var(--ok); border-color: rgba(16, 185, 129, 0.45); background: var(--ok-soft); }
+
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .domain-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .domain-plugin-row {
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .domain-plugin-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .skill-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--fg-secondary);
     }
 
     .phase-list {
@@ -678,8 +775,22 @@
       gap: 10px;
     }
 
+    .phase-card.boundary-main { border-left: 3px solid var(--accent); }
+    .phase-card.boundary-quarantine { border-left: 3px solid var(--bridge); }
+    .phase-card.boundary-security { border-left: 3px solid var(--danger); }
+    .phase-card.boundary-review { border-left: 3px solid var(--ok); }
+
     .phase-card.has-gate {
-      border-left: 3px solid var(--warn);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+
+    .phase-skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--fg-muted);
     }
 
     .phase-head {
@@ -770,9 +881,9 @@
   <div class="container">
     <header class="masthead">
       <div>
-        <div class="brand-eyebrow"><span class="brand-dot" aria-hidden="true"></span> atomic-dx · Virtual DXC Agency Command Center</div>
+        <div class="brand-eyebrow"><span class="brand-dot" aria-hidden="true"></span> atomic-dx · Skills-First DXC Agency Command Center</div>
         <h1>atomic-dx DXC Agency Command Center</h1>
-        <p class="subtitle">1 human operator + 17 context-quarantined specialists across Sitecore, Optimizely, Umbraco, Azure Cloud/Databricks/Coveo AI, 24x7 Managed SRE Ops, and Agentic Commerce (UCP/ACP/MCP).</p>
+        <p class="subtitle">1 Principal FDE + 49 Progressive Skills + 3 Isolation Boundaries across Sitecore, Optimizely, Umbraco, Azure Cloud/Databricks/Coveo AI, 24x7 Managed SRE Ops, and Agentic Commerce (UCP/ACP/MCP).</p>
       </div>
       <div class="toolbar">
         <button id="themeToggle" type="button" aria-label="Toggle color theme">Toggle Light / Dark</button>
@@ -796,7 +907,7 @@
         Cross-DXP Atomic Codegen <span class="tab-count">4 targets</span>
       </button>
       <button class="tab-btn" role="tab" id="tab-team" aria-selected="false" aria-controls="panel-team" tabindex="-1">
-        Virtual Team &amp; Delegation Studio <span class="tab-count" id="tabCountTeam">17</span>
+        Principal FDE &amp; Execution Studio <span class="tab-count" id="tabCountTeam">1 + 3</span>
       </button>
     </div>
 
@@ -973,16 +1084,26 @@
       </section>
     </section>
 
-    <!-- TAB 4: VIRTUAL TEAM & DELEGATION STUDIO -->
+    <!-- TAB 4: PRINCIPAL FDE & EXECUTION STUDIO -->
     <section class="tabpanel" role="tabpanel" id="panel-team" aria-labelledby="tab-team" tabindex="0" hidden>
       <section class="panel" aria-labelledby="orgChartHeading">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title" id="orgChartHeading">17-Specialist Virtual Agency Org Chart (<code>atomic-dx team</code>)</h2>
-            <p class="panel-desc">One human operator directs 17 context-quarantined specialist subagents backed by <code>registry.json</code>, with strict modern/legacy isolation and <code>atomic-secops</code> guardrails.</p>
+            <h2 class="panel-title" id="orgChartHeading">Principal FDE &amp; 3 Isolation Boundaries (<code>atomic-dx team</code>)</h2>
+            <p class="panel-desc">One continuous <code>@principal-fde</code> loop loads 49 progressive skills across 17 modular plugins on demand, crossing subagent boundaries strictly for context quarantine, adversarial security, and independent review.</p>
           </div>
-          <div class="filters">
-            <input id="teamSearchInput" type="search" placeholder="Filter specialist, plugin, or role..." aria-label="Filter specialists" />
+          <span class="badge badge-modern" id="teamSummaryBadge">1 Principal FDE + 3 Isolation Boundaries</span>
+        </div>
+
+        <div class="arch-callout" role="note" aria-label="Skills-First Architecture Rationale">
+          <div class="arch-callout-eyebrow">Skills-First Architecture · Anti-Conway's-Law Design</div>
+          <h3>1 Principal FDE Main Loop + 49 Progressive Skills + 3 Isolation Boundaries</h3>
+          <p><code>atomic-dx</code> intentionally rejects Conway's Law 17-agent org charts. Splitting tightly coupled DXP strategy, UX schema, backend SDK, commerce, and cloud engineering across 17 role-playing personas creates lossy telephone-game handoffs, redundant codebase reads, and <strong>2x–5x token overhead</strong>. Instead, <code>@principal-fde</code> retains lossless context end-to-end, progressively loading 2–3 skills per phase and invoking isolated subagents only when structural separation improves safety or accuracy.</p>
+          <div class="pill-grid">
+            <span class="badge badge-boundary-main">main-loop · @principal-fde</span>
+            <span class="badge badge-boundary-quarantine">context-quarantine · @estate-scout</span>
+            <span class="badge badge-boundary-security">adversarial-security · @secops-auditor</span>
+            <span class="badge badge-boundary-review">independent-review · @independent-reviewer</span>
           </div>
         </div>
 
@@ -991,21 +1112,31 @@
           <button id="copyTeamCmdBtn" class="btn-primary" type="button">Copy atomic-dx team Command</button>
         </div>
 
-        <div class="discipline-bar" id="disciplineFilters" role="group" aria-label="Filter specialists by discipline"></div>
-        <div class="team-grid" id="teamGrid"></div>
+        <div id="frontierRoster"></div>
+
+        <div class="panel-header" style="margin-top:8px;">
+          <div>
+            <h3 class="panel-title" style="font-size:0.98rem;">On-Demand Progressive Skill Catalog (<span id="skillCatalogCounts">17 plugins · 49 skills</span>)</h3>
+            <p class="panel-desc">All 17 modular plugins remain available as progressive skills loaded on demand by <code>@principal-fde</code> — zero extra subagent overhead.</p>
+          </div>
+          <div class="filters">
+            <input id="skillDomainSearch" type="search" placeholder="Filter plugin or skill..." aria-label="Filter progressive skills" />
+          </div>
+        </div>
+        <div class="domain-grid" id="skillDomainGrid"></div>
       </section>
 
       <section class="panel" aria-labelledby="playbookHeading">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title" id="playbookHeading">Engagement Delegation Playbook Viewer (<code>atomic-dx delegate</code>)</h2>
-            <p class="panel-desc">Inspect all 5 multi-phase agency playbooks: owning specialist subagents, parallel tracks, I/O contracts, deterministic verifier commands, and Human Operator Approval Gates.</p>
+            <h2 class="panel-title" id="playbookHeading">5 Engagement Execution Graphs (<code>atomic-dx delegate</code>)</h2>
+            <p class="panel-desc">Inspect all 5 deterministic execution graphs: <code>ownerAgent</code>, <code>isolationBoundary</code> badge, progressively loaded <code>skills</code>, verifier commands, and Human Operator Approval Gates.</p>
           </div>
           <span class="badge badge-modern" id="playbookCountBadge">5 playbooks</span>
         </div>
 
         <div class="playbook-layout">
-          <div class="playbook-list" id="playbookList" aria-label="Engagement delegation playbooks"></div>
+          <div class="playbook-list" id="playbookList" aria-label="Engagement execution graphs"></div>
           <div class="detail-stack" id="playbookDetail"></div>
         </div>
       </section>
@@ -1033,127 +1164,93 @@
       "dxc-managed-ops": { platform: "universal", generation: "universal", skills: ["managed-sre-incident-ops", "value-realization-qbr", "client-codelivery-enablement"], conflictsWith: [] }
     };
 
-    const DISCIPLINES = [
-      "All",
-      "Command & SecOps",
-      "Strategy / UX / BA",
-      "Platforms (Modern)",
-      "Platforms (Legacy)",
-      "Commerce / FE / Migration / QA",
-      "Cloud / Data / AI & Managed Ops"
-    ];
-
-    const SPECIALIST_META = {
-      "agency-engagement-director": {
-        plugin: "atomic-core",
-        discipline: "Command & SecOps",
-        packFocus: "agency-operator · strategy",
-        focus: "Chief of Staff for 1 human operator: decomposes RFPs/objectives via atomic_plan_delegation, sequences parallel tracks, enforces Human Operator Approval Gates, and prevents modern/legacy cross-contamination."
+    const BOUNDARY_META = {
+      "main-loop": {
+        label: "main-loop",
+        badgeClass: "badge-boundary-main",
+        cardClass: "boundary-main",
+        roleTitle: "Primary Execution Loop",
+        tools: "read_file, write_file, edit_file, run_command"
       },
-      "secops-reviewer": {
-        plugin: "atomic-secops",
-        discipline: "Command & SecOps",
-        packFocus: "all 19 packs (mandatory floor)",
-        focus: "Audits PreToolUse client-workspace isolation (.atomic-dx.json boundaries), toxic-flow capability combinations, secret/PAN egress hygiene, and compliance gates."
+      "context-quarantine": {
+        label: "context-quarantine",
+        badgeClass: "badge-boundary-quarantine",
+        cardClass: "boundary-quarantine",
+        roleTitle: "Isolation Boundary 1 · Context Quarantine",
+        tools: "read_file, run_command (read-only)"
       },
-      "strategy-presales-partner": {
-        plugin: "dxc-strategy-presales",
-        discipline: "Strategy / UX / BA",
-        packFocus: "strategy · delivery · agency-operator",
-        focus: "Synthesizes RFP discovery briefs, scores Sitecore/Optimizely/Umbraco fit with 3-year TCO, and produces deterministic SOW footprint estimates."
+      "adversarial-security": {
+        label: "adversarial-security",
+        badgeClass: "badge-boundary-security",
+        cardClass: "boundary-security",
+        roleTitle: "Isolation Boundary 2 · Adversarial Security",
+        tools: "read_file, run_command (read-only)"
       },
-      "ux-design-director": {
-        plugin: "dxc-ux-design-systems",
-        discipline: "Strategy / UX / BA",
-        packFocus: "design",
-        focus: "Authorship of vendor-neutral Atomic Design schemas, checkout IA teardowns, WCAG 2.2 AA matrices, and atomic-dx generate multi-DXP contracts."
-      },
-      "delivery-ba-lead": {
-        plugin: "dxc-ba-delivery",
-        discipline: "Strategy / UX / BA",
-        packFocus: "delivery · agency-operator",
-        focus: "Translates capabilities into INVEST Gherkin stories, governs SteerCo RAID registers, and validates UAT & production cutover gates."
-      },
-      "sitecore-arch-reviewer": {
-        plugin: "dxc-sitecore",
-        discipline: "Platforms (Modern)",
-        packFocus: "sitecore · commerce · frontend",
-        focus: "Reviews SitecoreAI / XM Cloud Content SDK 1.x Next.js App Router, OneWeb multi-brand tenant cache tags, OrderCloud B2B PunchOut/approval rules, and MCP workflows."
-      },
-      "optimizely-arch-reviewer": {
-        plugin: "dxc-optimizely",
-        discipline: "Platforms (Modern)",
-        packFocus: "optimizely · commerce · frontend",
-        focus: "Reviews Optimizely CMS 13 (.NET 10), Visual Builder Blueprints, Optimizely Graph isolation, Commerce Connect 15 / Configured Commerce Spire, and Mark AI."
-      },
-      "umbraco-arch-reviewer": {
-        plugin: "dxc-umbraco",
-        discipline: "Platforms (Modern)",
-        packFocus: "umbraco · commerce · frontend",
-        focus: "Reviews Umbraco 17 LTS (.NET 10), Bellissima Lit + TypeScript backoffice extensions, Delivery API, Umbraco Compose, and Commerce 17.3+/18.1+."
-      },
-      "sitecore-legacy-specialist": {
-        plugin: "dxc-sitecore-legacy",
-        discipline: "Platforms (Legacy)",
-        packFocus: "sitecore-legacy · sitecore-migrate · migration",
-        focus: "Maintains Sitecore XP/XM 9-10.4.1 Helix/MVC/SXA/Solr/JSS estates, triages Dec 2026 EOL risk, and plans XP -> SitecoreAI migration bridges."
-      },
-      "optimizely-legacy-specialist": {
-        plugin: "dxc-optimizely-legacy",
-        discipline: "Platforms (Legacy)",
-        packFocus: "optimizely-legacy · optimizely-migrate · migration",
-        focus: "Stabilizes Optimizely CMS 11/12 & Commerce 14 (14.46+ BinaryFormatter remediation) and executes EPiServer.Find -> Optimizely Graph migrations."
-      },
-      "umbraco-legacy-specialist": {
-        plugin: "dxc-umbraco-legacy",
-        discipline: "Platforms (Legacy)",
-        packFocus: "umbraco-legacy · umbraco-migrate · migration",
-        focus: "Manages Umbraco 8/10/13 LTS Dec 2026 EOL/XLTS triage, inventories AngularJS App_Plugins, and executes v13 -> v17 Bellissima Lit upgrades."
-      },
-      "commerce-erp-architect": {
-        plugin: "dxc-agentic-commerce",
-        discipline: "Commerce / FE / Migration / QA",
-        packFocus: "commerce",
-        focus: "Architects UCP/ACP/MCP agentic checkout with delegated payment tokens, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, and ERP circuit-breakers."
-      },
-      "composable-fe-lead": {
-        plugin: "dxc-composable-fe",
-        discipline: "Commerce / FE / Migration / QA",
-        packFocus: "frontend · design",
-        focus: "Engineers multi-brand Next.js App Router storefronts with ISR/PPR, webhook cacheTag invalidation, semantic design tokens, and strict CWV/LCP budgets."
-      },
-      "migration-factory-lead": {
-        plugin: "dxc-migration-data",
-        discipline: "Commerce / FE / Migration / QA",
-        packFocus: "migration · *-migrate",
-        focus: "Runs idempotent SHA-256 content/SKU/DAM ETL pipelines and verifies 100k+ URL 301 redirect, hreflang, and canonical parity."
-      },
-      "launch-readiness-auditor": {
-        plugin: "dxc-qa-launch-growth",
-        discipline: "Commerce / FE / Migration / QA",
-        packFocus: "launch-growth · delivery",
-        focus: "Signs off peak checkout E2E gates, WCAG 2.2 AA, AEO/GEO @graph JSON-LD + llms.txt, CWV, Black Friday load readiness, and rollback runbooks."
-      },
-      "cloud-data-ai-architect": {
-        plugin: "dxc-cloud-data-ai",
-        discipline: "Cloud / Data / AI & Managed Ops",
-        packFocus: "cloud-data-ai",
-        focus: "Designs Azure Front Door/AKS/Private Link landing zones, FinOps autoscaling, Databricks/Fabric CDP & OCR/NER pipelines, and Coveo AI Search relevance."
-      },
-      "managed-ops-sre-lead": {
-        plugin: "dxc-managed-ops",
-        discipline: "Cloud / Data / AI & Managed Ops",
-        packFocus: "managed-ops",
-        focus: "Operates 24x7 SLA synthetic alerting & zero-downtime patching, executive Value Realization QBR scorecards, and client co-delivery enablement."
+      "independent-review": {
+        label: "independent-review",
+        badgeClass: "badge-boundary-review",
+        cardClass: "boundary-review",
+        roleTitle: "Isolation Boundary 3 · Independent Review",
+        tools: "read_file, run_command (read-only)"
       }
     };
+
+    const AGENT_BOUNDARIES = {
+      "principal-fde": "main-loop",
+      "estate-scout": "context-quarantine",
+      "secops-auditor": "adversarial-security",
+      "independent-reviewer": "independent-review"
+    };
+
+    const BOUNDARY_ORDER = {
+      "main-loop": 0,
+      "context-quarantine": 1,
+      "adversarial-security": 2,
+      "independent-review": 3
+    };
+
+    const FRONTIER_AGENT_META = {
+      "principal-fde": {
+        plugin: "atomic-core",
+        isolationBoundary: "main-loop",
+        packFocus: "all 19 packs (progressive skills on demand)",
+        focus: "Owns the full client engagement end-to-end in 1 continuous, lossless context loop: progressively loads 2–3 skills per phase across 49 skills / 17 plugins, invokes @atomic-dx/mcp-server tools, respects PreToolUse AX recovery hooks, and enforces Human Operator Approval Gates."
+      },
+      "estate-scout": {
+        plugin: "dxc-migration-data",
+        isolationBoundary: "context-quarantine",
+        packFocus: "migration · *-migrate · strategy",
+        focus: "Quarantines noisy legacy Sitecore XP / Optimizely 11–12 / Umbraco 8–13 codebases, 100k+ URL crawls, and dense RFPs outside @principal-fde's main loop and returns compact structured JSON dossiers."
+      },
+      "secops-auditor": {
+        plugin: "atomic-secops",
+        isolationBoundary: "adversarial-security",
+        packFocus: "all 19 packs (mandatory safety floor)",
+        focus: "Independent read-only adversarial audit of .atomic-dx.json client isolation, PCI/PII egress, ToxicSkills/DDIPE hygiene, static secrets, and UCP/ACP delegated payment guardrails."
+      },
+      "independent-reviewer": {
+        plugin: "dxc-qa-launch-growth",
+        isolationBoundary: "independent-review",
+        packFocus: "launch-growth · delivery · modern DXP",
+        focus: "Fresh-eyes read-only principal architecture, PR, modern/legacy DXP compliance (SitecoreAI Content SDK 1.x, Optimizely CMS 13, Umbraco 17 Bellissima), WCAG 2.2 AA, AEO/GEO, CWV, 301 parity, and go-live critic (PASS / CONDITIONAL / BLOCK)."
+      }
+    };
+
+    const SKILL_DOMAINS = [
+      { title: "Core & SecOps", plugins: ["atomic-core", "atomic-secops"] },
+      { title: "Strategy / UX / BA", plugins: ["dxc-strategy-presales", "dxc-ux-design-systems", "dxc-ba-delivery"] },
+      { title: "Platforms (Modern)", plugins: ["dxc-sitecore", "dxc-optimizely", "dxc-umbraco"] },
+      { title: "Platforms (Legacy)", plugins: ["dxc-sitecore-legacy", "dxc-optimizely-legacy", "dxc-umbraco-legacy"] },
+      { title: "Commerce / FE / Migration / QA", plugins: ["dxc-agentic-commerce", "dxc-composable-fe", "dxc-migration-data", "dxc-qa-launch-growth"] },
+      { title: "Cloud / Data / AI & Managed Ops", plugins: ["dxc-cloud-data-ai", "dxc-managed-ops"] }
+    ];
 
     const RUNTIMES = ["antigravity", "claude-code", "cursor", "codex", "gemini-cli", "skills-sh"];
 
     const FALLBACK_SCORECARD = /* SCORECARD_DATA:START */
 {
   "ok": true,
-  "generatedAt": "2026-11-28T18:39:47.360Z",
+  "generatedAt": "2026-11-28T18:53:48.125Z",
   "mode": "deterministic",
   "aggregate": {
     "pluginsEvaluated": 17,
@@ -1397,7 +1494,7 @@
     const FALLBACK_PACKS = /* PACKS_DATA:START */
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T18:39:42.028Z",
+  "generatedAt": "2026-11-28T18:53:42.918Z",
   "packCount": 19,
   "packs": [
     {
@@ -1728,8 +1825,13 @@
     const FALLBACK_TEAM = /* TEAM_DATA:START */
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T18:39:42.028Z",
-  "pluginCount": 17,
+  "generatedAt": "2026-11-28T18:53:42.918Z",
+  "pluginCount": 4,
+  "summary": {
+    "architecture": "1 Principal FDE + 3 Isolation Boundaries",
+    "totalPlugins": 17,
+    "totalSkills": 49
+  },
   "plugins": [
     {
       "name": "atomic-core",
@@ -1753,7 +1855,7 @@
         "skillshift-drift-audit"
       ],
       "agents": [
-        "agency-engagement-director"
+        "principal-fde"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -1761,213 +1863,8 @@
         "externalNetworkEgress": false,
         "readOnly": false
       },
-      "source": "plugins/core/atomic-core"
-    },
-    {
-      "name": "atomic-secops",
-      "displayName": "Atomic SecOps (Client Isolation, Toxic-Flow & PCI Guardrails)",
-      "version": "1.0.0",
-      "description": "Mandatory enterprise safety floor across all 16 DXC packs: PreToolUse client-workspace isolation hook, toxic-flow capability auditing, and PCI/PII egress verification.",
-      "platform": "universal",
-      "generation": "universal",
-      "supportedVersions": [
-        "AAIF-1.0",
-        "2026-DXC"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "architect",
-        "dev",
-        "qa"
-      ],
-      "skills": [
-        "client-isolation-guard",
-        "toxic-skills-auditor",
-        "pci-pii-egress-check"
-      ],
-      "agents": [
-        "secops-reviewer"
-      ],
-      "hookCount": 1,
-      "capabilities": {
-        "humanApprovalRequired": true,
-        "externalNetworkEgress": false,
-        "readOnly": true
-      },
-      "source": "plugins/core/atomic-secops"
-    },
-    {
-      "name": "dxc-agentic-commerce",
-      "displayName": "Agentic Commerce (UCP / ACP / MCP)",
-      "version": "1.0.0",
-      "description": "Enterprise B2B/B2C agentic commerce protocols (Google/Shopify/Visa/Mastercard UCP, OpenAI/Stripe/Meta ACP delegated payment tokens, MCP Storefront bridges), ERP/PIM/OMS/Tax/PSP mesh contracts, and real-time SKU/tier pricing feed audits.",
-      "platform": "universal",
-      "generation": "modern",
-      "supportedVersions": [
-        "UCP-2026",
-        "ACP-2026",
-        "MCP-2025-11",
-        "OrderCloud",
-        "commercetools",
-        "Shopify-Plus"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "commerce",
-        "architect",
-        "dev"
-      ],
-      "skills": [
-        "agentic-checkout-ucp-acp",
-        "composable-commerce-mesh",
-        "catalog-pricing-feed-audit"
-      ],
-      "agents": [
-        "commerce-erp-architect"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": true,
-        "externalNetworkEgress": true,
-        "readOnly": false
-      },
-      "source": "plugins/cross-cutting/dxc-agentic-commerce"
-    },
-    {
-      "name": "dxc-ba-delivery",
-      "displayName": "DXC Business Analysis & Delivery Governance",
-      "version": "1.0.0",
-      "description": "Enterprise delivery lifecycle toolkit: INVEST user stories with Gherkin acceptance criteria, executive SteerCo RAID reporting, and UAT/cutover runbook orchestration.",
-      "platform": "universal",
-      "generation": "universal",
-      "supportedVersions": [
-        "AAIF-1.0",
-        "2026-DXC"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "ba",
-        "qa"
-      ],
-      "skills": [
-        "dxc-story-ac-craft",
-        "exec-steerco-raid",
-        "uat-cutover-orchestrator"
-      ],
-      "agents": [
-        "delivery-ba-lead"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": true
-      },
-      "source": "plugins/team/dxc-ba-delivery"
-    },
-    {
-      "name": "dxc-cloud-data-ai",
-      "displayName": "DXC Cloud, Data, Coveo Search & Enterprise AI",
-      "version": "1.0.0",
-      "description": "Enterprise Azure cloud architecture (Front Door, Private Link, Bicep/Terraform IaC, FinOps), Databricks and Microsoft Fabric lakehouse/CDP pipelines, Enterprise AI Context Architecture with OCR/NER document-to-ERP automation, and Coveo AI Search & Relevance for headless DXPs.",
-      "platform": "universal",
-      "generation": "modern",
-      "supportedVersions": [
-        "Azure 2026 (Bicep/AKS/Front Door)",
-        "Databricks / Microsoft Fabric",
-        "Coveo AI Search & Relevance",
-        "Enterprise AI Context Architecture"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "cloud",
-        "data-ai",
-        "architect"
-      ],
-      "skills": [
-        "azure-dxc-cloud-arch",
-        "enterprise-data-ai-context",
-        "coveo-enterprise-search"
-      ],
-      "agents": [
-        "cloud-data-ai-architect"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": true,
-        "externalNetworkEgress": true,
-        "readOnly": false
-      },
-      "source": "plugins/cross-cutting/dxc-cloud-data-ai"
-    },
-    {
-      "name": "dxc-composable-fe",
-      "displayName": "Composable Frontend & Edge Storefront",
-      "version": "1.0.0",
-      "description": "Multi-brand Next.js App Router storefronts with ISR/PPR, webhook cache-tag invalidation, edge cart state, sub-second LCP budgets, and anti-AI-slop semantic design token craft.",
-      "platform": "universal",
-      "generation": "modern",
-      "supportedVersions": [
-        "Next.js-15",
-        "Next.js-16",
-        "React-19",
-        "Lit-3",
-        "Tailwind-4"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "frontend",
-        "ux"
-      ],
-      "skills": [
-        "dxc-edge-storefront",
-        "atomic-ui-craft"
-      ],
-      "agents": [
-        "composable-fe-lead"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": true
-      },
-      "source": "plugins/cross-cutting/dxc-composable-fe"
-    },
-    {
-      "name": "dxc-managed-ops",
-      "displayName": "DXC Managed SRE, Value Realization & Co-Delivery",
-      "version": "1.0.0",
-      "description": "24x7 enterprise Managed SRE operations (SLA runbooks, synthetic monitoring, predictive downtime triage, OpenTelemetry/App Insights alerts, zero-downtime cumulative security patching), executive Value Realization QBR scorecards, and zero-lock-in Client Co-Delivery enablement.",
-      "platform": "universal",
-      "generation": "universal",
-      "supportedVersions": [
-        "24x7 Enterprise SLA",
-        "OpenTelemetry / App Insights",
-        "QBR Value Realization",
-        "Co-Delivery Enablement"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "ops",
-        "qa",
-        "growth"
-      ],
-      "skills": [
-        "managed-sre-incident-ops",
-        "value-realization-qbr",
-        "client-codelivery-enablement"
-      ],
-      "agents": [
-        "managed-ops-sre-lead"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": false
-      },
-      "source": "plugins/cross-cutting/dxc-managed-ops"
+      "source": "plugins/core/atomic-core",
+      "isolationBoundary": "main-loop"
     },
     {
       "name": "dxc-migration-data",
@@ -1993,7 +1890,7 @@
         "seo-redirect-parity"
       ],
       "agents": [
-        "migration-factory-lead"
+        "estate-scout"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -2001,86 +1898,42 @@
         "externalNetworkEgress": false,
         "readOnly": false
       },
-      "source": "plugins/cross-cutting/dxc-migration-data"
+      "source": "plugins/cross-cutting/dxc-migration-data",
+      "isolationBoundary": "context-quarantine"
     },
     {
-      "name": "dxc-optimizely",
-      "displayName": "DXC Optimizely Modern (CMS 13, SaaS, Graph, Commerce 15)",
+      "name": "atomic-secops",
+      "displayName": "Atomic SecOps (Client Isolation, Toxic-Flow & PCI Guardrails)",
       "version": "1.0.0",
-      "description": "Modern Optimizely DXP engineering for CMS 13 (.NET 10), SaaS CMS, Visual Builder, Optimizely Graph, Opti ID, Commerce Connect 15, Configured Commerce, and Mark AI.",
-      "platform": "optimizely",
-      "generation": "modern",
+      "description": "Mandatory enterprise safety floor across all 16 DXC packs: PreToolUse client-workspace isolation hook, toxic-flow capability auditing, and PCI/PII egress verification.",
+      "platform": "universal",
+      "generation": "universal",
       "supportedVersions": [
-        "Optimizely CMS 13 (.NET 10)",
-        "Optimizely SaaS CMS",
-        "Optimizely Graph",
-        "Commerce Connect 15",
-        "Configured Commerce (.NET 10)",
-        "Mark AI"
+        "AAIF-1.0",
+        "2026-DXC"
       ],
-      "conflictsWith": [
-        "dxc-optimizely-legacy"
-      ],
+      "conflictsWith": [],
       "roles": [
         "architect",
         "dev",
-        "frontend",
-        "commerce",
         "qa"
       ],
       "skills": [
-        "optimizely-cms13-graph-arch",
-        "optimizely-commerce-15-configured",
-        "optimizely-mark-experimentation-geo"
+        "client-isolation-guard",
+        "toxic-skills-auditor",
+        "pci-pii-egress-check"
       ],
       "agents": [
-        "optimizely-arch-reviewer"
+        "secops-auditor"
       ],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
-        "externalNetworkEgress": true,
-        "readOnly": false
-      },
-      "source": "plugins/platforms/optimizely/dxc-optimizely"
-    },
-    {
-      "name": "dxc-optimizely-legacy",
-      "displayName": "DXC Optimizely Legacy & Upgrade Bridge (CMS 11/12, Find -> CMS 13)",
-      "version": "1.0.0",
-      "description": "Legacy Optimizely CMS 11/12 stabilization, Commerce 14 BinaryFormatter remediation (14.46+), EPiServer.Find audit, and CMS 13 (.NET 10) + Optimizely Graph upgrade bridge.",
-      "platform": "optimizely",
-      "generation": "legacy",
-      "supportedVersions": [
-        "Optimizely CMS 11 (.NET Framework EOL Apr 2026)",
-        "Optimizely CMS 12 (.NET 8 EOL Nov 2026)",
-        "Optimizely Commerce 14 (14.46+ .NET 10 bridge)",
-        "EPiServer.Find"
-      ],
-      "conflictsWith": [
-        "dxc-optimizely"
-      ],
-      "roles": [
-        "architect",
-        "dev",
-        "migration",
-        "qa"
-      ],
-      "skills": [
-        "optimizely-cms11-12-maint",
-        "optimizely-find-to-graph-migrator",
-        "optimizely-12-to-13-bridge"
-      ],
-      "agents": [
-        "optimizely-legacy-specialist"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
         "externalNetworkEgress": false,
         "readOnly": true
       },
-      "source": "plugins/platforms/optimizely/dxc-optimizely-legacy"
+      "source": "plugins/core/atomic-secops",
+      "isolationBoundary": "adversarial-security"
     },
     {
       "name": "dxc-qa-launch-growth",
@@ -2106,7 +1959,7 @@
         "launch-eval-scorecard"
       ],
       "agents": [
-        "launch-readiness-auditor"
+        "independent-reviewer"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -2114,226 +1967,8 @@
         "externalNetworkEgress": false,
         "readOnly": true
       },
-      "source": "plugins/cross-cutting/dxc-qa-launch-growth"
-    },
-    {
-      "name": "dxc-sitecore",
-      "displayName": "SitecoreAI & XM Cloud (Modern)",
-      "version": "1.0.0",
-      "description": "Modern SitecoreAI, XM Cloud, Content SDK 1.x+ (Next.js App Router, Experience Edge), OrderCloud B2B/B2C commerce, and Developer/Marketer MCP workflows.",
-      "platform": "sitecore",
-      "generation": "modern",
-      "supportedVersions": [
-        "SitecoreAI",
-        "XM Cloud",
-        "Sitecore Content SDK 1.x",
-        "OrderCloud"
-      ],
-      "conflictsWith": [
-        "dxc-sitecore-legacy"
-      ],
-      "roles": [
-        "architect",
-        "dev",
-        "frontend",
-        "commerce",
-        "qa"
-      ],
-      "skills": [
-        "sitecore-content-sdk-arch",
-        "sitecore-ordercloud-b2b",
-        "sitecore-mcp-orchestrator"
-      ],
-      "agents": [
-        "sitecore-arch-reviewer"
-      ],
-      "hookCount": 1,
-      "capabilities": {
-        "humanApprovalRequired": true,
-        "externalNetworkEgress": true,
-        "readOnly": false
-      },
-      "source": "plugins/platforms/sitecore/dxc-sitecore"
-    },
-    {
-      "name": "dxc-sitecore-legacy",
-      "displayName": "DXC Sitecore Legacy (XP / XM 9–10.4)",
-      "version": "1.0.0",
-      "description": "DXC Sitecore Legacy (dxc-sitecore-legacy): Sitecore XP/XM 9.x-10.4.1 (Helix, MVC, SXA, JSS, net48) maintenance, December 2026 EOL risk triage, and migration bridge to SitecoreAI Content SDK 1.x+.",
-      "platform": "sitecore",
-      "generation": "legacy",
-      "supportedVersions": [
-        "Sitecore XP 9.x",
-        "Sitecore XP 10.0-10.1 (EOL Dec 31 2026)",
-        "Sitecore XP 10.2-10.3",
-        "Sitecore XP 10.4.1",
-        "Sitecore JSS Legacy"
-      ],
-      "conflictsWith": [
-        "dxc-sitecore"
-      ],
-      "roles": [
-        "architect",
-        "dev",
-        "migration",
-        "qa"
-      ],
-      "skills": [
-        "sitecore-xp-helix-maint",
-        "sitecore-xp-eol-triage",
-        "sitecore-xp-to-sitecoreai-bridge"
-      ],
-      "agents": [
-        "sitecore-legacy-specialist"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": false
-      },
-      "source": "plugins/platforms/sitecore/dxc-sitecore-legacy"
-    },
-    {
-      "name": "dxc-strategy-presales",
-      "displayName": "DXC Strategy & Presales (RFP, Platform Selection & SOW Sizing)",
-      "version": "1.0.0",
-      "description": "Enterprise presales and digital strategy toolkit: RFP discovery synthesis, DXP/commerce platform selection matrix, and deterministic SOW footprint estimation.",
-      "platform": "universal",
-      "generation": "universal",
-      "supportedVersions": [
-        "AAIF-1.0",
-        "2026-DXC"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "strategy",
-        "architect"
-      ],
-      "skills": [
-        "rfp-discovery-synthesizer",
-        "dxc-platform-selector",
-        "sow-sizing-estimator"
-      ],
-      "agents": [
-        "strategy-presales-partner"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": true
-      },
-      "source": "plugins/team/dxc-strategy-presales"
-    },
-    {
-      "name": "dxc-umbraco",
-      "displayName": "Umbraco 17 LTS & Bellissima (Modern)",
-      "version": "1.0.0",
-      "description": "Modern Umbraco 17 LTS (.NET 10) and Umbraco 18 STS plugin covering Bellissima Lit + TypeScript backoffice extensions, Content Delivery API, Umbraco Compose, Umbraco Commerce 17.3+/18.1+, and @umbraco-cms/mcp-hosted MCP chaining.",
-      "platform": "umbraco",
-      "generation": "modern",
-      "supportedVersions": [
-        "Umbraco 17 LTS (.NET 10)",
-        "Umbraco 18 STS",
-        "Bellissima (Lit + TypeScript)",
-        "Umbraco Compose",
-        "Umbraco Commerce 17.3+ / 18.1+"
-      ],
-      "conflictsWith": [
-        "dxc-umbraco-legacy"
-      ],
-      "roles": [
-        "architect",
-        "dev",
-        "frontend",
-        "commerce",
-        "qa"
-      ],
-      "skills": [
-        "umbraco-17-lts-compose",
-        "umbraco-bellissima-commerce",
-        "umbraco-mcp-chaining-ops"
-      ],
-      "agents": [
-        "umbraco-arch-reviewer"
-      ],
-      "hookCount": 1,
-      "capabilities": {
-        "humanApprovalRequired": true,
-        "externalNetworkEgress": true,
-        "readOnly": false
-      },
-      "source": "plugins/platforms/umbraco/dxc-umbraco"
-    },
-    {
-      "name": "dxc-umbraco-legacy",
-      "displayName": "Umbraco 8/10/13 LTS & v17 Upgrade Bridge (Legacy)",
-      "version": "1.0.0",
-      "description": "Legacy Umbraco 8, 10, and 13 LTS maintenance and upgrade bridge plugin covering .NET 8 / Umbraco 13 Dec 14 2026 EOL and XLTS triage, AngularJS App_Plugins inventory, and Umbraco 13 to Umbraco 17 LTS (.NET 10 + Bellissima Lit) migration.",
-      "platform": "umbraco",
-      "generation": "legacy",
-      "supportedVersions": [
-        "Umbraco 8 (.NET Framework EOL Feb 2025)",
-        "Umbraco 10 (EOL Jun 2025)",
-        "Umbraco 13 LTS (EOL Dec 14 2026 / XLTS)"
-      ],
-      "conflictsWith": [
-        "dxc-umbraco"
-      ],
-      "roles": [
-        "architect",
-        "dev",
-        "migration",
-        "qa"
-      ],
-      "skills": [
-        "umbraco-8-10-13-eol-maint",
-        "umbraco-angularjs-inventory",
-        "umbraco-13-to-17-bridge"
-      ],
-      "agents": [
-        "umbraco-legacy-specialist"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": true
-      },
-      "source": "plugins/platforms/umbraco/dxc-umbraco-legacy"
-    },
-    {
-      "name": "dxc-ux-design-systems",
-      "displayName": "DXC UX & Atomic Design Systems",
-      "version": "1.0.0",
-      "description": "Vendor-neutral Atomic Design content modeling, Figma-to-schema translation, checkout IA teardown, and WCAG 2.2 AA inclusive design governance.",
-      "platform": "universal",
-      "generation": "universal",
-      "supportedVersions": [
-        "AAIF-1.0",
-        "2026-DXC"
-      ],
-      "conflictsWith": [],
-      "roles": [
-        "ux",
-        "frontend"
-      ],
-      "skills": [
-        "atomic-design-to-schema",
-        "ux-ia-checkout-teardown",
-        "wcag-inclusive-design"
-      ],
-      "agents": [
-        "ux-design-director"
-      ],
-      "hookCount": 0,
-      "capabilities": {
-        "humanApprovalRequired": false,
-        "externalNetworkEgress": false,
-        "readOnly": true
-      },
-      "source": "plugins/team/dxc-ux-design-systems"
+      "source": "plugins/cross-cutting/dxc-qa-launch-growth",
+      "isolationBoundary": "independent-review"
     }
   ]
 }
@@ -2347,7 +1982,7 @@
       "$schema": "../schemas/playbook.schema.json",
       "id": "azure-data-ai-search",
       "title": "Azure Cloud, Databricks/Fabric AI Context & Coveo Search",
-      "summary": "Provisions resilient Azure landing zones with FinOps controls, governs Databricks/Microsoft Fabric AI context and OCR/NER pipelines, configures Coveo AI Search & merchandising relevance, passes SecOps review, and hands off to Managed SRE Ops.",
+      "summary": "Provisions resilient Azure landing zones with FinOps controls, governs Databricks/Microsoft Fabric AI context and Coveo AI Search in Principal FDE's main loop, passes adversarial SecOps review, and verifies SRE handoff via independent-reviewer.",
       "clientOutcomes": [
         "High-availability Azure Front Door + Private Link + AKS/App Service topology sized for peak transactional scale and FinOps budgets",
         "Governed enterprise AI Context Architecture over Databricks/Fabric lakehouses with PII redaction and OCR/NER document-to-ERP automation",
@@ -2378,7 +2013,11 @@
           "step": 1,
           "id": "azure-landing-zone-finops",
           "title": "Azure Landing Zone, Private Link & FinOps Architecture",
-          "ownerAgent": "cloud-data-ai-architect",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "azure-dxc-cloud-arch"
+          ],
           "parallelWith": [],
           "inputs": [
             "Traffic/order throughput projections, RPO/RTO SLAs, and regional compliance constraints",
@@ -2396,7 +2035,11 @@
           "step": 2,
           "id": "databricks-ai-context-ocr",
           "title": "Databricks/Fabric AI Context Governance & OCR/NER Pipeline",
-          "ownerAgent": "cloud-data-ai-architect",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "enterprise-data-ai-context"
+          ],
           "parallelWith": [
             "coveo-ai-search-relevance"
           ],
@@ -2415,7 +2058,11 @@
           "step": 3,
           "id": "coveo-ai-search-relevance",
           "title": "Coveo AI Search Indexing, ML Relevance & Merchandising",
-          "ownerAgent": "cloud-data-ai-architect",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "coveo-enterprise-search"
+          ],
           "parallelWith": [
             "databricks-ai-context-ocr"
           ],
@@ -2433,8 +2080,14 @@
         {
           "step": 4,
           "id": "cloud-ai-secops-review",
-          "title": "SecOps Toxic-Flow, Secret & Data Egress Review",
-          "ownerAgent": "secops-reviewer",
+          "title": "Adversarial SecOps Toxic-Flow, Secret & Data Egress Review",
+          "ownerAgent": "secops-auditor",
+          "isolationBoundary": "adversarial-security",
+          "skills": [
+            "toxic-skills-auditor",
+            "pci-pii-egress-check",
+            "client-isolation-guard"
+          ],
           "parallelWith": [],
           "inputs": [
             "Azure IaC manifests, Databricks/Fabric RAG ACLs, and Coveo security identities",
@@ -2451,14 +2104,19 @@
         {
           "step": 5,
           "id": "sre-ops-handoff",
-          "title": "24x7 Telemetry, Synthetic Probes & Managed Ops Handoff",
-          "ownerAgent": "managed-ops-sre-lead",
+          "title": "Independent 24x7 Telemetry, Synthetic Probes & SRE Readiness Review",
+          "ownerAgent": "independent-reviewer",
+          "isolationBoundary": "independent-review",
+          "skills": [
+            "managed-sre-incident-ops",
+            "launch-eval-scorecard"
+          ],
           "parallelWith": [],
           "inputs": [
             "Azure App Insights / OpenTelemetry dashboards, FinOps alerts, and Coveo/Databricks SLIs"
           ],
           "outputs": [
-            "24x7 SRE escalation runbook, SLO error-budget alerts, and client co-delivery handoff checklist"
+            "24x7 SRE escalation runbook, SLO error-budget alerts, and independent handoff verdict"
           ],
           "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs",
           "humanApprovalGate": false
@@ -2469,7 +2127,7 @@
       "$schema": "../schemas/playbook.schema.json",
       "id": "legacy-eol-modernization",
       "title": "Legacy DXP EOL Triage & Zero-Downtime Modernization",
-      "summary": "Detects Sitecore XP 9-10.4, Optimizely CMS 11/12 + Find, and Umbraco 8/10/13 LTS estates facing 2026 EOL cliffs, enforces SecOps isolation, inventories legacy debt, and executes parallel target-platform + ETL/301 migration.",
+      "summary": "Quarantines legacy Sitecore XP 9-10.4, Optimizely CMS 11/12 + Find, and Umbraco 8/10/13 LTS estates in estate-scout, enforces secops-auditor isolation, builds modern clean-room targets in principal-fde main loop, and gates go-live with independent-reviewer.",
       "clientOutcomes": [
         "Automated codebase detection of legacy TFMs (net48/net8), EOL packages, and recommended upgrade bridge pack",
         "Zero cross-contamination between legacy source APIs and modern SitecoreAI, Optimizely CMS 13, or Umbraco 17 LTS targets",
@@ -2500,8 +2158,14 @@
         {
           "step": 1,
           "id": "estate-detection",
-          "title": "Automated DXP Estate & EOL Cliff Detection",
-          "ownerAgent": "agency-engagement-director",
+          "title": "Quarantined DXP Estate & EOL Cliff Detection",
+          "ownerAgent": "estate-scout",
+          "isolationBoundary": "context-quarantine",
+          "skills": [
+            "sitecore-xp-eol-triage",
+            "optimizely-cms11-12-maint",
+            "umbraco-8-10-13-eol-maint"
+          ],
           "parallelWith": [],
           "inputs": [
             "Target client solution directory (.sln, .csproj, packages.config, package.json, App_Plugins)"
@@ -2515,8 +2179,14 @@
         {
           "step": 2,
           "id": "eol-secops-audit",
-          "title": "SecOps Workspace Isolation & EOL Security Audit",
-          "ownerAgent": "secops-reviewer",
+          "title": "Adversarial SecOps Workspace Isolation & EOL Security Audit",
+          "ownerAgent": "secops-auditor",
+          "isolationBoundary": "adversarial-security",
+          "skills": [
+            "client-isolation-guard",
+            "pci-pii-egress-check",
+            "toxic-skills-auditor"
+          ],
           "parallelWith": [],
           "inputs": [
             "Estate Detection report and client workspace configuration",
@@ -2533,15 +2203,21 @@
         {
           "step": 3,
           "id": "legacy-code-inventory",
-          "title": "Legacy Helix / EPiServer.Find / AngularJS Inventory",
-          "ownerAgent": "sitecore-legacy-specialist",
+          "title": "Quarantined Legacy Helix / EPiServer.Find / AngularJS Inventory",
+          "ownerAgent": "estate-scout",
+          "isolationBoundary": "context-quarantine",
+          "skills": [
+            "sitecore-xp-to-sitecoreai-bridge",
+            "optimizely-find-to-graph-migrator",
+            "umbraco-angularjs-inventory"
+          ],
           "parallelWith": [],
           "inputs": [
             "Legacy source repository and App_Plugins / Helix / Find configuration",
             "Active production sitemap and URL traffic baseline"
           ],
           "outputs": [
-            "Component & serialization inventory (Glass.Mapper/MVC, EPiServer.Find facets, AngularJS package.manifest)",
+            "Compact component & serialization dossier (Glass.Mapper/MVC, EPiServer.Find facets, AngularJS package.manifest)",
             "Target-state Atomic content model parity mapping"
           ],
           "verifierCommand": "node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs",
@@ -2550,13 +2226,18 @@
         {
           "step": 4,
           "id": "parallel-platform-build",
-          "title": "Modern Target Platform Architecture & Codegen",
-          "ownerAgent": "sitecore-arch-reviewer",
+          "title": "Clean-Room Modern Target Platform Architecture & Codegen",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "atomic-design-to-schema",
+            "dxc-edge-storefront"
+          ],
           "parallelWith": [
             "parallel-etl-301-parity"
           ],
           "inputs": [
-            "Canonical Atomic content model and legacy component inventory",
+            "Canonical Atomic content model and quarantined legacy component dossier",
             "Target modern pack guardrails (Content SDK 1.x / CMS 13 Graph / Umbraco 17 Bellissima)"
           ],
           "outputs": [
@@ -2570,7 +2251,12 @@
           "step": 5,
           "id": "parallel-etl-301-parity",
           "title": "Resumable Content/DAM ETL & 100k+ URL 301 Parity",
-          "ownerAgent": "migration-factory-lead",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "content-catalog-etl",
+            "seo-redirect-parity"
+          ],
           "parallelWith": [
             "parallel-platform-build"
           ],
@@ -2588,15 +2274,21 @@
         {
           "step": 6,
           "id": "modernization-launch-gate",
-          "title": "Cutover Dry-Run, Peak Launch Gate & DNS Switch",
-          "ownerAgent": "launch-readiness-auditor",
+          "title": "Independent Cutover Dry-Run, Peak Launch Gate & DNS Switch",
+          "ownerAgent": "independent-reviewer",
+          "isolationBoundary": "independent-review",
+          "skills": [
+            "peak-launch-gate",
+            "seo-redirect-parity",
+            "uat-cutover-orchestrator"
+          ],
           "parallelWith": [],
           "inputs": [
             "Modern platform build, ETL parity ledger, and 301 redirect verification",
             "WCAG 2.2 AA, CWV/LCP, OWASP headers, and rollback runbook"
           ],
           "outputs": [
-            "Signed Launch Readiness scorecard and DNS TTL cutover checklist",
+            "Independent Launch Readiness scorecard and DNS TTL cutover checklist",
             "Production go-live & rollback verification pack"
           ],
           "verifierCommand": "node plugins/cross-cutting/dxc-qa-launch-growth/skills/peak-launch-gate/scripts/run-launch-gate.mjs",
@@ -2609,7 +2301,7 @@
       "$schema": "../schemas/playbook.schema.json",
       "id": "managed-ops-qbr",
       "title": "24x7 Managed SRE Ops, Drift Audit & Value Realization QBR",
-      "summary": "Operates continuous 24x7 SRE incident prevention, cumulative security patching and SkillShift drift audits, executive Value Realization QBR scorecards, and structured client co-delivery enablement.",
+      "summary": "Operates continuous 24x7 SRE telemetry and executive Value Realization QBR scorecards in Principal FDE's main loop, runs adversarial patch/SkillShift drift audits in secops-auditor, and verifies client co-delivery handoff via independent-reviewer.",
       "clientOutcomes": [
         "Proactive 24x7 SLA adherence via synthetic probes, OpenTelemetry SLOs, and zero-downtime security patching",
         "Verified AI agent/skill quality with zero SkillShift regression across model updates",
@@ -2639,7 +2331,11 @@
           "step": 1,
           "id": "sre-sla-predictive-alerting",
           "title": "24x7 SRE SLA Baseline & Predictive Incident Triage",
-          "ownerAgent": "managed-ops-sre-lead",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "managed-sre-incident-ops"
+          ],
           "parallelWith": [],
           "inputs": [
             "Production App Insights / OpenTelemetry traces, uptime SLOs, and synthetic checkout/search probes",
@@ -2655,8 +2351,14 @@
         {
           "step": 2,
           "id": "secops-patch-drift-audit",
-          "title": "Security Patch Hygiene & SkillShift Eval Drift Audit",
-          "ownerAgent": "secops-reviewer",
+          "title": "Adversarial Security Patch Hygiene & SkillShift Eval Drift Audit",
+          "ownerAgent": "secops-auditor",
+          "isolationBoundary": "adversarial-security",
+          "skills": [
+            "toxic-skills-auditor",
+            "skillshift-drift-audit",
+            "client-isolation-guard"
+          ],
           "parallelWith": [
             "value-realization-qbr-scorecard"
           ],
@@ -2676,7 +2378,12 @@
           "step": 3,
           "id": "value-realization-qbr-scorecard",
           "title": "Executive Value Realization QBR Scorecard & ROI Attribution",
-          "ownerAgent": "managed-ops-sre-lead",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "value-realization-qbr",
+            "cro-analytics-geo"
+          ],
           "parallelWith": [
             "secops-patch-drift-audit"
           ],
@@ -2694,8 +2401,13 @@
         {
           "step": 4,
           "id": "codelivery-enablement-signoff",
-          "title": "Client Co-Delivery Enablement & Next-Quarter Charter",
-          "ownerAgent": "managed-ops-sre-lead",
+          "title": "Independent Client Co-Delivery & QBR Readiness Verification",
+          "ownerAgent": "independent-reviewer",
+          "isolationBoundary": "independent-review",
+          "skills": [
+            "client-codelivery-enablement",
+            "launch-eval-scorecard"
+          ],
           "parallelWith": [],
           "inputs": [
             "QBR scorecard, engineering handoff rubrics, and editorial training completion metrics",
@@ -2703,7 +2415,7 @@
           ],
           "outputs": [
             "Zero-lock-in co-delivery handoff & training readiness report",
-            "Signed QBR executive summary and next-quarter roadmap"
+            "Independent QBR verification verdict and next-quarter roadmap"
           ],
           "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/client-codelivery-enablement/scripts/check-handoff-readiness.mjs",
           "humanApprovalGate": true,
@@ -2715,7 +2427,7 @@
       "$schema": "../schemas/playbook.schema.json",
       "id": "multi-brand-b2b-commerce",
       "title": "Multi-Brand OneWeb & B2B Agentic Commerce Launch",
-      "summary": "Delivers OneWeb multi-brand DXP foundations with OrderCloud/Configured Commerce B2B PunchOut, LTL freight, ERP circuit-breakers, UCP/ACP agentic checkout, composable Next.js storefronts, and peak-load launch gating.",
+      "summary": "Delivers OneWeb multi-brand DXP foundations and B2B PunchOut/LTL/UCP/ACP commerce in Principal FDE's main loop, enforces adversarial PCI/isolation gating via secops-auditor, and executes peak-load go-live verification via independent-reviewer.",
       "clientOutcomes": [
         "Single OneWeb Atomic Design system powering multiple brands, locales, and tenant design tokens",
         "Enterprise B2B capabilities: Buyer Groups, Cost Centers, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, and ERP resilience",
@@ -2749,7 +2461,13 @@
           "step": 1,
           "id": "oneweb-atomic-schema",
           "title": "OneWeb Multi-Brand Atomic Schema & Checkout IA",
-          "ownerAgent": "ux-design-director",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "atomic-design-to-schema",
+            "ux-ia-checkout-teardown",
+            "wcag-inclusive-design"
+          ],
           "parallelWith": [],
           "inputs": [
             "Multi-brand taxonomy, locale fallback matrix, and B2B buyer journey",
@@ -2766,7 +2484,12 @@
           "step": 2,
           "id": "dxp-tenant-foundation",
           "title": "Multi-Brand DXP Tenant & Experience Edge Architecture",
-          "ownerAgent": "sitecore-arch-reviewer",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "sitecore-content-sdk-arch",
+            "dxc-edge-storefront"
+          ],
           "parallelWith": [
             "b2b-erp-agentic-commerce"
           ],
@@ -2785,7 +2508,13 @@
           "step": 3,
           "id": "b2b-erp-agentic-commerce",
           "title": "B2B OrderCloud/Configured Commerce, PunchOut & UCP/ACP Mesh",
-          "ownerAgent": "commerce-erp-architect",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "composable-commerce-mesh",
+            "agentic-checkout-ucp-acp",
+            "catalog-pricing-feed-audit"
+          ],
           "parallelWith": [
             "dxp-tenant-foundation"
           ],
@@ -2803,9 +2532,35 @@
         },
         {
           "step": 4,
+          "id": "commerce-pci-secops-gate",
+          "title": "Adversarial PCI Tokenization & Tenant Isolation Audit",
+          "ownerAgent": "secops-auditor",
+          "isolationBoundary": "adversarial-security",
+          "skills": [
+            "pci-pii-egress-check",
+            "client-isolation-guard"
+          ],
+          "parallelWith": [],
+          "inputs": [
+            "UCP/ACP delegated payment token flows and B2B PunchOut webhook handlers",
+            "Multi-brand client workspace boundaries and secret bindings"
+          ],
+          "outputs": [
+            "PCI DSS zero-raw-PAN egress attestation and client isolation clearance"
+          ],
+          "verifierCommand": "node plugins/core/atomic-secops/skills/pci-pii-egress-check/scripts/check-egress-hygiene.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 5,
           "id": "composable-edge-storefront",
           "title": "Multi-Brand Composable Next.js Edge Storefront & CWV Hardening",
-          "ownerAgent": "composable-fe-lead",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "dxc-edge-storefront",
+            "atomic-ui-craft"
+          ],
           "parallelWith": [],
           "inputs": [
             "DXP tenant cache-tag contracts and UCP/ACP commerce APIs",
@@ -2819,10 +2574,16 @@
           "humanApprovalGate": false
         },
         {
-          "step": 5,
+          "step": 6,
           "id": "commerce-peak-launch-gate",
-          "title": "Peak-Load, PCI Egress, AEO/GEO & Launch Readiness Gate",
-          "ownerAgent": "launch-readiness-auditor",
+          "title": "Independent Peak-Load, AEO/GEO & Launch Readiness Gate",
+          "ownerAgent": "independent-reviewer",
+          "isolationBoundary": "independent-review",
+          "skills": [
+            "peak-launch-gate",
+            "cro-analytics-geo",
+            "uat-cutover-orchestrator"
+          ],
           "parallelWith": [],
           "inputs": [
             "E2E B2B/agentic checkout suite and Black Friday load test telemetry",
@@ -2842,7 +2603,7 @@
       "$schema": "../schemas/playbook.schema.json",
       "id": "rfp-to-proposal",
       "title": "RFP Discovery to Executive Proposal & SOW",
-      "summary": "Transforms raw enterprise DXP/commerce RFPs into platform selection matrices, canonical Atomic content models, B2B/Cloud/Search architecture blueprints, INVEST SOW sizing, and SteerCo approval packs.",
+      "summary": "Transforms raw enterprise DXP/commerce RFPs into platform selection matrices, canonical Atomic content models, B2B/Cloud/Search architecture blueprints, INVEST SOW sizing, and SteerCo approval packs via 1 Principal FDE + 3 isolation boundaries.",
       "clientOutcomes": [
         "Defensible 3-year DXP & Commerce TCO comparison across SitecoreAI, Optimizely CMS 13, and Umbraco 17 LTS",
         "Vendor-neutral canonical Atomic Design content model validated via cross-DXP codegen",
@@ -2871,8 +2632,13 @@
         {
           "step": 1,
           "id": "rfp-strategy-selection",
-          "title": "RFP Synthesis & DXP Platform Selection Matrix",
-          "ownerAgent": "strategy-presales-partner",
+          "title": "RFP Context Quarantine & DXP Platform Selection Matrix",
+          "ownerAgent": "estate-scout",
+          "isolationBoundary": "context-quarantine",
+          "skills": [
+            "rfp-discovery-synthesizer",
+            "dxc-platform-selector"
+          ],
           "parallelWith": [],
           "inputs": [
             "Client RFP PDF/brief and stakeholder interview notes",
@@ -2890,7 +2656,12 @@
           "step": 2,
           "id": "canonical-atomic-schema",
           "title": "Canonical Atomic Design Content & Component Contract",
-          "ownerAgent": "ux-design-director",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "atomic-design-to-schema",
+            "wcag-inclusive-design"
+          ],
           "parallelWith": [
             "b2b-cloud-search-arch"
           ],
@@ -2909,7 +2680,13 @@
           "step": 3,
           "id": "b2b-cloud-search-arch",
           "title": "B2B Commerce, Azure Cloud & AI Search Reference Architecture",
-          "ownerAgent": "cloud-data-ai-architect",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "composable-commerce-mesh",
+            "azure-dxc-cloud-arch",
+            "coveo-enterprise-search"
+          ],
           "parallelWith": [
             "canonical-atomic-schema"
           ],
@@ -2928,7 +2705,13 @@
           "step": 4,
           "id": "ba-sow-effort-raid",
           "title": "BA Work Breakdown, SOW Effort Sizing & RAID Register",
-          "ownerAgent": "delivery-ba-lead",
+          "ownerAgent": "principal-fde",
+          "isolationBoundary": "main-loop",
+          "skills": [
+            "sow-sizing-estimator",
+            "dxc-story-ac-craft",
+            "exec-steerco-raid"
+          ],
           "parallelWith": [],
           "inputs": [
             "Canonical Atomic content model and component/template counts",
@@ -2944,15 +2727,20 @@
         {
           "step": 5,
           "id": "steerco-proposal-gate",
-          "title": "Executive SteerCo Proposal & Risk Sign-Off",
-          "ownerAgent": "agency-engagement-director",
+          "title": "Independent SteerCo Proposal, Architecture & Risk Verification",
+          "ownerAgent": "independent-reviewer",
+          "isolationBoundary": "independent-review",
+          "skills": [
+            "exec-steerco-raid",
+            "launch-eval-scorecard"
+          ],
           "parallelWith": [],
           "inputs": [
             "Scored platform TCO brief, Atomic schema, cloud/commerce blueprint, and SOW sizing",
             "RAID register and SecOps isolation boundary checklist"
           ],
           "outputs": [
-            "Client-ready executive proposal deck outline and SOW pricing schedule",
+            "Independent architecture & commercial coherence verdict (PASS / CONDITIONAL / BLOCK)",
             "Signed SteerCo commercial & risk approval record"
           ],
           "verifierCommand": "node plugins/team/dxc-ba-delivery/skills/exec-steerco-raid/scripts/check-raid-register.mjs",
@@ -3687,120 +3475,180 @@
       ].join("\n")).join("\n");
     }
 
-    /* ---------- TAB 4: VIRTUAL TEAM & DELEGATION STUDIO ---------- */
-    function inferDiscipline(plugin, agentName) {
-      const meta = SPECIALIST_META[agentName];
-      if (meta && meta.discipline) return meta.discipline;
-      if (plugin.name === "atomic-core" || plugin.name === "atomic-secops") return "Command & SecOps";
-      if (plugin.name.includes("strategy") || plugin.name.includes("ux") || plugin.name.includes("ba-delivery")) return "Strategy / UX / BA";
-      if (plugin.name.includes("cloud-data-ai") || plugin.name.includes("managed-ops")) return "Cloud / Data / AI & Managed Ops";
-      if (plugin.generation === "legacy") return "Platforms (Legacy)";
-      if (plugin.platform === "sitecore" || plugin.platform === "optimizely" || plugin.platform === "umbraco") return "Platforms (Modern)";
-      return "Commerce / FE / Migration / QA";
+    /* ---------- TAB 4: PRINCIPAL FDE & EXECUTION STUDIO ---------- */
+    function resolveAgentBoundary(agentName, plugin) {
+      if (plugin && plugin.isolationBoundary && BOUNDARY_META[plugin.isolationBoundary]) {
+        return plugin.isolationBoundary;
+      }
+      if (AGENT_BOUNDARIES[agentName]) return AGENT_BOUNDARIES[agentName];
+      return "main-loop";
     }
 
-    function buildSpecialistsList() {
+    function buildFrontierRoster() {
       const livePlugins = (currentTeam && Array.isArray(currentTeam.plugins)) ? currentTeam.plugins : [];
       const fallbackPlugins = (FALLBACK_TEAM && Array.isArray(FALLBACK_TEAM.plugins)) ? FALLBACK_TEAM.plugins : [];
+      const liveHasFrontier = livePlugins.some((p) => Array.isArray(p.agents) && p.agents.includes("principal-fde"));
+      const sourcePlugins = liveHasFrontier ? livePlugins : fallbackPlugins;
 
-      const byName = new Map();
-      for (const fp of fallbackPlugins) byName.set(fp.name, fp);
-      for (const lp of livePlugins) {
-        const fb = byName.get(lp.name);
-        const mergedAgents = Array.isArray(lp.agents) && lp.agents.length > 0
-          ? lp.agents
-          : (fb && Array.isArray(fb.agents) ? fb.agents : []);
-        byName.set(lp.name, { ...(fb || {}), ...lp, agents: mergedAgents });
-      }
-
-      const specialists = [];
-      for (const plugin of byName.values()) {
-        const agentEntries = Array.isArray(plugin.agents) && plugin.agents.length > 0
-          ? plugin.agents
-          : [plugin.name + "-specialist"];
-        for (const agentEntry of agentEntries) {
-          const agentName = typeof agentEntry === "string" ? agentEntry : (agentEntry && agentEntry.name) || plugin.name;
-          const meta = SPECIALIST_META[agentName] || {};
+      const agents = [];
+      for (const plugin of sourcePlugins) {
+        if (!Array.isArray(plugin.agents) || plugin.agents.length === 0) continue;
+        for (const agentEntry of plugin.agents) {
+          const agentName = typeof agentEntry === "string" ? agentEntry : (agentEntry && agentEntry.name) || "";
+          if (!agentName) continue;
+          const meta = FRONTIER_AGENT_META[agentName] || {};
+          const boundary = resolveAgentBoundary(agentName, plugin);
+          const boundaryInfo = BOUNDARY_META[boundary] || BOUNDARY_META["main-loop"];
           const agentDesc = typeof agentEntry === "object" && agentEntry && agentEntry.description ? agentEntry.description : "";
-          specialists.push({
+          agents.push({
             name: agentName,
             plugin: plugin.name,
             displayName: plugin.displayName || plugin.name,
-            platform: plugin.platform || inferPlatform(plugin.name),
-            generation: plugin.generation || inferGeneration(plugin.name),
+            isolationBoundary: boundary,
+            boundaryInfo,
             roles: Array.isArray(plugin.roles) ? plugin.roles : [],
             skills: Array.isArray(plugin.skills) ? plugin.skills : [],
             hookCount: Number(plugin.hookCount || 0),
             humanApprovalRequired: Boolean(plugin.capabilities && plugin.capabilities.humanApprovalRequired),
-            discipline: inferDiscipline(plugin, agentName),
             packFocus: meta.packFocus || (plugin.roles || []).join(", "),
             focus: meta.focus || agentDesc || plugin.description || ""
           });
         }
       }
-      return specialists;
+
+      agents.sort(
+        (a, b) =>
+          (BOUNDARY_ORDER[a.isolationBoundary] ?? 9) - (BOUNDARY_ORDER[b.isolationBoundary] ?? 9) ||
+          a.name.localeCompare(b.name)
+      );
+      return agents;
     }
 
-    function renderTeamOrgChart() {
-      const allSpecialists = buildSpecialistsList();
-      document.getElementById("tabCountTeam").textContent = String(allSpecialists.length);
+    function renderFrontierRoster() {
+      const agents = buildFrontierRoster();
+      const totalPlugins = (currentTeam && currentTeam.summary && currentTeam.summary.totalPlugins) || Object.keys(FALLBACK_META).length;
+      const totalSkills = (currentTeam && currentTeam.summary && currentTeam.summary.totalSkills) || Object.values(FALLBACK_META).reduce((acc, m) => acc + m.skills.length, 0);
+      const archLabel = (currentTeam && currentTeam.summary && currentTeam.summary.architecture) || "1 Principal FDE + 3 Isolation Boundaries";
 
-      const bar = document.getElementById("disciplineFilters");
-      bar.innerHTML = DISCIPLINES.map((disc) => {
-        const count = disc === "All"
-          ? allSpecialists.length
-          : allSpecialists.filter((s) => s.discipline === disc).length;
-        return '<button type="button" class="discipline-btn" data-discipline="' + esc(disc) + '" aria-pressed="' + (disc === selectedDiscipline ? "true" : "false") + '">' + esc(disc) + ' (' + count + ')</button>';
-      }).join("\n");
+      document.getElementById("tabCountTeam").textContent = agents.length === 4 ? "1 + 3" : String(agents.length);
+      document.getElementById("teamSummaryBadge").textContent = archLabel + " · " + totalPlugins + " plugins / " + totalSkills + " skills";
 
-      for (const btn of bar.querySelectorAll("[data-discipline]")) {
-        btn.addEventListener("click", () => {
-          selectedDiscipline = btn.getAttribute("data-discipline");
-          renderTeamOrgChart();
+      const rosterEl = document.getElementById("frontierRoster");
+      const primary = agents.find((a) => a.isolationBoundary === "main-loop") || agents[0];
+      const boundaries = agents.filter((a) => a !== primary);
+
+      const primaryHtml = primary ? [
+        '<article class="fde-hero-card">',
+        '  <div class="specialist-head">',
+        '    <div>',
+        '      <div class="arch-callout-eyebrow">' + esc(primary.boundaryInfo.roleTitle) + '</div>',
+        '      <div class="specialist-name" style="font-size:1.08rem;">@' + esc(primary.name) + ' <span class="mono" style="font-size:0.78rem; color:var(--fg-muted); font-weight:500;">(' + esc(primary.plugin) + ')</span></div>',
+        '    </div>',
+        '    <div class="pill-grid">',
+        '      <span class="badge ' + esc(primary.boundaryInfo.badgeClass) + '">isolationBoundary: ' + esc(primary.isolationBoundary) + '</span>',
+        '      <span class="badge badge-modern">' + totalPlugins + ' plugins · ' + totalSkills + ' progressive skills</span>',
+        '    </div>',
+        '  </div>',
+        '  <div class="specialist-meta">',
+        '    <span>Tools: <code class="mono">' + esc(primary.boundaryInfo.tools) + '</code></span>',
+        '    <span>·</span>',
+        '    <span>MCP: <code class="mono">@atomic-dx/mcp-server (6 tools, 4 resources)</code></span>',
+        '  </div>',
+        '  <p class="specialist-focus" style="color:var(--fg-secondary);">' + esc(primary.focus) + '</p>',
+        '  <div class="pill-grid">',
+        '    <span class="badge">Pack Scope: ' + esc(primary.packFocus) + '</span>',
+        '    <span class="badge badge-healthy">Lossless Main Context Loop</span>',
+        '  </div>',
+        '</article>'
+      ].join("\n") : "";
+
+      const boundaryCardsHtml = boundaries.map((sp) => [
+        '<article class="specialist-card">',
+        '  <div class="specialist-head">',
+        '    <div>',
+        '      <div class="mono" style="font-size:0.7rem; color:var(--fg-muted); text-transform:uppercase; letter-spacing:0.05em;">' + esc(sp.boundaryInfo.roleTitle) + '</div>',
+        '      <div class="specialist-name">@' + esc(sp.name) + '</div>',
+        '      <div class="mono" style="font-size:0.76rem; color:var(--fg-muted);">' + esc(sp.plugin) + '</div>',
+        '    </div>',
+        '    <span class="badge ' + esc(sp.boundaryInfo.badgeClass) + '">' + esc(sp.isolationBoundary) + '</span>',
+        '  </div>',
+        '  <div class="specialist-meta">',
+        '    <span>Tools: <code class="mono">' + esc(sp.boundaryInfo.tools) + '</code></span>',
+        '  </div>',
+        '  <div style="font-size:0.76rem; color:var(--fg-muted);">Scope: <span class="mono">' + esc(sp.packFocus) + '</span></div>',
+        '  <p class="specialist-focus">' + esc(sp.focus) + '</p>',
+        '  <div class="pill-grid">',
+        '    <span class="badge">' + sp.skills.length + ' plugin skills</span>',
+        sp.hookCount > 0 ? '    <span class="badge badge-healthy">PreToolUse Guard</span>' : '',
+        sp.humanApprovalRequired ? '    <span class="badge badge-gate">Approval Gate</span>' : '',
+        '  </div>',
+        '</article>'
+      ].join("\n")).join("\n");
+
+      rosterEl.innerHTML = primaryHtml + '<div class="isolation-grid">' + boundaryCardsHtml + '</div>';
+      renderSkillDomainCatalog();
+    }
+
+    function renderSkillDomainCatalog() {
+      const livePlugins = (currentTeam && Array.isArray(currentTeam.plugins)) ? currentTeam.plugins : [];
+      const pluginMap = new Map();
+      for (const [name, meta] of Object.entries(FALLBACK_META)) {
+        pluginMap.set(name, { name, ...meta });
+      }
+      for (const lp of livePlugins) {
+        if (!lp || !lp.name) continue;
+        const prev = pluginMap.get(lp.name) || {};
+        pluginMap.set(lp.name, {
+          name: lp.name,
+          platform: lp.platform || prev.platform || inferPlatform(lp.name),
+          generation: lp.generation || prev.generation || inferGeneration(lp.name),
+          skills: Array.isArray(lp.skills) && lp.skills.length > 0 ? lp.skills : (prev.skills || [])
         });
       }
 
-      const q = document.getElementById("teamSearchInput").value.trim().toLowerCase();
-      const filtered = allSpecialists.filter((sp) => {
-        if (selectedDiscipline !== "All" && sp.discipline !== selectedDiscipline) return false;
-        if (q) {
-          const hay = [sp.name, sp.plugin, sp.displayName, sp.discipline, sp.packFocus, sp.focus, ...sp.roles, ...sp.skills].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      const totalPlugins = pluginMap.size;
+      const totalSkills = Array.from(pluginMap.values()).reduce((sum, p) => sum + (p.skills ? p.skills.length : 0), 0);
+      document.getElementById("skillCatalogCounts").textContent = totalPlugins + " plugins · " + totalSkills + " skills";
 
-      const grid = document.getElementById("teamGrid");
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="empty-note">No specialists match the current discipline or search filter.</div>';
-        return;
-      }
+      const q = document.getElementById("skillDomainSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("skillDomainGrid");
 
-      grid.innerHTML = filtered.map((sp) => {
-        const genClass = "badge-" + esc(sp.generation || "universal");
+      const domainCards = SKILL_DOMAINS.map((domain) => {
+        const plugins = domain.plugins
+          .map((name) => pluginMap.get(name))
+          .filter(Boolean)
+          .filter((p) => {
+            if (!q) return true;
+            return p.name.toLowerCase().includes(q) ||
+              domain.title.toLowerCase().includes(q) ||
+              p.skills.some((s) => s.toLowerCase().includes(q));
+          });
+        if (plugins.length === 0) return "";
+        const domainSkillCount = plugins.reduce((sum, p) => sum + p.skills.length, 0);
         return [
-          '<article class="specialist-card">',
+          '<article class="domain-card">',
           '  <div class="specialist-head">',
-          '    <div>',
-          '      <div class="specialist-name">@' + esc(sp.name) + '</div>',
-          '      <div class="mono" style="font-size:0.76rem; color:var(--fg-muted);">' + esc(sp.plugin) + '</div>',
-          '    </div>',
-          '    <span class="badge ' + genClass + '">' + esc(sp.generation) + '</span>',
+          '    <strong style="font-size:0.9rem;">' + esc(domain.title) + '</strong>',
+          '    <span class="badge">' + plugins.length + ' plugins · ' + domainSkillCount + ' skills</span>',
           '  </div>',
-          '  <div class="specialist-meta">',
-          '    <span class="badge badge-modern">' + esc(sp.discipline) + '</span>',
-          '    <span>roles: <strong>' + esc(sp.roles.join(", ") || "universal") + '</strong></span>',
-          '  </div>',
-          '  <div style="font-size:0.76rem; color:var(--fg-muted);">Packs: <span class="mono">' + esc(sp.packFocus) + '</span></div>',
-          '  <p class="specialist-focus">' + esc(sp.focus) + '</p>',
-          '  <div class="pill-grid">',
-          '    <span class="badge">' + sp.skills.length + ' skills</span>',
-          sp.hookCount > 0 ? '    <span class="badge badge-healthy">PreToolUse Guard</span>' : '',
-          sp.humanApprovalRequired ? '    <span class="badge badge-gate">Approval Gate</span>' : '',
-          '  </div>',
+          plugins.map((p) => [
+            '  <div class="domain-plugin-row">',
+            '    <div class="specialist-head">',
+            '      <span class="mono" style="font-size:0.79rem; color:var(--accent);">' + esc(p.name) + '</span>',
+            '      <span class="badge badge-' + esc(p.generation) + '">' + esc(p.generation) + '</span>',
+            '    </div>',
+            '    <div class="pill-grid">' + p.skills.map((s) => '<span class="skill-pill">' + esc(s) + '</span>').join("") + '</div>',
+            '  </div>'
+          ].join("\n")).join("\n"),
           '</article>'
         ].join("\n");
-      }).join("\n");
+      }).filter(Boolean);
+
+      if (domainCards.length === 0) {
+        grid.innerHTML = '<div class="empty-note">No progressive skills match the current search filter.</div>';
+        return;
+      }
+      grid.innerHTML = domainCards.join("\n");
     }
 
     function renderPlaybooksViewer() {
@@ -3811,7 +3659,7 @@
       const detailEl = document.getElementById("playbookDetail");
 
       if (playbooks.length === 0) {
-        listEl.innerHTML = '<div class="empty-note">No engagement playbooks loaded.</div>';
+        listEl.innerHTML = '<div class="empty-note">No engagement execution graphs loaded.</div>';
         detailEl.innerHTML = '<div class="empty-note">Add playbooks/*.json and run evals to sync.</div>';
         return;
       }
@@ -3849,6 +3697,9 @@
       const totalGates = selected.estimatedHumanCheckpoints ?? phases.filter((ph) => ph.humanApprovalGate).length;
 
       const phasesHtml = phases.map((ph) => {
+        const boundary = ph.isolationBoundary || AGENT_BOUNDARIES[ph.ownerAgent] || "main-loop";
+        const bMeta = BOUNDARY_META[boundary] || BOUNDARY_META["main-loop"];
+        const skills = Array.isArray(ph.skills) ? ph.skills : [];
         const parallel = Array.isArray(ph.parallelWith) && ph.parallelWith.length > 0
           ? '<span class="badge badge-bridge">Parallel with: ' + esc(ph.parallelWith.join(", ")) + '</span>'
           : '<span class="badge">Sequential</span>';
@@ -3859,7 +3710,7 @@
         const outputs = (Array.isArray(ph.outputs) ? ph.outputs : []).map((o) => '<li class="mono">' + esc(o) + '</li>').join("");
 
         return [
-          '<article class="phase-card' + (ph.humanApprovalGate ? ' has-gate' : '') + '">',
+          '<article class="phase-card ' + esc(bMeta.cardClass) + (ph.humanApprovalGate ? ' has-gate' : '') + '">',
           '  <div class="phase-head">',
           '    <div class="phase-title-group">',
           '      <span class="step-pill">Phase ' + esc(ph.step) + '</span>',
@@ -3868,10 +3719,14 @@
           '    </div>',
           '    <div class="pill-grid">',
           '      <span class="badge badge-modern">@' + esc(ph.ownerAgent) + '</span>',
+          '      <span class="badge ' + esc(bMeta.badgeClass) + '">' + esc(boundary) + '</span>',
           '      ' + parallel,
           '      ' + gateBadge,
           '    </div>',
           '  </div>',
+          skills.length > 0
+            ? '  <div class="phase-skills-row"><strong>Progressive Skills:</strong>' + skills.map((sk) => '<span class="skill-pill">' + esc(sk) + '</span>').join("") + '</div>'
+            : '',
           '  <div class="io-grid">',
           '    <div class="io-box"><div class="kpi-label" style="margin:0;">Input Contracts</div><ul>' + (inputs || '<li>None</li>') + '</ul></div>',
           '    <div class="io-box"><div class="kpi-label" style="margin:0;">Output Contracts</div><ul>' + (outputs || '<li>None</li>') + '</ul></div>',
@@ -3910,7 +3765,7 @@
         '  <ul class="outcomes-list">' + (selected.clientOutcomes || []).map((o) => '<li>' + esc(o) + '</li>').join("") + '</ul>',
         '</div>',
         '<div>',
-        '  <div class="kpi-label" style="margin-bottom:8px;">Execution Phases &amp; Approval Gates</div>',
+        '  <div class="kpi-label" style="margin-bottom:8px;">Execution Graph &amp; Approval Gates</div>',
         '  <div class="phase-list">' + phasesHtml + '</div>',
         '</div>'
       ].join("\n");
@@ -3990,7 +3845,7 @@
       renderScorecard(currentReport, scorecardLabel);
       renderPacksExplorer();
       renderCodegenPreview();
-      renderTeamOrgChart();
+      renderFrontierRoster();
       renderPlaybooksViewer();
     }
 
@@ -4019,7 +3874,7 @@
       copyTextWithFeedback(document.getElementById("codegenCliCmd").textContent, e.currentTarget, "Copied Command!");
     });
 
-    document.getElementById("teamSearchInput").addEventListener("input", renderTeamOrgChart);
+    document.getElementById("skillDomainSearch").addEventListener("input", renderSkillDomainCatalog);
     document.getElementById("copyTeamCmdBtn").addEventListener("click", (e) => {
       copyTextWithFeedback(document.getElementById("teamCliCmd").textContent, e.currentTarget, "Copied Command!");
     });

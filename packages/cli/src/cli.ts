@@ -90,9 +90,9 @@ Usage:
   atomic-dx init-client <client-slug> --pack <pack-id> [--dir <target-dir>] [--runtime all|antigravity|claude-code|cursor|codex|gemini-cli] [--json]
                                      Scaffold client-isolated workspace (.atomic-dx.json, .agents/plugins.json, AGENTS.md)
   atomic-dx delegate <playbook-or-objective> [--client <slug>] [--platform sitecore|optimizely|umbraco] [--generation modern|legacy] [--json]
-                                     Plan multi-specialist agency delegation across playbooks, packs, and approval gates
+                                     Plan Skills-First 1+3 delegation across playbooks, progressive skills, packs, and approval gates
   atomic-dx team [--role <role>] [--platform <platform>] [--json]
-                                     List the 17-specialist Virtual Agency Org Chart with roles, packs, and capabilities
+                                     List the 1+3 Skills-First Frontier Agents (1 Principal FDE + 3 Isolation Boundaries)
   atomic-dx packs [--json]           List all 19 Role+Generation packs
   atomic-dx install-cmd --pack <pack-id> [--target all|antigravity|claude-code|cursor|codex|gemini-cli|skills-sh] [--json]
                                      Print ready-to-copy install commands for a Role+Generation pack
@@ -664,7 +664,8 @@ async function main(): Promise<void> {
     for (const phase of plan.phases) {
       const gate = phase.humanApprovalGate ? " [HUMAN GATE]" : "";
       const parallel = phase.parallelWith.length > 0 ? ` (parallel: ${phase.parallelWith.join(", ")})` : "";
-      console.log(`  ${phase.step}. [${phase.ownerAgent}] ${phase.title}${parallel}${gate}`);
+      console.log(`  ${phase.step}. [${phase.ownerAgent}] [${phase.isolationBoundary}] ${phase.title}${parallel}${gate}`);
+      console.log(`     skills=[${phase.skills.join(", ")}]`);
       if (phase.verifierCommand) {
         console.log(`     verify: ${phase.verifierCommand}`);
       }
@@ -687,7 +688,10 @@ async function main(): Promise<void> {
 
     const payload = {
       ok: true,
+      architecture: "1 Principal FDE + 3 Isolation Boundaries",
       teamCount: team.teamCount,
+      totalPlugins: team.totalPlugins,
+      totalSkills: team.totalSkills,
       specialists: team.specialists
     };
 
@@ -696,7 +700,9 @@ async function main(): Promise<void> {
       return;
     }
 
-    console.log(`atomic-dx Virtual Agency Org Chart (${team.teamCount} specialist(s))`);
+    console.log(
+      `atomic-dx Skills-First Agency (1 Principal FDE + 3 Isolation Boundaries | ${team.totalPlugins} plugins, ${team.totalSkills} progressive skills)`
+    );
     console.log("--------------------------------------------------------------------------------");
     for (const s of team.specialists) {
       const caps = [
@@ -705,7 +711,7 @@ async function main(): Promise<void> {
         s.capabilities.readOnly ? "read-only" : "read-write"
       ].join(",");
       console.log(
-        `${s.agent.padEnd(28)} ${s.plugin.padEnd(24)} roles=[${s.roles.join(",")}] packs=[${s.packs.join(",")}] (${caps})`
+        `${s.agent.padEnd(22)} [${s.isolationBoundary.padEnd(20)}] ${s.plugin.padEnd(22)} roles=[${s.roles.join(",")}] (${caps})`
       );
     }
     return;

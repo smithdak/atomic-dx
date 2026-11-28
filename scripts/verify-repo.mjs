@@ -440,32 +440,37 @@ async function checkInitClientCli() {
   }
 }
 
-async function checkSpecialistSubagents() {
-  const expectedAgents = [
-    { plugin: "atomic-secops", sourceDir: "plugins/core/atomic-secops", file: "secops-reviewer.md" },
-    { plugin: "dxc-sitecore", sourceDir: "plugins/platforms/sitecore/dxc-sitecore", file: "sitecore-arch-reviewer.md" },
-    { plugin: "dxc-optimizely", sourceDir: "plugins/platforms/optimizely/dxc-optimizely", file: "optimizely-arch-reviewer.md" },
-    { plugin: "dxc-umbraco", sourceDir: "plugins/platforms/umbraco/dxc-umbraco", file: "umbraco-arch-reviewer.md" },
-    { plugin: "dxc-qa-launch-growth", sourceDir: "plugins/cross-cutting/dxc-qa-launch-growth", file: "launch-readiness-auditor.md" }
-  ];
+const FRONTIER_AGENTS = [
+  { agent: "principal-fde", plugin: "atomic-core", sourceDir: "plugins/core/atomic-core", file: "principal-fde.md" },
+  { agent: "estate-scout", plugin: "dxc-migration-data", sourceDir: "plugins/cross-cutting/dxc-migration-data", file: "estate-scout.md" },
+  { agent: "secops-auditor", plugin: "atomic-secops", sourceDir: "plugins/core/atomic-secops", file: "secops-auditor.md" },
+  { agent: "independent-reviewer", plugin: "dxc-qa-launch-growth", sourceDir: "plugins/cross-cutting/dxc-qa-launch-growth", file: "independent-reviewer.md" }
+];
+const FRONTIER_AGENT_SET = new Set(FRONTIER_AGENTS.map((a) => a.agent));
+const ISOLATION_BOUNDARY_SET = new Set([
+  "main-loop",
+  "context-quarantine",
+  "adversarial-security",
+  "independent-review"
+]);
 
+async function checkSpecialistSubagents() {
   const registry = await readValidJson("registry.json");
   const byName = new Map((registry.plugins ?? []).map((p) => [p.name, p]));
 
-  for (const agent of expectedAgents) {
+  for (const agent of FRONTIER_AGENTS) {
     const srcFile = path.join(rootDir, agent.sourceDir, "agents", agent.file);
     const agFile = path.join(rootDir, "dist", "antigravity", "plugins", agent.plugin, "agents", agent.file);
     const ccFile = path.join(rootDir, "dist", "claude-code", "plugins", agent.plugin, "agents", agent.file);
 
-    assert(await exists(srcFile), `Missing source subagent: ${agent.sourceDir}/agents/${agent.file}`);
-    assert(await exists(agFile), `Missing Antigravity compiled subagent: dist/antigravity/plugins/${agent.plugin}/agents/${agent.file}`);
-    assert(await exists(ccFile), `Missing Claude Code compiled subagent: dist/claude-code/plugins/${agent.plugin}/agents/${agent.file}`);
+    assert(await exists(srcFile), `Missing source frontier agent: ${agent.sourceDir}/agents/${agent.file}`);
+    assert(await exists(agFile), `Missing Antigravity compiled frontier agent: dist/antigravity/plugins/${agent.plugin}/agents/${agent.file}`);
+    assert(await exists(ccFile), `Missing Claude Code compiled frontier agent: dist/claude-code/plugins/${agent.plugin}/agents/${agent.file}`);
 
     const regEntry = byName.get(agent.plugin);
-    const agentName = agent.file.replace(/\.md$/i, "");
     assert(
-      regEntry && Array.isArray(regEntry.agents) && regEntry.agents.includes(agentName),
-      `registry.json entry for '${agent.plugin}' missing agent '${agentName}'`
+      regEntry && Array.isArray(regEntry.agents) && regEntry.agents.includes(agent.agent),
+      `registry.json entry for '${agent.plugin}' missing agent '${agent.agent}'`
     );
   }
 }
@@ -520,32 +525,44 @@ async function checkExplainHooksAndNoOpalAi() {
   }
 }
 
-async function checkAll17SpecialistSubagents() {
+async function checkExactFourFrontierAgents() {
+  const allPluginFiles = await walkFiles(path.join(rootDir, "plugins"));
+  const sourceAgentFiles = allPluginFiles
+    .map((f) => path.relative(rootDir, f).replace(/\\/g, "/"))
+    .filter((rel) => /\/agents\/[^/]+\.md$/i.test(rel))
+    .sort();
+
+  const expectedSourceFiles = FRONTIER_AGENTS.map((a) => `${a.sourceDir}/agents/${a.file}`).sort();
+  assert(
+    sourceAgentFiles.length === 4 &&
+      sourceAgentFiles.every((f, idx) => f === expectedSourceFiles[idx]),
+    `Expected exact 4 agent .md files under plugins/**/agents/, got ${JSON.stringify(sourceAgentFiles)}`
+  );
+
   const registry = await readValidJson("registry.json");
   assert(
     Array.isArray(registry.plugins) && registry.plugins.length === 17,
-    `Expected 17 plugins in registry.json for subagent check, got ${registry.plugins?.length ?? 0}`
+    `Expected 17 plugins in registry.json for frontier agent check, got ${registry.plugins?.length ?? 0}`
   );
 
-  let totalAgents = 0;
+  const expectedPluginByAgent = new Map(FRONTIER_AGENTS.map((a) => [a.agent, a]));
+  const registeredAgents = [];
   for (const p of registry.plugins) {
-    assert(
-      Array.isArray(p.agents) && p.agents.length >= 1,
-      `Plugin '${p.name}' must have agents.length >= 1 in registry.json`
-    );
-    for (const agentName of p.agents) {
-      totalAgents += 1;
-      const fileName = `${agentName}.md`;
-      const srcFile = path.join(rootDir, p.source, "agents", fileName);
-      const agFile = path.join(rootDir, "dist", "antigravity", "plugins", p.name, "agents", fileName);
-      const ccFile = path.join(rootDir, "dist", "claude-code", "plugins", p.name, "agents", fileName);
-
-      assert(await exists(srcFile), `Missing source subagent: ${p.source}/agents/${fileName}`);
-      assert(await exists(agFile), `Missing Antigravity subagent: dist/antigravity/plugins/${p.name}/agents/${fileName}`);
-      assert(await exists(ccFile), `Missing Claude Code subagent: dist/claude-code/plugins/${p.name}/agents/${fileName}`);
+    const agents = Array.isArray(p.agents) ? p.agents : [];
+    for (const agentName of agents) {
+      registeredAgents.push(agentName);
+      const expected = expectedPluginByAgent.get(agentName);
+      assert(expected && expected.plugin === p.name, `Unexpected agent '${agentName}' registered in plugin '${p.name}'`);
+      const agFile = path.join(rootDir, "dist", "antigravity", "plugins", p.name, "agents", `${agentName}.md`);
+      const ccFile = path.join(rootDir, "dist", "claude-code", "plugins", p.name, "agents", `${agentName}.md`);
+      assert(await exists(agFile), `Missing Antigravity compiled agent: dist/antigravity/plugins/${p.name}/agents/${agentName}.md`);
+      assert(await exists(ccFile), `Missing Claude Code compiled agent: dist/claude-code/plugins/${p.name}/agents/${agentName}.md`);
     }
   }
-  assert(totalAgents >= 17, `Expected >= 17 specialist subagents across 17 plugins, got ${totalAgents}`);
+  assert(
+    registeredAgents.length === 4 && registeredAgents.every((a) => FRONTIER_AGENT_SET.has(a)),
+    `Expected exact 4 frontier agents in registry.json, got ${JSON.stringify(registeredAgents)}`
+  );
 }
 
 function runMcpStdioSession(requests) {
@@ -682,9 +699,17 @@ async function checkMcpServerStdio() {
   assert(teamCallRes && !teamCallRes.error && Array.isArray(teamCallRes.result?.content), "MCP atomic_list_team failed");
   const teamPayload = JSON.parse(teamCallRes.result.content[0].text);
   assert(
-    (teamPayload.teamCount ?? teamPayload.specialists?.length) === 17,
-    `MCP atomic_list_team expected 17 specialists, got ${teamPayload.teamCount ?? teamPayload.specialists?.length}`
+    teamPayload.teamCount === 4 && Array.isArray(teamPayload.specialists) && teamPayload.specialists.length === 4,
+    `MCP atomic_list_team expected teamCount === 4, got ${teamPayload.teamCount ?? teamPayload.specialists?.length}`
   );
+  assert(
+    teamPayload.specialists[0]?.agent === "principal-fde",
+    `MCP atomic_list_team expected principal-fde sorted first, got ${teamPayload.specialists[0]?.agent}`
+  );
+  for (const s of teamPayload.specialists) {
+    assert(FRONTIER_AGENT_SET.has(s.agent), `MCP atomic_list_team returned unexpected agent '${s.agent}'`);
+    assert(ISOLATION_BOUNDARY_SET.has(s.isolationBoundary), `MCP atomic_list_team invalid isolationBoundary '${s.isolationBoundary}'`);
+  }
 
   const planCallRes = session.responses.get(4);
   assert(planCallRes && !planCallRes.error && Array.isArray(planCallRes.result?.content), "MCP atomic_plan_delegation failed");
@@ -693,6 +718,11 @@ async function checkMcpServerStdio() {
     planPayload.playbookId === "rfp-to-proposal" && planPayload.platform === "sitecore" && Array.isArray(planPayload.phases) && planPayload.phases.length > 0,
     `MCP atomic_plan_delegation returned unexpected payload: ${planCallRes.result.content[0].text}`
   );
+  for (const phase of planPayload.phases) {
+    assert(FRONTIER_AGENT_SET.has(phase.ownerAgent), `MCP atomic_plan_delegation invalid ownerAgent '${phase.ownerAgent}'`);
+    assert(ISOLATION_BOUNDARY_SET.has(phase.isolationBoundary), `MCP atomic_plan_delegation invalid isolationBoundary '${phase.isolationBoundary}'`);
+    assert(Array.isArray(phase.skills) && phase.skills.length >= 1, `MCP atomic_plan_delegation phase '${phase.id}' missing skills`);
+  }
 
   const resourcesRes = session.responses.get(5);
   const resourceUris = new Set((resourcesRes?.result?.resources ?? []).map((r) => r.uri));
@@ -711,8 +741,6 @@ async function checkPlaybooksAndDelegationCli() {
     "managed-ops-qbr.json"
   ];
 
-  const registry = await readValidJson("registry.json");
-  const knownAgents = new Set((registry.plugins ?? []).flatMap((p) => p.agents ?? []));
   const packsJson = await readValidJson("packs.json");
   const knownPacks = new Set((packsJson.packs ?? []).map((p) => p.id));
 
@@ -735,7 +763,9 @@ async function checkPlaybooksAndDelegationCli() {
     for (const phase of pb.phases) {
       assert(Number.isInteger(phase.step) && phase.step >= 1, `${fileName}: invalid phase step`);
       assert(typeof phase.id === "string" && /^[a-z0-9-]+$/.test(phase.id), `${fileName}: invalid phase id`);
-      assert(typeof phase.ownerAgent === "string" && knownAgents.has(phase.ownerAgent), `${fileName}: unknown ownerAgent '${phase.ownerAgent}'`);
+      assert(typeof phase.ownerAgent === "string" && FRONTIER_AGENT_SET.has(phase.ownerAgent), `${fileName}: invalid ownerAgent '${phase.ownerAgent}'`);
+      assert(typeof phase.isolationBoundary === "string" && ISOLATION_BOUNDARY_SET.has(phase.isolationBoundary), `${fileName}: invalid isolationBoundary '${phase.isolationBoundary}'`);
+      assert(Array.isArray(phase.skills) && phase.skills.length >= 1, `${fileName}: phase ${phase.id} skills missing`);
       assert(Array.isArray(phase.parallelWith), `${fileName}: phase ${phase.id} parallelWith must be array`);
       assert(Array.isArray(phase.inputs) && phase.inputs.length >= 1, `${fileName}: phase ${phase.id} inputs missing`);
       assert(Array.isArray(phase.outputs) && phase.outputs.length >= 1, `${fileName}: phase ${phase.id} outputs missing`);
@@ -760,15 +790,30 @@ async function checkPlaybooksAndDelegationCli() {
   assert(delegateOut.platform === "sitecore", `Expected platform 'sitecore', got '${delegateOut.platform}'`);
   assert(Array.isArray(delegateOut.recommendedPacks) && delegateOut.recommendedPacks.includes("sitecore"), "delegate missing 'sitecore' pack");
   assert(Array.isArray(delegateOut.phases) && delegateOut.phases.length > 0, "delegate missing phases");
+  for (const phase of delegateOut.phases) {
+    assert(FRONTIER_AGENT_SET.has(phase.ownerAgent), `delegate invalid ownerAgent '${phase.ownerAgent}'`);
+    assert(ISOLATION_BOUNDARY_SET.has(phase.isolationBoundary), `delegate invalid isolationBoundary '${phase.isolationBoundary}'`);
+    assert(Array.isArray(phase.skills) && phase.skills.length >= 1, `delegate phase '${phase.id}' missing skills`);
+  }
 
   const teamRes = await runNode("packages/cli/dist/cli.js", ["team", "--json"]);
   assert(teamRes.code === 0, `atomic-dx team failed (exit ${teamRes.code}): ${teamRes.stderr}`);
   const teamOut = JSON.parse(teamRes.stdout);
   assert(teamOut.ok === true, "atomic-dx team expected ok: true");
-  assert(teamOut.teamCount === 17, `Expected teamCount 17, got ${teamOut.teamCount}`);
-  assert(Array.isArray(teamOut.specialists) && teamOut.specialists.length === 17, `Expected 17 specialists, got ${teamOut.specialists?.length}`);
+  assert(teamOut.teamCount === 4, `Expected teamCount 4, got ${teamOut.teamCount}`);
+  assert(teamOut.totalPlugins === 17 && teamOut.totalSkills === 49, `Expected 17 plugins & 49 skills, got ${teamOut.totalPlugins}/${teamOut.totalSkills}`);
+  assert(Array.isArray(teamOut.specialists) && teamOut.specialists.length === 4, `Expected 4 frontier specialists, got ${teamOut.specialists?.length}`);
+  assert(teamOut.specialists[0]?.agent === "principal-fde", `Expected principal-fde first, got ${teamOut.specialists[0]?.agent}`);
   for (const s of teamOut.specialists) {
-    assert(s.agent && s.plugin && Array.isArray(s.roles) && Array.isArray(s.packs) && s.capabilities, `Invalid specialist entry: ${JSON.stringify(s)}`);
+    assert(
+      FRONTIER_AGENT_SET.has(s.agent) &&
+        ISOLATION_BOUNDARY_SET.has(s.isolationBoundary) &&
+        s.plugin &&
+        Array.isArray(s.roles) &&
+        Array.isArray(s.packs) &&
+        s.capabilities,
+      `Invalid frontier agent entry: ${JSON.stringify(s)}`
+    );
   }
 }
 
@@ -782,11 +827,11 @@ async function main() {
     ["6. Negative-input exit non-zero tests on CLI scripts (5/5)", checkNegativeScriptInputs],
     ["7. Cross-DXP atomic-dx generate CLI + output validation", checkAtomicCodegenCli],
     ["8. Client-isolated atomic-dx init-client workspace scaffolding", checkInitClientCli],
-    ["9. Specialist subagents (5/5) in source, dist, and registry.json", checkSpecialistSubagents],
+    ["9. Exact 4 frontier agents (1+3) in source, dist, and registry.json", checkSpecialistSubagents],
     ["10. PreToolUse hooks --explain JSON & zero stale Opal AI mentions", checkExplainHooksAndNoOpalAi],
-    ["11. All 17 plugins have specialist subagents in source, dist, and registry.json", checkAll17SpecialistSubagents],
-    ["12. MCP server stdio JSON-RPC 2.0 (6 tools, 4 resources)", checkMcpServerStdio],
-    ["13. Playbooks (5/5) schema + atomic-dx delegate & team CLI", checkPlaybooksAndDelegationCli]
+    ["11. Zero extra persona .md files under plugins/**/agents/ and registry.json", checkExactFourFrontierAgents],
+    ["12. MCP server stdio JSON-RPC 2.0 (6 tools, 4 resources, 4-agent team)", checkMcpServerStdio],
+    ["13. Playbooks (5/5) 1+3 schema + atomic-dx delegate & team CLI", checkPlaybooksAndDelegationCli]
   ];
 
   for (const [label, fn] of checks) {

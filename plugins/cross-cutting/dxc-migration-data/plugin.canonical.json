@@ -25,9 +25,9 @@
   "hooks": [],
   "agents": [
     {
-      "name": "migration-factory-lead",
-      "path": "agents/migration-factory-lead.md",
-      "description": "Cross-DXP migration factory lead overseeing resumable SHA-256 DAM/content ETL, rich-text link rewriting, 100k+ URL 301 redirect parity, and hreflang/canonical verification."
+      "name": "estate-scout",
+      "path": "agents/estate-scout.md",
+      "description": "Read-only context-quarantine explorer for large legacy Sitecore XP, Optimizely 11-12, and Umbraco 8-13 estates, 100k+ URLs, and dense RFPs."
     }
   ],
   "mcpServers": {},

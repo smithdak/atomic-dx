@@ -2,7 +2,7 @@
   "$schema": "../schemas/playbook.schema.json",
   "id": "managed-ops-qbr",
   "title": "24x7 Managed SRE Ops, Drift Audit & Value Realization QBR",
-  "summary": "Operates continuous 24x7 SRE incident prevention, cumulative security patching and SkillShift drift audits, executive Value Realization QBR scorecards, and structured client co-delivery enablement.",
+  "summary": "Operates continuous 24x7 SRE telemetry and executive Value Realization QBR scorecards in Principal FDE's main loop, runs adversarial patch/SkillShift drift audits in secops-auditor, and verifies client co-delivery handoff via independent-reviewer.",
   "clientOutcomes": [
     "Proactive 24x7 SLA adherence via synthetic probes, OpenTelemetry SLOs, and zero-downtime security patching",
     "Verified AI agent/skill quality with zero SkillShift regression across model updates",
@@ -32,7 +32,11 @@
       "step": 1,
       "id": "sre-sla-predictive-alerting",
       "title": "24x7 SRE SLA Baseline & Predictive Incident Triage",
-      "ownerAgent": "managed-ops-sre-lead",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "managed-sre-incident-ops"
+      ],
       "parallelWith": [],
       "inputs": [
         "Production App Insights / OpenTelemetry traces, uptime SLOs, and synthetic checkout/search probes",
@@ -48,8 +52,14 @@
     {
       "step": 2,
       "id": "secops-patch-drift-audit",
-      "title": "Security Patch Hygiene & SkillShift Eval Drift Audit",
-      "ownerAgent": "secops-reviewer",
+      "title": "Adversarial Security Patch Hygiene & SkillShift Eval Drift Audit",
+      "ownerAgent": "secops-auditor",
+      "isolationBoundary": "adversarial-security",
+      "skills": [
+        "toxic-skills-auditor",
+        "skillshift-drift-audit",
+        "client-isolation-guard"
+      ],
       "parallelWith": [
         "value-realization-qbr-scorecard"
       ],
@@ -69,7 +79,12 @@
       "step": 3,
       "id": "value-realization-qbr-scorecard",
       "title": "Executive Value Realization QBR Scorecard & ROI Attribution",
-      "ownerAgent": "managed-ops-sre-lead",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "value-realization-qbr",
+        "cro-analytics-geo"
+      ],
       "parallelWith": [
         "secops-patch-drift-audit"
       ],
@@ -87,8 +102,13 @@
     {
       "step": 4,
       "id": "codelivery-enablement-signoff",
-      "title": "Client Co-Delivery Enablement & Next-Quarter Charter",
-      "ownerAgent": "managed-ops-sre-lead",
+      "title": "Independent Client Co-Delivery & QBR Readiness Verification",
+      "ownerAgent": "independent-reviewer",
+      "isolationBoundary": "independent-review",
+      "skills": [
+        "client-codelivery-enablement",
+        "launch-eval-scorecard"
+      ],
       "parallelWith": [],
       "inputs": [
         "QBR scorecard, engineering handoff rubrics, and editorial training completion metrics",
@@ -96,7 +116,7 @@
       ],
       "outputs": [
         "Zero-lock-in co-delivery handoff & training readiness report",
-        "Signed QBR executive summary and next-quarter roadmap"
+        "Independent QBR verification verdict and next-quarter roadmap"
       ],
       "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/client-codelivery-enablement/scripts/check-handoff-readiness.mjs",
       "humanApprovalGate": true,

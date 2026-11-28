@@ -6,10 +6,23 @@
   "description": "Enterprise B2B/B2C agentic commerce protocols (Google/Shopify/Visa/Mastercard UCP, OpenAI/Stripe/Meta ACP delegated payment tokens, MCP Storefront bridges), ERP/PIM/OMS/Tax/PSP mesh contracts, and real-time SKU/tier pricing feed audits.",
   "platform": "universal",
   "generation": "modern",
-  "supportedVersions": ["UCP-2026", "ACP-2026", "MCP-2025-11", "OrderCloud", "commercetools", "Shopify-Plus"],
+  "supportedVersions": [
+    "UCP-2026",
+    "ACP-2026",
+    "MCP-2025-11",
+    "OrderCloud",
+    "commercetools",
+    "Shopify-Plus"
+  ],
   "conflictsWith": [],
-  "roles": ["commerce", "architect", "dev"],
-  "packs": ["commerce"],
+  "roles": [
+    "commerce",
+    "architect",
+    "dev"
+  ],
+  "packs": [
+    "commerce"
+  ],
   "skills": [
     {
       "name": "agentic-checkout-ucp-acp",
@@ -28,22 +41,25 @@
     }
   ],
   "hooks": [],
-  "agents": [
-    {
-      "name": "commerce-erp-architect",
-      "path": "agents/commerce-erp-architect.md",
-      "description": "Enterprise B2B/B2C commerce and ERP integration architect covering UCP/ACP delegated checkout, MCP storefront tools, PunchOut cXML/OCI, Avalara/Vertex tax, LTL freight, and ERP circuit-breakers."
-    }
-  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": true,
     "externalNetworkEgress": true,
     "broadFilesystemRead": false,
-    "secrets": ["PSP_DELEGATED_TOKEN_SIGNING_KEY"],
+    "secrets": [
+      "PSP_DELEGATED_TOKEN_SIGNING_KEY"
+    ],
     "humanApprovalRequired": true,
     "readOnly": false,
-    "tags": ["ucp", "acp", "mcp", "commerce", "b2b", "b2c", "pci-safe"]
+    "tags": [
+      "ucp",
+      "acp",
+      "mcp",
+      "commerce",
+      "b2b",
+      "b2c",
+      "pci-safe"
+    ]
   },
   "suggestedPrompts": [
     "Design a UCP and ACP agentic checkout bridge using delegated payment tokens and MCP storefront tools",

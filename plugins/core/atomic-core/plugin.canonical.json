@@ -38,9 +38,9 @@
   "hooks": [],
   "agents": [
     {
-      "name": "agency-engagement-director",
-      "path": "agents/agency-engagement-director.md",
-      "description": "Chief of Staff orchestrator for a solo human operator or lean team, coordinating the 17-specialist DXC roster, parallel workstreams, approval gates, and workspace isolation."
+      "name": "principal-fde",
+      "path": "agents/principal-fde.md",
+      "description": "Principal Forward-Deployed Engineer owning client engagements end-to-end in one continuous context loop with progressive skill loading and strict isolation boundaries."
     }
   ],
   "mcpServers": {

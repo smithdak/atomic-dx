@@ -36,13 +36,6 @@
     }
   ],
   "hooks": [],
-  "agents": [
-    {
-      "name": "ux-design-director",
-      "path": "agents/ux-design-director.md",
-      "description": "Atomic Design systems director governing Figma-to-schema content contracts, multi-brand checkout IA teardowns, WCAG 2.2 AA accessibility, and atomic-dx generate codegen."
-    }
-  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,

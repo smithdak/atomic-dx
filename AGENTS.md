@@ -32,3 +32,12 @@ This repository (`atomic-dx`) builds an enterprise Agentic DX & DXP plugin suite
 6. **Canonical Single Source of Truth**
    - Author plugins once in `plugins/<category>/<name>/plugin.canonical.json`.
    - Never hand-edit `dist/`. Run `pnpm compile` to regenerate all 6 IDE/CLI distribution targets (`skills-sh`, `antigravity`, `claude-code`, `cursor`, `codex`, `gemini-cli`).
+
+7. **Skills-First Subagent Discipline (1 Principal FDE + 3 Isolation Boundaries)**
+   - **Default to Skills, Scripts, Hooks, and MCP tools — never add persona subagents; subagents are reserved strictly for context quarantine, adversarial security, and independent review.**
+   - Only 4 agents are permitted in `plugins/**/agents/` and `plugin.canonical.json`:
+     1. `principal-fde` (`atomic-core`, `main-loop`) — primary continuous engagement loop loading progressive skills on demand.
+     2. `estate-scout` (`dxc-migration-data`, `context-quarantine`) — read-only discovery isolation for legacy codebases, 100k+ URL crawls, and dense RFPs.
+     3. `secops-auditor` (`atomic-secops`, `adversarial-security`) — read-only adversarial client-isolation, PCI/PII egress, and ToxicSkills/DDIPE audit.
+     4. `independent-reviewer` (`dxc-qa-launch-growth`, `independent-review`) — read-only fresh-eyes principal architecture, PR, WCAG/AEO/CWV, and go-live critic.
+   - New domain workflows MUST be authored as modular `skills/<name>/SKILL.md` + deterministic `.mjs` scripts, `PreToolUse` hooks, or `@atomic-dx/mcp-server` tools—never as Conway's Law role-playing `agents/*.md` files.

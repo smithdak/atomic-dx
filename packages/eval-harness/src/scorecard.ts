@@ -48,6 +48,88 @@ const HTML_TEAM_END_MARKER = '/* TEAM_DATA:END */';
 const HTML_PLAYBOOKS_START_MARKER = '/* PLAYBOOKS_DATA:START */';
 const HTML_PLAYBOOKS_END_MARKER = '/* PLAYBOOKS_DATA:END */';
 
+type IsolationBoundary =
+  | 'main-loop'
+  | 'context-quarantine'
+  | 'adversarial-security'
+  | 'independent-review';
+
+interface RegistryPluginRecord {
+  name: string;
+  skills?: string[];
+  agents?: string[];
+  [key: string]: unknown;
+}
+
+interface RegistryFileShape {
+  schemaVersion?: string;
+  generatedAt?: string;
+  pluginCount?: number;
+  plugins?: RegistryPluginRecord[];
+}
+
+const AGENT_ISOLATION_BOUNDARIES: Record<string, IsolationBoundary> = {
+  'principal-fde': 'main-loop',
+  'estate-scout': 'context-quarantine',
+  'secops-auditor': 'adversarial-security',
+  'independent-reviewer': 'independent-review',
+};
+
+const PLUGIN_FALLBACK_BOUNDARIES: Record<string, IsolationBoundary> = {
+  'atomic-core': 'main-loop',
+  'dxc-migration-data': 'context-quarantine',
+  'atomic-secops': 'adversarial-security',
+  'dxc-qa-launch-growth': 'independent-review',
+};
+
+const BOUNDARY_SORT_ORDER: Record<IsolationBoundary, number> = {
+  'main-loop': 0,
+  'context-quarantine': 1,
+  'adversarial-security': 2,
+  'independent-review': 3,
+};
+
+function resolveIsolationBoundary(plugin: RegistryPluginRecord): IsolationBoundary {
+  const primaryAgent = Array.isArray(plugin.agents) ? plugin.agents[0] : undefined;
+  if (primaryAgent && AGENT_ISOLATION_BOUNDARIES[primaryAgent]) {
+    return AGENT_ISOLATION_BOUNDARIES[primaryAgent];
+  }
+  return PLUGIN_FALLBACK_BOUNDARIES[plugin.name] ?? 'main-loop';
+}
+
+function buildTeamDataPayload(registryJson: RegistryFileShape, fallbackGeneratedAt: string) {
+  const allPlugins = Array.isArray(registryJson.plugins) ? registryJson.plugins : [];
+  const totalPlugins = allPlugins.length;
+  const totalSkills = allPlugins.reduce(
+    (sum, p) => sum + (Array.isArray(p.skills) ? p.skills.length : 0),
+    0
+  );
+
+  const agentPlugins = allPlugins
+    .filter((p) => Array.isArray(p.agents) && p.agents.length > 0)
+    .map((p) => ({
+      ...p,
+      isolationBoundary: resolveIsolationBoundary(p),
+    }))
+    .sort(
+      (a, b) =>
+        BOUNDARY_SORT_ORDER[a.isolationBoundary] - BOUNDARY_SORT_ORDER[b.isolationBoundary] ||
+        a.name.localeCompare(b.name)
+    );
+
+  return {
+    schemaVersion: registryJson.schemaVersion ?? '1.0.0',
+    generatedAt: registryJson.generatedAt ?? fallbackGeneratedAt,
+    pluginCount: agentPlugins.length,
+    summary: {
+      architecture: '1 Principal FDE + 3 Isolation Boundaries',
+      totalPlugins,
+      totalSkills,
+    },
+    plugins: agentPlugins,
+  };
+}
+
 function replaceHtmlMarkerBlock(
   content: string,
   startMarker: string,
@@ -157,24 +239,17 @@ export async function writeScorecard(
 
       try {
         const registryRaw = await fs.readFile(path.join(rootDir, 'registry.json'), 'utf8');
-        const registryJson = JSON.parse(registryRaw) as {
-          schemaVersion?: string;
-          generatedAt?: string;
-          pluginCount?: number;
-          plugins?: unknown[];
-        };
+        const registryJson = JSON.parse(registryRaw) as RegistryFileShape;
         if (Array.isArray(registryJson.plugins) && registryJson.plugins.length > 0) {
-          updatedHtml = replaceHtmlMarkerBlock(
-            updatedHtml,
-            HTML_TEAM_START_MARKER,
-            HTML_TEAM_END_MARKER,
-            {
-              schemaVersion: registryJson.schemaVersion ?? '1.0.0',
-              generatedAt: registryJson.generatedAt ?? report.generatedAt,
-              pluginCount: registryJson.pluginCount ?? registryJson.plugins.length,
-              plugins: registryJson.plugins,
-            }
-          );
+          const teamPayload = buildTeamDataPayload(registryJson, report.generatedAt);
+          if (teamPayload.plugins.length > 0) {
+            updatedHtml = replaceHtmlMarkerBlock(
+              updatedHtml,
+              HTML_TEAM_START_MARKER,
+              HTML_TEAM_END_MARKER,
+              teamPayload
+            );
+          }
         }
       } catch {
         // registry.json absent or invalid JSON; preserve existing TEAM_DATA block

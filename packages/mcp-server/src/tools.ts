@@ -24,7 +24,7 @@ export const TOOLS: McpToolDescriptor[] = [
   {
     name: "atomic_plan_delegation",
     description:
-      "Select the matching engagement playbook, assign specialist subagents, map parallel phases and human approval gates, and exclude conflicting legacy/modern plugins.",
+      "Select the matching engagement playbook under the Skills-First 1+3 architecture (1 Principal FDE main loop + 3 isolation boundaries: context-quarantine, adversarial-security, independent-review), progressively assign platform skills, map parallel phases and human approval gates, and exclude conflicting legacy/modern plugins.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -140,7 +140,7 @@ export const TOOLS: McpToolDescriptor[] = [
   {
     name: "atomic_list_team",
     description:
-      "List the 17-specialist Virtual DXC Agency Org Chart with each specialist's plugin, roles, packs, skills, and approval/read-only flags.",
+      "List the Skills-First Agency roster (1 Principal FDE + 3 Isolation Boundaries across 17 plugins and 49 progressive skills) with each frontier agent's isolationBoundary, plugin, roles, packs, skills, and approval/read-only flags.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

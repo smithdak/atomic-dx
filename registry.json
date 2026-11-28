@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T18:39:42.028Z",
+  "generatedAt": "2026-11-28T18:53:42.918Z",
   "pluginCount": 17,
   "targets": [
     "skills-sh",
@@ -33,7 +33,7 @@
         "skillshift-drift-audit"
       ],
       "agents": [
-        "agency-engagement-director"
+        "principal-fde"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -66,7 +66,7 @@
         "pci-pii-egress-check"
       ],
       "agents": [
-        "secops-reviewer"
+        "secops-auditor"
       ],
       "hookCount": 1,
       "capabilities": {
@@ -102,9 +102,7 @@
         "composable-commerce-mesh",
         "catalog-pricing-feed-audit"
       ],
-      "agents": [
-        "commerce-erp-architect"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -134,9 +132,7 @@
         "exec-steerco-raid",
         "uat-cutover-orchestrator"
       ],
-      "agents": [
-        "delivery-ba-lead"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -169,9 +165,7 @@
         "enterprise-data-ai-context",
         "coveo-enterprise-search"
       ],
-      "agents": [
-        "cloud-data-ai-architect"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -203,9 +197,7 @@
         "dxc-edge-storefront",
         "atomic-ui-craft"
       ],
-      "agents": [
-        "composable-fe-lead"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -238,9 +230,7 @@
         "value-realization-qbr",
         "client-codelivery-enablement"
       ],
-      "agents": [
-        "managed-ops-sre-lead"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -273,7 +263,7 @@
         "seo-redirect-parity"
       ],
       "agents": [
-        "migration-factory-lead"
+        "estate-scout"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -313,9 +303,7 @@
         "optimizely-commerce-15-configured",
         "optimizely-mark-experimentation-geo"
       ],
-      "agents": [
-        "optimizely-arch-reviewer"
-      ],
+      "agents": [],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -351,9 +339,7 @@
         "optimizely-find-to-graph-migrator",
         "optimizely-12-to-13-bridge"
       ],
-      "agents": [
-        "optimizely-legacy-specialist"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -386,7 +372,7 @@
         "launch-eval-scorecard"
       ],
       "agents": [
-        "launch-readiness-auditor"
+        "independent-reviewer"
       ],
       "hookCount": 0,
       "capabilities": {
@@ -424,9 +410,7 @@
         "sitecore-ordercloud-b2b",
         "sitecore-mcp-orchestrator"
       ],
-      "agents": [
-        "sitecore-arch-reviewer"
-      ],
+      "agents": [],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -463,9 +447,7 @@
         "sitecore-xp-eol-triage",
         "sitecore-xp-to-sitecoreai-bridge"
       ],
-      "agents": [
-        "sitecore-legacy-specialist"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -495,9 +477,7 @@
         "dxc-platform-selector",
         "sow-sizing-estimator"
       ],
-      "agents": [
-        "strategy-presales-partner"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -535,9 +515,7 @@
         "umbraco-bellissima-commerce",
         "umbraco-mcp-chaining-ops"
       ],
-      "agents": [
-        "umbraco-arch-reviewer"
-      ],
+      "agents": [],
       "hookCount": 1,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -572,9 +550,7 @@
         "umbraco-angularjs-inventory",
         "umbraco-13-to-17-bridge"
       ],
-      "agents": [
-        "umbraco-legacy-specialist"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -604,9 +580,7 @@
         "ux-ia-checkout-teardown",
         "wcag-inclusive-design"
       ],
-      "agents": [
-        "ux-design-director"
-      ],
+      "agents": [],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,

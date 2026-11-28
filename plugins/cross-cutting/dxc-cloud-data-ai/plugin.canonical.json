@@ -13,8 +13,14 @@
     "Enterprise AI Context Architecture"
   ],
   "conflictsWith": [],
-  "roles": ["cloud", "data-ai", "architect"],
-  "packs": ["cloud-data-ai"],
+  "roles": [
+    "cloud",
+    "data-ai",
+    "architect"
+  ],
+  "packs": [
+    "cloud-data-ai"
+  ],
   "skills": [
     {
       "name": "azure-dxc-cloud-arch",
@@ -33,13 +39,6 @@
     }
   ],
   "hooks": [],
-  "agents": [
-    {
-      "name": "cloud-data-ai-architect",
-      "path": "agents/cloud-data-ai-architect.md",
-      "description": "Principal Azure Cloud, Databricks/Fabric Data, Coveo AI Search, and Enterprise AI Context Architect."
-    }
-  ],
   "rules": [
     {
       "name": "cloud-data-ai-rules",
@@ -52,7 +51,10 @@
     "untrustedExternalInput": false,
     "externalNetworkEgress": true,
     "broadFilesystemRead": false,
-    "secrets": ["AZURE_SUBSCRIPTION_ID", "COVEO_API_KEY"],
+    "secrets": [
+      "AZURE_SUBSCRIPTION_ID",
+      "COVEO_API_KEY"
+    ],
     "humanApprovalRequired": true,
     "readOnly": false,
     "tags": [

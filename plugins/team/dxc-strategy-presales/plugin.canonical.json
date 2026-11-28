@@ -38,13 +38,6 @@
     }
   ],
   "hooks": [],
-  "agents": [
-    {
-      "name": "strategy-presales-partner",
-      "path": "agents/strategy-presales-partner.md",
-      "description": "Enterprise DXC presales partner for RFP discovery synthesis, weighted DXP/Commerce 3-year TCO scoring, legacy EOL remediation framing, and deterministic SOW sizing."
-    }
-  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,

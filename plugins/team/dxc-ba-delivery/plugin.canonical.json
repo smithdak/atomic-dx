@@ -37,13 +37,6 @@
     }
   ],
   "hooks": [],
-  "agents": [
-    {
-      "name": "delivery-ba-lead",
-      "path": "agents/delivery-ba-lead.md",
-      "description": "Enterprise BA and delivery lead authoring INVEST user stories with Gherkin acceptance criteria, executive SteerCo RAID logs, and UAT/production cutover runbooks."
-    }
-  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,

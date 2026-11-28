@@ -2,7 +2,7 @@
   "$schema": "../schemas/playbook.schema.json",
   "id": "azure-data-ai-search",
   "title": "Azure Cloud, Databricks/Fabric AI Context & Coveo Search",
-  "summary": "Provisions resilient Azure landing zones with FinOps controls, governs Databricks/Microsoft Fabric AI context and OCR/NER pipelines, configures Coveo AI Search & merchandising relevance, passes SecOps review, and hands off to Managed SRE Ops.",
+  "summary": "Provisions resilient Azure landing zones with FinOps controls, governs Databricks/Microsoft Fabric AI context and Coveo AI Search in Principal FDE's main loop, passes adversarial SecOps review, and verifies SRE handoff via independent-reviewer.",
   "clientOutcomes": [
     "High-availability Azure Front Door + Private Link + AKS/App Service topology sized for peak transactional scale and FinOps budgets",
     "Governed enterprise AI Context Architecture over Databricks/Fabric lakehouses with PII redaction and OCR/NER document-to-ERP automation",
@@ -33,7 +33,11 @@
       "step": 1,
       "id": "azure-landing-zone-finops",
       "title": "Azure Landing Zone, Private Link & FinOps Architecture",
-      "ownerAgent": "cloud-data-ai-architect",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "azure-dxc-cloud-arch"
+      ],
       "parallelWith": [],
       "inputs": [
         "Traffic/order throughput projections, RPO/RTO SLAs, and regional compliance constraints",
@@ -51,7 +55,11 @@
       "step": 2,
       "id": "databricks-ai-context-ocr",
       "title": "Databricks/Fabric AI Context Governance & OCR/NER Pipeline",
-      "ownerAgent": "cloud-data-ai-architect",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "enterprise-data-ai-context"
+      ],
       "parallelWith": [
         "coveo-ai-search-relevance"
       ],
@@ -70,7 +78,11 @@
       "step": 3,
       "id": "coveo-ai-search-relevance",
       "title": "Coveo AI Search Indexing, ML Relevance & Merchandising",
-      "ownerAgent": "cloud-data-ai-architect",
+      "ownerAgent": "principal-fde",
+      "isolationBoundary": "main-loop",
+      "skills": [
+        "coveo-enterprise-search"
+      ],
       "parallelWith": [
         "databricks-ai-context-ocr"
       ],
@@ -88,8 +100,14 @@
     {
       "step": 4,
       "id": "cloud-ai-secops-review",
-      "title": "SecOps Toxic-Flow, Secret & Data Egress Review",
-      "ownerAgent": "secops-reviewer",
+      "title": "Adversarial SecOps Toxic-Flow, Secret & Data Egress Review",
+      "ownerAgent": "secops-auditor",
+      "isolationBoundary": "adversarial-security",
+      "skills": [
+        "toxic-skills-auditor",
+        "pci-pii-egress-check",
+        "client-isolation-guard"
+      ],
       "parallelWith": [],
       "inputs": [
         "Azure IaC manifests, Databricks/Fabric RAG ACLs, and Coveo security identities",
@@ -106,14 +124,19 @@
     {
       "step": 5,
       "id": "sre-ops-handoff",
-      "title": "24x7 Telemetry, Synthetic Probes & Managed Ops Handoff",
-      "ownerAgent": "managed-ops-sre-lead",
+      "title": "Independent 24x7 Telemetry, Synthetic Probes & SRE Readiness Review",
+      "ownerAgent": "independent-reviewer",
+      "isolationBoundary": "independent-review",
+      "skills": [
+        "managed-sre-incident-ops",
+        "launch-eval-scorecard"
+      ],
       "parallelWith": [],
       "inputs": [
         "Azure App Insights / OpenTelemetry dashboards, FinOps alerts, and Coveo/Databricks SLIs"
       ],
       "outputs": [
-        "24x7 SRE escalation runbook, SLO error-budget alerts, and client co-delivery handoff checklist"
+        "24x7 SRE escalation runbook, SLO error-budget alerts, and independent handoff verdict"
       ],
       "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs",
       "humanApprovalGate": false

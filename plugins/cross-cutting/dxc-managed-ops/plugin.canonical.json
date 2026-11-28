@@ -13,8 +13,14 @@
     "Co-Delivery Enablement"
   ],
   "conflictsWith": [],
-  "roles": ["ops", "qa", "growth"],
-  "packs": ["managed-ops"],
+  "roles": [
+    "ops",
+    "qa",
+    "growth"
+  ],
+  "packs": [
+    "managed-ops"
+  ],
   "skills": [
     {
       "name": "managed-sre-incident-ops",
@@ -33,13 +39,6 @@
     }
   ],
   "hooks": [],
-  "agents": [
-    {
-      "name": "managed-ops-sre-lead",
-      "path": "agents/managed-ops-sre-lead.md",
-      "description": "24x7 Managed SRE Support, Predictive Incident Ops, Value Realization QBR, and Client Co-Delivery Lead."
-    }
-  ],
   "rules": [
     {
       "name": "managed-ops-rules",

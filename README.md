@@ -22,69 +22,72 @@
 |   dxc-strategy-presales -> dxc-ux-design-systems -> dxc-ba-delivery         |
 |   playbooks/*.json (5 engagement playbooks) | schemas/*.schema.json         |
 +-----------------------------------------------------------------------------+
-| STRATUM 1: CORE COMMAND, SECOPS & 17-SPECIALIST ROSTER                      |
-|   atomic-core (compiler, agency-engagement-director, MCP)                   |
-|   atomic-secops (PreToolUse isolation guard, secops-reviewer)               |
+| STRATUM 1: CORE COMMAND, SECOPS & 3 ISOLATION BOUNDARIES                     |
+|   atomic-core (principal-fde main loop, compiler, MCP)                      |
+|   atomic-secops (PreToolUse isolation guard, secops-auditor)                |
+|   estate-scout (context-quarantine) | independent-reviewer (fresh critic)   |
 +-----------------------------------------------------------------------------+
 ```
 
 ## What `atomic-dx` Delivers for 1 Human Operator
 
-- **17-Specialist Virtual Org Chart (`atomic-dx team`):** One human operator directs 17 context-quarantined specialist subagents (`agents/*.md`) compiled to Antigravity and Claude Code, led by `agency-engagement-director` and gated by `secops-reviewer` — preventing legacy/modern bleed and context overload.
-- **5 Engagement Delegation Playbooks (`atomic-dx delegate`):** Deterministic multi-phase playbooks (`playbooks/*.json`) encoding parallel tracks, input/output contracts, executable verifier scripts, and **Human Operator Approval Gates** across presales, EOL modernization, multi-brand B2B commerce, Azure/Data/AI/Coveo, and 24x7 Managed Ops QBRs.
-- **Bundled `@atomic-dx/mcp-server` (6 Tools, 4 Resources):** Zero-dependency stdio JSON-RPC 2.0 MCP server (`packages/mcp-server`) exposing live agency planning, estate detection, cross-DXP codegen, client workspace scaffolding, and repository auditing directly inside any MCP-capable agent runtime.
+- **Skills-First Frontier Loop (`atomic-dx team`):** One human operator partners with **`@principal-fde`** (`atomic-core`), which progressively loads **49 skills** across **17 modular plugins** on demand and delegates strictly across **3 isolation boundaries** (`@estate-scout`, `@secops-auditor`, `@independent-reviewer`).
+- **5 Engagement Execution Playbooks (`atomic-dx delegate`):** Deterministic multi-phase playbooks (`playbooks/*.json`) encoding `isolationBoundary`, progressively loaded `skills`, parallel tracks, I/O contracts, executable verifier scripts, and **Human Operator Approval Gates** across presales, EOL modernization, multi-brand B2B commerce, Azure/Data/AI/Coveo, and 24x7 Managed Ops QBRs.
+- **Bundled `@atomic-dx/mcp-server` (6 Tools, 4 Resources):** Zero-dependency stdio JSON-RPC 2.0 MCP server (`packages/mcp-server`) exposing live execution planning, estate detection, cross-DXP codegen, client workspace scaffolding, and repository auditing directly inside any MCP-capable agent runtime.
 - **Cross-DXP Atomic Codegen (`atomic-dx generate`):** Compiles a single canonical `atomic-content-model.json` deterministically into **SitecoreAI Content SDK 1.x** (React Server Components TSX + SCS module), **Optimizely CMS 13 `.NET 10`** (C# `[ContentType]` models + Optimizely Graph fragments), **Umbraco 17 LTS** (uSync v17 XML + Delivery API types + Bellissima Lit elements), and **BA/QA Gherkin** feature specs.
 - **Client-Isolated Workspace Bootstrap (`atomic-dx init-client`):** Scaffolds client-scoped `.atomic-dx.json` (`strictClientIsolation: true`), `.agents/plugins.json`, and `AGENTS.md` enforced by the `atomic-secops` `PreToolUse` hook to block cross-client path traversal or credential/PAN egress.
 - **AX Recoverability Standard:** All 4 `PreToolUse` hooks (`atomic-secops`, `dxc-sitecore`, `dxc-optimizely`, `dxc-umbraco`) emit actionable remediation guidance and support `--explain` structured JSON (`{ decision, code, severity, message, remediation }`).
 - **Enterprise B2B Commerce, Cloud/AI & Managed Ops Depth:** Production blueprints for cXML/OCI PunchOut (Ariba/Coupa), Tax Exemption Certificates (Avalara/Vertex), LTL/Freight & split-shipment fulfillment, Buyer Group Approval Rules, ERP circuit-breakers, OneWeb multi-brand governance, Azure Front Door/AKS FinOps, Databricks/Fabric CDP & OCR/NER, Coveo AI Search, AEO/GEO (`@graph` JSON-LD + `llms.txt`), and 24x7 SRE Value Realization QBRs.
 
-## 17-Specialist Virtual Agency Org Chart (`atomic-dx team`)
+## Why 1 Principal FDE + 49 Progressive Skills + 3 Isolation Boundaries (Not a 17-Agent Org Chart)
 
-Every plugin ships a dedicated, context-quarantined specialist subagent in `agents/*.md` and registers in `registry.json`:
+Most multi-agent frameworks copy Conway's Law into a 17-persona org chart—one subagent per job title. On frontier models, role-playing personas degrade delivery quality and burn tokens:
 
-| Discipline | Plugin | Specialist Subagent | Delegation Focus |
-| :--- | :--- | :--- | :--- |
-| **Command & SecOps** | `atomic-core` | `@agency-engagement-director` | Chief of Staff: decomposes objectives via `atomic_plan_delegation`, coordinates parallel tracks & approval gates |
-| **Command & SecOps** | `atomic-secops` | `@secops-reviewer` | Mandatory safety floor: `.atomic-dx.json` client isolation, toxic-flow audits, PCI/PII egress checks |
-| **Strategy / UX / BA** | `dxc-strategy-presales` | `@strategy-presales-partner` | RFP discovery synthesis, weighted DXP/commerce platform TCO selection, deterministic SOW sizing |
-| **Strategy / UX / BA** | `dxc-ux-design-systems` | `@ux-design-director` | Atomic Design schema contracts, checkout IA teardown, WCAG 2.2 AA, `atomic-dx generate` |
-| **Strategy / UX / BA** | `dxc-ba-delivery` | `@delivery-ba-lead` | INVEST Gherkin stories, SteerCo RAID governance, UAT & production cutover runbooks |
-| **Platforms (Modern)** | `dxc-sitecore` | `@sitecore-arch-reviewer` | SitecoreAI / XM Cloud Content SDK 1.x, OneWeb multi-brand tenants, OrderCloud B2B, MCP |
-| **Platforms (Modern)** | `dxc-optimizely` | `@optimizely-arch-reviewer` | Optimizely CMS 13 (`.NET 10`), Visual Builder, Optimizely Graph, Commerce 15 / Spire, Mark AI |
-| **Platforms (Modern)** | `dxc-umbraco` | `@umbraco-arch-reviewer` | Umbraco 17 LTS (`.NET 10`), Bellissima Lit, Delivery API, Umbraco Compose, Commerce 17–18 |
-| **Platforms (Legacy)** | `dxc-sitecore-legacy` | `@sitecore-legacy-specialist` | Sitecore XP/XM 9–10.4.1 Helix/SXA/Solr/JSS maintenance, Dec 2026 EOL triage, XP -> SitecoreAI bridge |
-| **Platforms (Legacy)** | `dxc-optimizely-legacy` | `@optimizely-legacy-specialist` | CMS 11/12 & Commerce 14 (`14.46+` `.NET 10` bridge), `EPiServer.Find` -> Optimizely Graph migration |
-| **Platforms (Legacy)** | `dxc-umbraco-legacy` | `@umbraco-legacy-specialist` | Umbraco 8/10/13 LTS Dec 2026 EOL/XLTS triage, AngularJS `App_Plugins` -> Bellissima Lit migration |
-| **Commerce / FE / Migration / QA** | `dxc-agentic-commerce` | `@commerce-erp-architect` | UCP/ACP/MCP delegated checkout, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, ERP circuit-breakers |
-| **Commerce / FE / Migration / QA** | `dxc-composable-fe` | `@composable-fe-lead` | Multi-brand Next.js App Router storefronts, ISR/PPR, `cacheTag`, semantic design tokens, CWV budgets |
-| **Commerce / FE / Migration / QA** | `dxc-migration-data` | `@migration-factory-lead` | Idempotent SHA-256 content/SKU/DAM ETL & 100k+ URL 301 redirect, hreflang, canonical parity |
-| **Commerce / FE / Migration / QA** | `dxc-qa-launch-growth` | `@launch-readiness-auditor` | Peak checkout E2E gate, WCAG 2.2 AA, AEO/GEO `@graph` + `llms.txt`, Black Friday load & rollback gate |
-| **Cloud / Data / AI & Managed Ops** | `dxc-cloud-data-ai` | `@cloud-data-ai-architect` | Azure Front Door/AKS/Private Link FinOps, Databricks/Fabric CDP & OCR/NER, Coveo AI Search & Relevance |
-| **Cloud / Data / AI & Managed Ops** | `dxc-managed-ops` | `@managed-ops-sre-lead` | 24x7 SRE SLA predictive alerting, cumulative security patching, Value Realization QBRs, co-delivery |
+- **Zero lossy telephone-game handoffs:** Strategy, UX schema, backend DXP, commerce, cloud, and launch checks share tightly coupled invariants. Keeping execution inside **`@principal-fde`** preserves one continuous, lossless context loop.
+- **2x–5x lower token & latency overhead:** Instead of spawning 17 subagents that each re-read the codebase and serialize handoff summaries, `@principal-fde` progressively loads only the **2–3 `SKILL.md` workflows** needed for the current phase from **17 modular skill plugins (49 skills total)**.
+- **Subagents only for structural isolation:** Subagents are reserved strictly for boundaries where isolation improves accuracy or safety:
 
-## 5 Engagement Delegation Playbooks (`atomic-dx delegate`)
+| Agent | Plugin | Isolation Boundary | Tool Access | Architectural Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| `@principal-fde` | `atomic-core` | `main-loop` | Read / Write / Edit / Run | Primary execution loop: holds full client context end-to-end, loads 2–3 progressive skills per phase, calls `@atomic-dx/mcp-server`, enforces `PreToolUse` AX recovery and human approval gates. |
+| `@estate-scout` | `dxc-migration-data` | `context-quarantine` | Read-only (`read_file`, `run_command`) | Isolates high-noise discovery (legacy Sitecore XP / Optimizely 11–12 / Umbraco 8–13 codebases, 100k+ URL crawls, dense RFPs) outside the main loop and returns compact JSON dossiers. |
+| `@secops-auditor` | `atomic-secops` | `adversarial-security` | Read-only (`read_file`, `run_command`) | Independent adversarial verification of `.atomic-dx.json` client isolation, PCI/PII egress, ToxicSkills/DDIPE hygiene, and UCP/ACP delegated payment guardrails. |
+| `@independent-reviewer` | `dxc-qa-launch-growth` | `independent-review` | Read-only (`read_file`, `run_command`) | Fresh-eyes principal architecture, PR, modern/legacy DXP compliance, WCAG 2.2 AA, AEO/GEO, CWV, and go-live readiness critic with zero confirmation bias (`PASS` / `CONDITIONAL` / `BLOCK`). |
 
-Stored in `playbooks/*.json` (validated against `schemas/playbook.schema.json`), each playbook binds phases to owning specialist subagents, parallel tracks, I/O contracts, verifier scripts, and Human Operator Approval Gates:
+### 17 Modular Skill Plugins (49 Progressive Skills Loaded On Demand)
 
-| Playbook ID | Engagement Scope | Primary Specialists |
+| Domain | Plugins (17) | Progressive Skills Loaded by `@principal-fde` (49) |
 | :--- | :--- | :--- |
-| `rfp-to-proposal` | RFP discovery, weighted TCO scoring, Atomic schema, Azure/Coveo architecture, and SOW + RAID approval | `@strategy-presales-partner`, `@ux-design-director`, `@cloud-data-ai-architect`, `@delivery-ba-lead` |
-| `legacy-eol-modernization` | Estate detection, client isolation, EOL triage, parallel modern codegen + ETL/301 parity, and launch cutover | `@secops-reviewer`, `@*-legacy-specialist`, `@migration-factory-lead`, `@*-arch-reviewer`, `@launch-readiness-auditor` |
-| `multi-brand-b2b-commerce` | OneWeb Atomic schema, B2B PunchOut/LTL/ERP + UCP/ACP checkout, edge storefront, and Black Friday gate | `@ux-design-director`, `@commerce-erp-architect`, `@composable-fe-lead`, `@launch-readiness-auditor` |
-| `azure-data-ai-search` | Azure landing zone & FinOps, Databricks/Fabric AI Context & OCR/NER, Coveo AI Search, and SecOps sign-off | `@cloud-data-ai-architect`, `@secops-reviewer` |
-| `managed-ops-qbr` | 24x7 SRE SLA telemetry, patch & SkillShift drift audit, executive Value Realization QBR, and co-delivery handoff | `@managed-ops-sre-lead`, `@secops-reviewer` |
+| **Core & SecOps** | `atomic-core`, `atomic-secops` | `skill-author-eval`, `multi-runtime-compiler`, `skillshift-drift-audit`, `client-isolation-guard`, `toxic-skills-auditor`, `pci-pii-egress-check` |
+| **Strategy / UX / BA** | `dxc-strategy-presales`, `dxc-ux-design-systems`, `dxc-ba-delivery` | `rfp-discovery-synthesizer`, `dxc-platform-selector`, `sow-sizing-estimator`, `atomic-design-to-schema`, `ux-ia-checkout-teardown`, `wcag-inclusive-design`, `dxc-story-ac-craft`, `exec-steerco-raid`, `uat-cutover-orchestrator` |
+| **Platforms (Modern)** | `dxc-sitecore`, `dxc-optimizely`, `dxc-umbraco` | `sitecore-content-sdk-arch`, `sitecore-ordercloud-b2b`, `sitecore-mcp-orchestrator`, `optimizely-cms13-graph-arch`, `optimizely-commerce-15-configured`, `optimizely-mark-experimentation-geo`, `umbraco-17-lts-compose`, `umbraco-bellissima-commerce`, `umbraco-mcp-chaining-ops` |
+| **Platforms (Legacy)** | `dxc-sitecore-legacy`, `dxc-optimizely-legacy`, `dxc-umbraco-legacy` | `sitecore-xp-helix-maint`, `sitecore-xp-eol-triage`, `sitecore-xp-to-sitecoreai-bridge`, `optimizely-cms11-12-maint`, `optimizely-find-to-graph-migrator`, `optimizely-12-to-13-bridge`, `umbraco-8-10-13-eol-maint`, `umbraco-angularjs-inventory`, `umbraco-13-to-17-bridge` |
+| **Commerce / FE / Migration / QA** | `dxc-agentic-commerce`, `dxc-composable-fe`, `dxc-migration-data`, `dxc-qa-launch-growth` | `agentic-checkout-ucp-acp`, `composable-commerce-mesh`, `catalog-pricing-feed-audit`, `dxc-edge-storefront`, `atomic-ui-craft`, `content-catalog-etl`, `seo-redirect-parity`, `peak-launch-gate`, `cro-analytics-geo`, `launch-eval-scorecard` |
+| **Cloud / Data / AI & Ops** | `dxc-cloud-data-ai`, `dxc-managed-ops` | `azure-dxc-cloud-arch`, `enterprise-data-ai-context`, `coveo-enterprise-search`, `managed-sre-incident-ops`, `value-realization-qbr`, `client-codelivery-enablement` |
+
+## 5 Engagement Execution Playbooks (`atomic-dx delegate`)
+
+Stored in `playbooks/*.json` (validated against `schemas/playbook.schema.json`), each playbook binds phases to one of the 4 agents (`ownerAgent`), its `isolationBoundary`, progressively loaded `skills`, parallel tracks, I/O contracts, deterministic verifier scripts, and Human Operator Approval Gates:
+
+| Playbook ID | Engagement Scope | Execution Flow & Isolation Boundaries |
+| :--- | :--- | :--- |
+| `rfp-to-proposal` | RFP discovery, weighted TCO scoring, Atomic schema, Azure/Coveo architecture, and SOW + RAID approval | `@estate-scout` (`context-quarantine`) -> `@principal-fde` (`main-loop`) -> `@independent-reviewer` (`independent-review`) |
+| `legacy-eol-modernization` | Estate detection, client isolation, EOL triage, parallel modern codegen + ETL/301 parity, and launch cutover | `@estate-scout` -> `@secops-auditor` (`adversarial-security`) -> `@estate-scout` -> `@principal-fde` -> `@independent-reviewer` |
+| `multi-brand-b2b-commerce` | OneWeb Atomic schema, B2B PunchOut/LTL/ERP + UCP/ACP checkout, edge storefront, and Black Friday gate | `@principal-fde` (`main-loop` across schema, DXP, B2B/UCP, edge FE) -> `@independent-reviewer` (`independent-review`) |
+| `azure-data-ai-search` | Azure landing zone & FinOps, Databricks/Fabric AI Context & OCR/NER, Coveo AI Search, and SecOps sign-off | `@principal-fde` (`main-loop`) -> `@secops-auditor` (`adversarial-security`) -> `@independent-reviewer` (`independent-review`) |
+| `managed-ops-qbr` | 24x7 SRE SLA telemetry, patch & SkillShift drift audit, executive Value Realization QBR, and co-delivery handoff | `@principal-fde` (`main-loop`) + `@secops-auditor` (`adversarial-security`) -> `@independent-reviewer` (`independent-review`) |
 
 ## Bundled `@atomic-dx/mcp-server` (6 Tools, 4 Resources)
 
 `packages/mcp-server` implements a pure zero-dependency stdio JSON-RPC 2.0 MCP server (`protocolVersion: "2025-11-25"`), pre-wired into `atomic-core` for Antigravity, Claude Code, Cursor, Codex, and Gemini CLI:
 
 - **Tools (6):**
-  1. `atomic_plan_delegation` — Synthesizes a phase-by-phase delegation plan from an objective or `playbookId`, client slug, and platform/generation filters.
+  1. `atomic_plan_delegation` — Synthesizes a phase-by-phase Skills-First execution plan from an objective or `playbookId`, client slug, and platform/generation filters.
   2. `atomic_detect_estate` — Detects DXP platform, generation, EOL exposure, and recommended pack for a project directory.
   3. `atomic_generate_dxp` — Runs deterministic Cross-DXP Atomic Codegen (`sitecore`, `optimizely`, `umbraco`, `gherkin`, or `all`).
   4. `atomic_init_client` — Scaffolds a client-isolated workspace (`.atomic-dx.json`, `.agents/plugins.json`, `AGENTS.md`).
   5. `atomic_audit_repo` — Executes SkillsBench token-budget, toxic-flow, and hygiene security audits across the suite.
-  6. `atomic_list_team` — Queries the 17-specialist Virtual Agency Org Chart filtered by `role` or `platform`.
+  6. `atomic_list_team` — Queries the 4-agent Skills-First roster (`principal-fde` + 3 isolation boundaries) filtered by `role` or `platform`.
 - **Resources (4):** `atomic://registry`, `atomic://packs`, `atomic://scorecard`, `atomic://playbooks`.
 
 ## Modern vs. Legacy Symmetry & 19 Role + Generation Packs
@@ -127,10 +130,10 @@ All 19 curated **Role + Generation Packs** (each enforcing the `atomic-secops` s
 # Install dependencies
 pnpm install
 
-# Inspect the 17-specialist Virtual Agency Org Chart
+# Inspect the 4-agent Skills-First roster (1 Principal FDE + 3 Isolation Boundaries)
 pnpm team -- --json
 
-# Generate a phase-by-phase delegation plan from a playbook or free-text objective
+# Generate a phase-by-phase Skills-First execution plan from a playbook or free-text objective
 pnpm delegate -- rfp-to-proposal --client meridian --platform sitecore --json
 
 # Detect DXP platform, generation, EOL flags, and recommended pack
@@ -162,7 +165,7 @@ pnpm test
 ## Benchmark Scorecard
 
 <!-- SCORECARD:START -->
-**Last evaluated:** 2026-11-28T18:39:47.360Z | **Mode:** `deterministic` | **Trigger F1:** 100.0% | **Tasks:** 49/49 | **Collisions:** 0 | **Drift Flags:** 0
+**Last evaluated:** 2026-11-28T18:53:48.125Z | **Mode:** `deterministic` | **Trigger F1:** 100.0% | **Tasks:** 49/49 | **Collisions:** 0 | **Drift Flags:** 0
 
 | Plugin | Skills | Trigger Recall | Precision | F1 | Tasks | Baseline -> Current (Delta) | Drift |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -185,13 +188,13 @@ pnpm test
 | `dxc-ux-design-systems` | 3 | 100.0% | 100.0% | 100.0% | 3/3 | 46.7% -> 94.3% (+47.7%) | healthy |
 <!-- SCORECARD:END -->
 
-## 4-Tab Virtual DXC Agency Command Center
+## 4-Tab DXC Agency Command Center
 
 Open [benchmarks/scorecard.html](benchmarks/scorecard.html) (zero build step, offline-ready, dark/light mode, accessible ARIA tabs with Arrow/Home/End keyboard navigation) to explore:
 1. **Eval Scorecard & Hallucination Cliff:** KPI strip, Baseline vs. With-Skill pass@1 uplift across all 17 plugins, Platform/Generation/Drift filters, Sort selector, Collision monitor, Markdown summary copy, and CSV export.
 2. **19-Pack Explorer:** Interactive browser across all 19 packs (synced via `PACKS_DATA`), showing included plugins, `atomic-secops` floor status, `conflictsWith` isolation, and 1-click install commands across all 6 runtimes.
 3. **Cross-DXP Atomic Codegen Preview:** Interactive side-by-side preview of `atomic-content-model.json` compiled into SitecoreAI Content SDK 1.x TSX + SCS, Optimizely CMS 13 `.NET 10` C# + Graph, Umbraco 17 LTS uSync XML + Bellissima Lit, and BA/QA Gherkin.
-4. **Virtual Team & Delegation Studio:** Filterable **17-Specialist Virtual Agency Org Chart** (synced via `TEAM_DATA` + live `../registry.json`) and interactive **Engagement Delegation Playbook Viewer** across all 5 playbooks (synced via `PLAYBOOKS_DATA` + `playbooks/*.json`) with parallel tracks, I/O contracts, deterministic verifier commands, Human Operator Approval Gate badges, and 1-click Copy `atomic-dx delegate <id>` commands.
+4. **Principal FDE & Execution Studio:** Architectural breakdown of the **1 Principal FDE + 49 Progressive Skills + 3 Isolation Boundaries** model, **4-Agent Roster** (`principal-fde`, `estate-scout`, `secops-auditor`, `independent-reviewer`) + 17-plugin / 49-skill domain map (synced via `TEAM_DATA` + live `../registry.json`), and **5 Engagement Execution Graphs** (synced via `PLAYBOOKS_DATA` + `playbooks/*.json`) showing each phase's `ownerAgent`, `isolationBoundary` badge, progressively loaded `skills` pills, deterministic verifier script, Human Operator Approval Gate, and 1-click Copy `atomic-dx delegate <id>`.
 
 ## Multi-Target Distribution
 
