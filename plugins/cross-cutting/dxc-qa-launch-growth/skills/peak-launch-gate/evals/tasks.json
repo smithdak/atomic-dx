@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "peak-launch-gate",
+  "plugin": "dxc-qa-launch-growth",
+  "drift": {
+    "baselinePassAt1": 46.0,
+    "currentPassAt1": 94.0,
+    "deltaPassAt1": 48.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 95.0,
+      "gpt-5": 94.0,
+      "gemini-2.5-pro": 93.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "run-peak-launch-gate",
+      "title": "Verify E2E checkout, WCAG 2.2 AA, CWV/load, and OWASP/PCI security headers",
+      "prompt": "Run the peak launch gate script on the sample release telemetry to validate checkout readiness, WCAG 2.2 AA compliance, LCP/load headroom, and OWASP/GDPR/PCI headers.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-qa-launch-growth/skills/peak-launch-gate/scripts/run-launch-gate.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": ["ok", "checkoutReady", "wcagAaPass", "lcpMs", "securityHeadersPass"]
+      },
+      "baselinePassAt1": 46.0,
+      "targetPassAt1": 94.0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-ordercloud-b2b",
+  "plugin": "dxc-sitecore",
+  "drift": {
+    "baselinePassAt1": 35,
+    "currentPassAt1": 85,
+    "deltaPassAt1": 50,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "gemini-4": 86,
+      "claude-4.5": 85,
+      "gpt-5": 84
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-ordercloud-rbac-and-collections",
+      "title": "Verify OrderCloud post-checkout roles and Buyer Groups policy",
+      "prompt": "Run check-ordercloud-roles.mjs --self-test to confirm OrderEditAfterSubmit/OrderAdmin enforcement and rejection of Shopper post-checkout mutations.",
+      "fixture": "benchmarks/fixtures/sitecore-ai-content-sdk",
+      "verifier": {
+        "command": "node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-ordercloud-b2b/scripts/check-ordercloud-roles.mjs --fixture benchmarks/fixtures/sitecore-ai-content-sdk --self-test",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "area",
+          "postCheckoutRequiredRoles",
+          "forbiddenPostCheckoutRoles"
+        ]
+      },
+      "baselinePassAt1": 35,
+      "targetPassAt1": 85
+    }
+  ]
+}

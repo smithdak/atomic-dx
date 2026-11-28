@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-xp-helix-maint",
+  "plugin": "dxc-sitecore-xp",
+  "drift": {
+    "baselinePassAt1": 35,
+    "currentPassAt1": 85,
+    "deltaPassAt1": 50,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "gemini-4": 86,
+      "claude-4.5": 85,
+      "gpt-5": 84
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-sitecore-xp-helix-layers",
+      "title": "Verify Helix Project-Feature-Foundation dependency direction",
+      "prompt": "Run check-helix-layers.mjs --self-test against Sitecore XP fixture context to confirm unidirectional Helix layer enforcement.",
+      "fixture": "benchmarks/fixtures/sitecore-xp-10-4",
+      "verifier": {
+        "command": "node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-helix-maint/scripts/check-helix-layers.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4 --self-test",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "area",
+          "checks"
+        ]
+      },
+      "baselinePassAt1": 35,
+      "targetPassAt1": 85
+    }
+  ]
+}

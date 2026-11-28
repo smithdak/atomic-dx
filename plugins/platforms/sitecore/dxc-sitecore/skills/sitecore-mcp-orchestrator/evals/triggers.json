@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-mcp-orchestrator",
+  "plugin": "dxc-sitecore",
+  "shouldTrigger": [
+    "Orchestrate sc-marketer add_component_on_page and move_component_on_page with personalization variants on XM Cloud.",
+    "Run mandatory content referrer checks via sc-marketer before deleting a SitecoreAI datasource item.",
+    "Query SitecoreAI template schemas using sc-developer OAuth MCP without mutating production layouts."
+  ],
+  "shouldNotTrigger": [
+    "Configure OrderCloud Buyer Groups, Product Collections, and OrderEditAfterSubmit post-checkout roles.",
+    "Run an audit on Sitecore XP 10.0 packages.config and Unicorn serialization items.",
+    "Chain Umbraco Hosted MCP tools for Umbraco 17 document types.",
+    "Migrate Sitecore XP MVC renderings to Content SDK App Router."
+  ]
+}

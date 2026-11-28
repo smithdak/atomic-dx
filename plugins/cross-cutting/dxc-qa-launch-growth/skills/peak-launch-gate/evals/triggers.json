@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "peak-launch-gate",
+  "plugin": "dxc-qa-launch-growth",
+  "shouldTrigger": [
+    "Run a Black Friday peak launch gate verifying E2E checkout, WCAG 2.2 AA accessibility, CWV LCP, load headroom, and PCI GDPR OWASP headers",
+    "Execute pre-cutover production readiness checks for checkout resilience, HSTS/CSP headers, and 3x load multiplier",
+    "Verify WCAG 2.2 AA zero critical violations and zero raw PAN leaks before go-live"
+  ],
+  "shouldNotTrigger": [
+    "Audit GA4 ecommerce events for Sample Ratio Mismatch and JSON-LD Product markup",
+    "Capture regression eval scores and inspect benchmarks/scorecard.html",
+    "Validate UCP well-known discovery and ACP delegated token checkout"
+  ]
+}

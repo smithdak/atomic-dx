@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-mcp-orchestrator",
+  "plugin": "dxc-sitecore",
+  "drift": {
+    "baselinePassAt1": 35,
+    "currentPassAt1": 85,
+    "deltaPassAt1": 50,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "gemini-4": 86,
+      "claude-4.5": 85,
+      "gpt-5": 84
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-sitecore-mcp-plan-guardrails",
+      "title": "Verify Sitecore Developer and Marketer MCP safety plan",
+      "prompt": "Run validate-mcp-plan.mjs --self-test to confirm referrer checks are enforced before item deletion and page component args are validated.",
+      "fixture": "benchmarks/fixtures/sitecore-ai-content-sdk",
+      "verifier": {
+        "command": "node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-mcp-orchestrator/scripts/validate-mcp-plan.mjs --fixture benchmarks/fixtures/sitecore-ai-content-sdk --self-test",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "area",
+          "servers",
+          "checks"
+        ]
+      },
+      "baselinePassAt1": 35,
+      "targetPassAt1": 85
+    }
+  ]
+}

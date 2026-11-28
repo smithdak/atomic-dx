@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-bellissima-commerce",
+  "plugin": "dxc-umbraco",
+  "drift": {
+    "baselinePassAt1": 48,
+    "currentPassAt1": 94,
+    "deltaPassAt1": 46,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet": 95,
+      "gpt-5": 94,
+      "gemini-2.5-pro": 93
+    }
+  },
+  "tasks": [
+    {
+      "id": "check-bellissima-lit-commerce-fixture",
+      "title": "Verify Bellissima umbraco-package.json, Lit element, and Commerce 17.3+",
+      "prompt": "Run check-bellissima.mjs on benchmarks/fixtures/umbraco-17-bellissima and verify net10.0, Bellissima manifest, Lit Web Components, and zero legacy App_Plugins.",
+      "fixture": "benchmarks/fixtures/umbraco-17-bellissima",
+      "verifier": {
+        "command": "node plugins/platforms/umbraco/dxc-umbraco/skills/umbraco-bellissima-commerce/scripts/check-bellissima.mjs --fixture benchmarks/fixtures/umbraco-17-bellissima",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "targetFramework",
+          "hasBellissimaManifest",
+          "hasLegacyAppPlugins"
+        ],
+        "timeoutMs": 15000
+      },
+      "baselinePassAt1": 48,
+      "targetPassAt1": 94
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-strategy-presales",
+  "displayName": "DXC Strategy & Presales (RFP, Platform Selection & SOW Sizing)",
+  "version": "1.0.0",
+  "description": "Enterprise presales and digital strategy toolkit: RFP discovery synthesis, DXP/commerce platform selection matrix, and deterministic SOW footprint estimation.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": [
+    "AAIF-1.0",
+    "2026-DXC"
+  ],
+  "conflictsWith": [],
+  "roles": [
+    "strategy",
+    "architect"
+  ],
+  "packs": [
+    "strategy",
+    "delivery"
+  ],
+  "skills": [
+    {
+      "name": "rfp-discovery-synthesizer",
+      "path": "skills/rfp-discovery-synthesizer",
+      "description": "Synthesize enterprise RFP transcripts, stakeholder interviews, and capability gaps into structured discovery briefs, capability maps, and risk registers."
+    },
+    {
+      "name": "dxc-platform-selector",
+      "path": "skills/dxc-platform-selector",
+      "description": "Score enterprise DXP and commerce options across SitecoreAI OrderCloud, Optimizely CMS 13 Commerce, Umbraco 17 LTS, and legacy EOL remediation roadmaps."
+    },
+    {
+      "name": "sow-sizing-estimator",
+      "path": "skills/sow-sizing-estimator",
+      "description": "Inspect client codebase footprints and estimate SOW workstreams, complexity tiers, role staffing, and phased delivery timelines deterministically."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": [
+      "strategy",
+      "presales",
+      "rfp",
+      "platform-selection",
+      "sow-sizing"
+    ]
+  },
+  "suggestedPrompts": [
+    "Synthesize an RFP document and discovery notes into an executive capability brief.",
+    "Score DXP options for a multi-brand B2B/B2C replatforming decision.",
+    "Estimate SOW workstreams and complexity tier from an existing repository footprint."
+  ]
+}

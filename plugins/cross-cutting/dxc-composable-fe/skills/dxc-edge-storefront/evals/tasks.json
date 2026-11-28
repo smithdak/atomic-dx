@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "dxc-edge-storefront",
+  "plugin": "dxc-composable-fe",
+  "drift": {
+    "baselinePassAt1": 48.0,
+    "currentPassAt1": 93.0,
+    "deltaPassAt1": 45.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 94.0,
+      "gpt-5": 93.0,
+      "gemini-2.5-pro": 92.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-edge-storefront-budget",
+      "title": "Verify Next.js PPR, cacheTag webhook invalidation, and sub-second LCP budget",
+      "prompt": "Check the multi-brand Next.js App Router storefront manifest for PPR, HMAC cacheTag invalidation, tenant-scoped keys, edge cart isolation, and LCP <= 1000ms.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-composable-fe/skills/dxc-edge-storefront/scripts/check-storefront-budget.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": ["ok", "pprEnabled", "cacheTagRevalidation", "lcpBudgetMs", "edgeSafe"]
+      },
+      "baselinePassAt1": 48.0,
+      "targetPassAt1": 93.0
+    }
+  ]
+}

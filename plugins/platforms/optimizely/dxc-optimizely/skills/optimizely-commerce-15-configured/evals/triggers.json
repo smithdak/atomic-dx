@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-commerce-15-configured",
+  "plugin": "dxc-optimizely",
+  "shouldTrigger": [
+    {
+      "prompt": "Implement an Optimizely Commerce Connect 15 IPaymentProcessor and IShipmentProcessor on net10.0 using System.Text.Json and PCI tokenization.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Configure Optimizely Configured Commerce (.NET 10 LTS) Spire storefront with pnpm, Elasticsearch fallback, and Klarna, Affirm, and Afterpay BNPL.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Verify modern Optimizely Commerce Connect 15 on net10.0 with IPaymentProcessor, IShipmentProcessor, System.Text.Json order workflows, and PCI tokenization.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Remediate BinaryFormatter in legacy Optimizely Commerce 14.30.0 before upgrading to 14.46.0.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy",
+      "reason": "Commerce 14 remediation belongs to dxc-optimizely-legacy."
+    },
+    {
+      "prompt": "Design a Sitecore OrderCloud buyer organization and webhook contract.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "modern",
+      "reason": "Cross-platform Sitecore OrderCloud prompt."
+    },
+    {
+      "prompt": "Set up Optimizely Mark AI agents and Feature Experimentation flags for GEO optimization.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Should route to optimizely-mark-experimentation-geo."
+    }
+  ]
+}

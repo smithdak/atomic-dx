@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-optimizely-legacy",
+  "displayName": "DXC Optimizely Legacy & Upgrade Bridge (CMS 11/12, Find -> CMS 13)",
+  "version": "1.0.0",
+  "description": "Legacy Optimizely CMS 11/12 stabilization, Commerce 14 BinaryFormatter remediation (14.46+), EPiServer.Find audit, and CMS 13 (.NET 10) + Optimizely Graph upgrade bridge.",
+  "platform": "optimizely",
+  "generation": "legacy",
+  "supportedVersions": [
+    "Optimizely CMS 11 (.NET Framework EOL Apr 2026)",
+    "Optimizely CMS 12 (.NET 8 EOL Nov 2026)",
+    "Optimizely Commerce 14 (14.46+ .NET 10 bridge)",
+    "EPiServer.Find"
+  ],
+  "conflictsWith": [
+    "dxc-optimizely"
+  ],
+  "roles": [
+    "architect",
+    "dev",
+    "migration",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "optimizely-cms11-12-maint",
+      "path": "skills/optimizely-cms11-12-maint",
+      "description": "Optimizely CMS 11 (.NET Framework EOL Apr 10 2026), CMS 12 (.NET 8 EOL Nov 2026), EPiServer.Find maintenance, and Commerce 14.46+ BinaryFormatter remediation."
+    },
+    {
+      "name": "optimizely-find-to-graph-migrator",
+      "path": "skills/optimizely-find-to-graph-migrator",
+      "description": "Deterministic Roslyn, csproj, and C# audit scanning EPiServer.Find usages, [Obsolete] API breaks, and BinaryFormatter patterns for Optimizely Graph migration."
+    },
+    {
+      "name": "optimizely-12-to-13-bridge",
+      "path": "skills/optimizely-12-to-13-bridge",
+      "description": "Step-by-step upgrade blueprint from Optimizely CMS 12 and Commerce 14 to CMS 13, Commerce Connect 15 (.NET 10), Visual Builder, and Opti ID."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": [
+      "optimizely",
+      "legacy",
+      "cms11",
+      "cms12",
+      "commerce14",
+      "episerver-find",
+      "migration"
+    ]
+  },
+  "rules": [
+    {
+      "name": "optimizely-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true
+    }
+  ],
+  "suggestedPrompts": [
+    "Audit our Optimizely CMS 12 .NET 8 solution for EOL risks and Commerce 14 BinaryFormatter.",
+    "Scan EPiServer.Find usages and generate a rewrite plan to Optimizely Graph.",
+    "Build a step-by-step CMS 12 / Commerce 14 to CMS 13 (.NET 10) upgrade blueprint."
+  ]
+}

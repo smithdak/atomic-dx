@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-sitecore",
+  "displayName": "SitecoreAI & XM Cloud (Modern)",
+  "version": "1.0.0",
+  "description": "Modern SitecoreAI, XM Cloud, Content SDK 1.x+ (Next.js App Router, Experience Edge), OrderCloud B2B/B2C commerce, and Developer/Marketer MCP workflows.",
+  "platform": "sitecore",
+  "generation": "modern",
+  "supportedVersions": [
+    "SitecoreAI",
+    "XM Cloud",
+    "Sitecore Content SDK 1.x",
+    "OrderCloud"
+  ],
+  "conflictsWith": [
+    "dxc-sitecore-xp"
+  ],
+  "roles": [
+    "architect",
+    "dev",
+    "frontend",
+    "commerce",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "sitecore-content-sdk-arch",
+      "path": "skills/sitecore-content-sdk-arch",
+      "description": "SitecoreAI and XM Cloud architecture using @sitecore-content-sdk/nextjs 1.x+, Next.js App Router, Experience Edge, CLI serialization, multisite, and JSON-LD."
+    },
+    {
+      "name": "sitecore-ordercloud-b2b",
+      "path": "skills/sitecore-ordercloud-b2b",
+      "description": "OrderCloud headless B2B/B2C commerce with Buyer Groups, Product Collections, OrderEditAfterSubmit/OrderAdmin post-checkout role enforcement, and ERP/OMS webhooks."
+    },
+    {
+      "name": "sitecore-mcp-orchestrator",
+      "path": "skills/sitecore-mcp-orchestrator",
+      "description": "Safe workflows over Sitecore Developer MCP (sc-developer OAuth) and Marketer MCP (page component composition, mandatory referrer checks before deletion, personalization)."
+    }
+  ],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "*",
+      "command": "node ./hooks/guard-modern-sitecore.mjs",
+      "timeoutMs": 5000,
+      "description": "Blocks legacy @sitecore-jss, Sitecore.Mvc, and Glass.Mapper patterns in modern SitecoreAI and Content SDK projects."
+    }
+  ],
+  "mcpServers": {
+    "sc-developer": {
+      "url": "https://edge-platform.sitecorecloud.io/mcp/developer",
+      "transport": "http",
+      "description": "Sitecore Developer MCP (OAuth) for SitecoreAI and XM Cloud templates, serialization, and Experience Edge inspection."
+    },
+    "sc-marketer": {
+      "url": "https://edge-platform.sitecorecloud.io/mcp/marketer",
+      "transport": "http",
+      "description": "Sitecore Marketer MCP for page component composition, content referrer checks, and personalization variants."
+    }
+  },
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": true,
+    "broadFilesystemRead": false,
+    "secrets": [
+      "SITECORE_EDGE_CONTEXT_ID",
+      "ORDERCLOUD_CLIENT_SECRET"
+    ],
+    "humanApprovalRequired": true,
+    "readOnly": false,
+    "tags": [
+      "sitecore",
+      "sitecoreai",
+      "xm-cloud",
+      "content-sdk",
+      "ordercloud",
+      "mcp",
+      "nextjs"
+    ]
+  },
+  "rules": [
+    {
+      "name": "sitecore-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true,
+      "description": "Non-negotiable modern SitecoreAI, Content SDK 1.x+, OrderCloud, and MCP safety rules."
+    }
+  ],
+  "suggestedPrompts": [
+    "Audit this SitecoreAI Next.js App Router codebase for Content SDK 1.x+ and Experience Edge compliance.",
+    "Validate OrderCloud Buyer Groups, Product Collections, and post-checkout OrderEditAfterSubmit role enforcement.",
+    "Plan a safe Marketer MCP component update with mandatory referrer checks before deleting content items."
+  ]
+}

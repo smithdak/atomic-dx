@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-sitecore-xp",
+  "displayName": "Sitecore XP 9.x–10.4.1 & SitecoreAI Bridge",
+  "version": "1.0.0",
+  "description": "Legacy Sitecore XP 9.x-10.4.1 (Helix, MVC, SXA, JSS, net48) maintenance, December 2026 EOL risk triage, and migration bridge to SitecoreAI Content SDK 1.x+.",
+  "platform": "sitecore",
+  "generation": "legacy",
+  "supportedVersions": [
+    "Sitecore XP 9.x",
+    "Sitecore XP 10.0-10.1 (EOL Dec 31 2026)",
+    "Sitecore XP 10.2-10.3",
+    "Sitecore XP 10.4.1",
+    "Sitecore JSS Legacy"
+  ],
+  "conflictsWith": [
+    "dxc-sitecore"
+  ],
+  "roles": [
+    "architect",
+    "dev",
+    "migration",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "sitecore-xp-helix-maint",
+      "path": "skills/sitecore-xp-helix-maint",
+      "description": "Sitecore XP/XM 9.x-10.4.1 Helix architecture, MVC/SXA, Solr 9.8.1, .NET 8 Identity Server (10.4.1), Unicorn/TDS/SCS, SPE, and legacy JSS maintenance."
+    },
+    {
+      "name": "sitecore-xp-eol-triage",
+      "path": "skills/sitecore-xp-eol-triage",
+      "description": "Evidence-backed EOL risk and security posture audit for Sitecore XP 9.x and 10.x solutions (net48, packages.config, legacy JSS)."
+    },
+    {
+      "name": "sitecore-xp-to-sitecoreai-bridge",
+      "path": "skills/sitecore-xp-to-sitecoreai-bridge",
+      "description": "AST and config inventory mapping Helix MVC/SXA renderings, Unicorn/TDS items, and legacy JSS components to SitecoreAI Content SDK 1.x+ and XM Cloud migration waves."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": false,
+    "tags": [
+      "sitecore",
+      "sitecore-xp",
+      "helix",
+      "mvc",
+      "sxa",
+      "eol",
+      "migration"
+    ]
+  },
+  "rules": [
+    {
+      "name": "sitecore-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true,
+      "description": "Sitecore XP legacy maintenance, EOL triage, and SitecoreAI migration bridge rules."
+    }
+  ],
+  "suggestedPrompts": [
+    "Audit our Sitecore XP 10.x net48 solution for December 31 2026 EOL risk and security posture.",
+    "Maintain Helix Foundation/Feature/Project boundaries, Solr 9.8.1, and .NET 8 Identity Server on XP 10.4.1.",
+    "Inventory Helix MVC/SXA renderings, Unicorn/TDS items, and legacy JSS for SitecoreAI Content SDK migration waves."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "catalog-pricing-feed-audit",
+  "plugin": "dxc-agentic-commerce",
+  "shouldTrigger": [
+    "Audit our SKU variant tree, B2B contract price books, volume tier breaks, and real-time ATP inventory feed freshness",
+    "Check priceBook precedence, monotonic quantity tier pricing, and duplicate variant option combinations",
+    "Verify real-time agentic catalog feed inventory SLA freshness and MOQ order increments"
+  ],
+  "shouldNotTrigger": [
+    "Implement ACP delegated payment tokens and UCP well-known discovery endpoints",
+    "Run a Black Friday load readiness and WCAG 2.2 AA peak launch gate",
+    "Build a resumable DAM asset and page ETL pipeline with link rewriting"
+  ]
+}

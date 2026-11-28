@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "atomic-core",
+  "displayName": "Atomic Core (Skill Authoring, Compiler & SkillShift)",
+  "version": "1.0.0",
+  "description": "Core skill-authoring discipline, SkillsBench token budgets, 6-target AAIF compilation, and SkillShift drift auditing for atomic-dx maintainers.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": [
+    "AAIF-1.0",
+    "2026-DXC"
+  ],
+  "conflictsWith": [],
+  "roles": [
+    "architect",
+    "dev"
+  ],
+  "skills": [
+    {
+      "name": "skill-author-eval",
+      "path": "skills/skill-author-eval",
+      "description": "Author modular AAIF skills with SkillsBench token budgets, distinct BM25 trigger descriptions, and deterministic Node eval verifiers."
+    },
+    {
+      "name": "multi-runtime-compiler",
+      "path": "skills/multi-runtime-compiler",
+      "description": "Validate plugin.canonical.json manifests and compile single-source plugins into skills.sh, Antigravity, Claude Code, Cursor, Codex, and Gemini CLI targets."
+    },
+    {
+      "name": "skillshift-drift-audit",
+      "path": "skills/skillshift-drift-audit",
+      "description": "Evaluate SkillShift pass@1 uplift deltas across frontier models and flag stagnant skills (< +2pp delta) for refactoring or deprecation."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": false,
+    "tags": [
+      "core",
+      "skillsbench",
+      "aaif",
+      "compiler",
+      "skillshift"
+    ]
+  },
+  "suggestedPrompts": [
+    "Scaffold a new atomic-dx plugin and validate SkillsBench token budgets.",
+    "Compile plugin.canonical.json across all 6 IDE targets and verify packs.",
+    "Audit SkillShift pass@1 drift scores to identify deprecation candidates."
+  ]
+}

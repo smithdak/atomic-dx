@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sow-sizing-estimator",
+  "plugin": "dxc-strategy-presales",
+  "shouldTrigger": [
+    "Estimate SOW workstreams, staffing roles, and complexity tier from an existing codebase footprint directory.",
+    "Run footprint sizing estimation on a client repository to determine remediation vs enterprise workstream weeks.",
+    "Calculate Statement of Work effort breakdown and complexity tier from repository files."
+  ],
+  "shouldNotTrigger": [
+    "Run a weighted presales platform selection scorecard comparing SaaS CMS TCO.",
+    "Synthesize an RFP document into a capability map and open discovery questions.",
+    "Validate an Atomic Design content model against atomic-content-model.schema.json."
+  ]
+}

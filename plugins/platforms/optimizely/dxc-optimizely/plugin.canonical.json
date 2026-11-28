@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-optimizely",
+  "displayName": "DXC Optimizely Modern (CMS 13, SaaS, Graph, Commerce 15)",
+  "version": "1.0.0",
+  "description": "Modern Optimizely DXP engineering for CMS 13 (.NET 10), SaaS CMS, Visual Builder, Optimizely Graph, Opti ID, Commerce Connect 15, Configured Commerce, and Mark AI.",
+  "platform": "optimizely",
+  "generation": "modern",
+  "supportedVersions": [
+    "Optimizely CMS 13 (.NET 10)",
+    "Optimizely SaaS CMS",
+    "Optimizely Graph",
+    "Commerce Connect 15",
+    "Configured Commerce (.NET 10)",
+    "Mark AI"
+  ],
+  "conflictsWith": [
+    "dxc-optimizely-legacy"
+  ],
+  "roles": [
+    "architect",
+    "dev",
+    "frontend",
+    "commerce",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "optimizely-cms13-graph-arch",
+      "path": "skills/optimizely-cms13-graph-arch",
+      "description": "Optimizely CMS 13 (.NET 10) and SaaS CMS architecture with Visual Builder, mandatory Optimizely Graph, Opti ID, CMA/GraphQL SDK, and official SaaS MCP."
+    },
+    {
+      "name": "optimizely-commerce-15-configured",
+      "path": "skills/optimizely-commerce-15-configured",
+      "description": "Commerce Connect 15 (.NET 10 IPaymentProcessor, IShipmentProcessor, System.Text.Json, PCI zero card storage) and Configured Commerce (.NET 10 LTS, Spire pnpm, BNPL)."
+    },
+    {
+      "name": "optimizely-mark-experimentation-geo",
+      "path": "skills/optimizely-mark-experimentation-geo",
+      "description": "Optimizely Mark AI agent orchestration, Feature Experimentation flag rollouts, and 2026 Generative Engine Optimization (GEO) for Graph-backed content."
+    }
+  ],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "*",
+      "command": "node ./hooks/guard-modern-optimizely.mjs",
+      "timeoutMs": 5000,
+      "description": "Block legacy EPiServer.Find, BinaryFormatter, Newtonsoft.Json commerce order workflows, and direct card-storage APIs in modern Optimizely workspaces."
+    }
+  ],
+  "mcpServers": {
+    "opti-saas-cms": {
+      "url": "https://cms.mcp.opal.optimizely.com/mcp",
+      "transport": "http",
+      "description": "Official Optimizely SaaS CMS MCP server for Visual Builder content types, Graph sync, and Content Management API (CMA) automation."
+    },
+    "opti-experimentation": {
+      "url": "https://experimentation.mcp.opal.optimizely.com/mcp",
+      "transport": "http",
+      "description": "Optimizely Feature Experimentation and Mark AI MCP server for feature flags, A/B metrics, and agent orchestration."
+    }
+  },
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": true,
+    "broadFilesystemRead": false,
+    "secrets": [
+      "OPTIMIZELY_GRAPH_SECRET",
+      "OPTI_ID_CLIENT_SECRET"
+    ],
+    "humanApprovalRequired": true,
+    "readOnly": false,
+    "tags": [
+      "optimizely",
+      "cms13",
+      "saas-cms",
+      "graph",
+      "commerce-connect-15",
+      "configured-commerce",
+      "mark-ai"
+    ]
+  },
+  "rules": [
+    {
+      "name": "optimizely-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true
+    }
+  ],
+  "suggestedPrompts": [
+    "Audit our Optimizely CMS 13 .csproj and Graph client configuration on net10.0.",
+    "Design a PCI-compliant Commerce Connect 15 IPaymentProcessor using System.Text.Json.",
+    "Configure Mark AI orchestration, Feature Experimentation flags, and GEO schema."
+  ]
+}

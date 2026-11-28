@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-ba-delivery",
+  "displayName": "DXC Business Analysis & Delivery Governance",
+  "version": "1.0.0",
+  "description": "Enterprise delivery lifecycle toolkit: INVEST user stories with Gherkin acceptance criteria, executive SteerCo RAID reporting, and UAT/cutover runbook orchestration.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": [
+    "AAIF-1.0",
+    "2026-DXC"
+  ],
+  "conflictsWith": [],
+  "roles": [
+    "ba",
+    "qa"
+  ],
+  "packs": [
+    "delivery"
+  ],
+  "skills": [
+    {
+      "name": "dxc-story-ac-craft",
+      "path": "skills/dxc-story-ac-craft",
+      "description": "Craft INVEST-compliant user stories with testable Given-When-Then Gherkin acceptance criteria, Atomic schema links, NFR bounds, and edge-case matrices."
+    },
+    {
+      "name": "exec-steerco-raid",
+      "path": "skills/exec-steerco-raid",
+      "description": "Produce executive Steering Committee status packs and RAID logs (Risks, Assumptions, Issues, Dependencies) with RAG thresholds, owners, and escalation dates."
+    },
+    {
+      "name": "uat-cutover-orchestrator",
+      "path": "skills/uat-cutover-orchestrator",
+      "description": "Orchestrate UAT sign-off gates, go-live cutover runbooks, DNS/CDN TTL lowering, smoke verification checklists, and deterministic rollback triggers."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": [
+      "ba",
+      "delivery",
+      "gherkin",
+      "raid",
+      "uat",
+      "cutover"
+    ]
+  },
+  "suggestedPrompts": [
+    "Write INVEST user stories with Gherkin Given-When-Then AC linked to an Atomic schema entity.",
+    "Assemble an executive SteerCo RAID register with owners and mitigation dates.",
+    "Build a zero-downtime UAT sign-off and production cutover runbook with rollback gates."
+  ]
+}

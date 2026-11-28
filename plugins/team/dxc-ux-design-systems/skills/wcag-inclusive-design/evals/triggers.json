@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "wcag-inclusive-design",
+  "plugin": "dxc-ux-design-systems",
+  "shouldTrigger": [
+    "Audit design components for WCAG 2.2 Level AA compliance including contrast ratios, focus not obscured, and target sizes.",
+    "Specify keyboard navigation, ARIA live regions, and reduced-motion fallbacks for accessible UI components.",
+    "Verify inclusive design accessibility criteria before frontend sprint implementation."
+  ],
+  "shouldNotTrigger": [
+    "Translate Figma design tokens into atomic-content-model.schema.json.",
+    "Audit B2B checkout funnel steps and mega-navigation depth.",
+    "Build an executive steering committee RAID update deck."
+  ]
+}

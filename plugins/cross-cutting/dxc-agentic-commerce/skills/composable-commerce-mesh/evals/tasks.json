@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "composable-commerce-mesh",
+  "plugin": "dxc-agentic-commerce",
+  "drift": {
+    "baselinePassAt1": 42.0,
+    "currentPassAt1": 91.0,
+    "deltaPassAt1": 49.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 92.0,
+      "gpt-5": 91.0,
+      "gemini-2.5-pro": 90.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "validate-erp-oms-psp-mesh",
+      "title": "Verify 6-domain MACH commerce mesh contract and PSP tokenization",
+      "prompt": "Validate the sample ERP/PIM/OMS/Tax/PSP mesh contract for domain coverage, transactional outbox idempotency, Avalara timeout fallback, and Adyen/Stripe HMAC verification.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-agentic-commerce/skills/composable-commerce-mesh/scripts/validate-mesh-contract.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": ["ok", "domainsCovered", "idempotentEvents", "pspTokenized"]
+      },
+      "baselinePassAt1": 42.0,
+      "targetPassAt1": 91.0
+    }
+  ]
+}

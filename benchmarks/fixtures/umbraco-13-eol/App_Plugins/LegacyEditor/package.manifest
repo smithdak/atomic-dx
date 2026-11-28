@@ -1,0 +1,14 @@
+{
+  "propertyEditors": [
+    {
+      "alias": "Atomic.LegacyHeroEditor",
+      "name": "Legacy Hero Editor",
+      "editor": {
+        "view": "~/App_Plugins/LegacyEditor/legacy-editor.html"
+      }
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/LegacyEditor/legacy-editor.controller.js"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-cms11-12-maint",
+  "plugin": "dxc-optimizely-legacy",
+  "shouldTrigger": [
+    {
+      "prompt": "Stabilize an Optimizely CMS 11 net48 and CMS 12 net8.0 site ahead of 2026 EOL and remediate Commerce 14.30.0 BinaryFormatter before 14.46.0.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Check Optimizely CMS 12 EOL status and EPiServer.Commerce.Core 14.30.0 BinaryFormatter remediation requirements.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Maintain legacy EPiServer.Find indexing jobs and stabilize an Optimizely CMS 11 .NET Framework solution.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Build a new Optimizely CMS 13 net10.0 site with Visual Builder and Optimizely Graph.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Modern CMS 13 belongs to dxc-optimizely."
+    },
+    {
+      "prompt": "Maintain a legacy Sitecore XP 10.4 net48 MVC Helix solution.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "legacy",
+      "reason": "Cross-platform Sitecore XP prompt."
+    },
+    {
+      "prompt": "Maintain an Umbraco 13 AngularJS App_Plugins dashboard on net8.0.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy",
+      "reason": "Cross-platform Umbraco 13 prompt."
+    }
+  ]
+}

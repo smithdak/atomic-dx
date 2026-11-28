@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "uat-cutover-orchestrator",
+  "plugin": "dxc-ba-delivery",
+  "shouldTrigger": [
+    "Orchestrate our UAT sign-off exit gate and go-live production cutover runbook with DNS TTL and rollback triggers.",
+    "Coordinate a UAT sign-off and T-24h to T+30m hypercare cutover runbook with DNS TTL lowering, smoke checks, and rollback triggers.",
+    "Verify UAT Go/No-Go readiness gates before switching production CDN origin."
+  ],
+  "shouldNotTrigger": [
+    "Craft INVEST user stories with Gherkin Given-When-Then acceptance criteria.",
+    "Create an executive SteerCo RAID register with RAG thresholds.",
+    "Audit WCAG 2.2 AA contrast and ARIA live regions."
+  ]
+}

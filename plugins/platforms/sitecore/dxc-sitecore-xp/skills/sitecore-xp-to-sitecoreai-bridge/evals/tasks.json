@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-xp-to-sitecoreai-bridge",
+  "plugin": "dxc-sitecore-xp",
+  "drift": {
+    "baselinePassAt1": 35,
+    "currentPassAt1": 85,
+    "deltaPassAt1": 50,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "gemini-4": 86,
+      "claude-4.5": 85,
+      "gpt-5": 84
+    }
+  },
+  "tasks": [
+    {
+      "id": "inventory-sitecore-xp-to-sitecoreai-waves",
+      "title": "Inventory Sitecore XP legacy artifacts for SitecoreAI migration waves",
+      "prompt": "Run inventory-xp-migration.mjs against benchmarks/fixtures/sitecore-xp-10-4 to map Sitecore.Mvc, Sitecore.LayoutService, and legacy JSS to Content SDK 1.x+ waves.",
+      "fixture": "benchmarks/fixtures/sitecore-xp-10-4",
+      "verifier": {
+        "command": "node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "targetSdk",
+          "detectedLegacyPatterns",
+          "migrationWaves"
+        ]
+      },
+      "baselinePassAt1": 35,
+      "targetPassAt1": 85
+    }
+  ]
+}

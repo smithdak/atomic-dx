@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-xp-eol-triage",
+  "plugin": "dxc-sitecore-xp",
+  "shouldTrigger": [
+    "Audit our Sitecore XP 10.1 net48 packages.config and csproj for December 31 2026 EOL risk and security posture.",
+    "Run an evidence-backed EOL triage on our Sitecore XP 9.x and legacy JSS codebase.",
+    "Evaluate Sitecore XP 10.4.1 security posture and extended support exposure across packages.config."
+  ],
+  "shouldNotTrigger": [
+    "Enforce Helix Foundation and Feature csproj layer boundaries with Solr 9.8.1 and SPE.",
+    "Migrate Sitecore XP MVC renderings and Unicorn items to SitecoreAI Content SDK 1.x+.",
+    "Audit an Optimizely CMS 12 EPiServer.Find solution in net8.0.",
+    "Build a SitecoreAI Next.js App Router storefront with @sitecore-content-sdk/nextjs."
+  ]
+}

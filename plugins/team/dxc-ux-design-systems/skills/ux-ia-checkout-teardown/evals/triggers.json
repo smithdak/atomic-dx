@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "ux-ia-checkout-teardown",
+  "plugin": "dxc-ux-design-systems",
+  "shouldTrigger": [
+    "Perform a UX information architecture and checkout funnel teardown to reduce cart abandonment and nav depth.",
+    "Audit faceted PLP search discovery, guest checkout defaults, and B2B PO checkout friction.",
+    "Score storefront navigation taxonomy and checkout UX heuristics for conversion optimization."
+  ],
+  "shouldNotTrigger": [
+    "Convert a Figma component system into atomic-content-model.schema.json.",
+    "Check WCAG 2.2 AA contrast ratios, keyboard traps, and ARIA live regions.",
+    "Synthesize an enterprise RFP into a capability map and open questions."
+  ]
+}

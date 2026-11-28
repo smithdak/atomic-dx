@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "content-catalog-etl",
+  "plugin": "dxc-migration-data",
+  "shouldTrigger": [
+    "Design an idempotent resumable ETL pipeline for CMS pages, SKUs, B2B accounts, DAM binary assets, and internal link rewriting",
+    "Generate a source-to-target content parity diff report with SHA-256 DAM asset deduplication and batch checkpoints",
+    "Resolve source-DXP rich-text media links in ETL batches and verify zero unresolved targets in the parity diff report"
+  ],
+  "shouldNotTrigger": [
+    "Audit 100k URLs for 301 redirect loops, chains, hreflang, and faceted crawl budgets",
+    "Implement ACP delegated payment tokens and UCP well-known commerce discovery",
+    "Check Next.js App Router PPR streaming and cacheTag revalidation budgets"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "storyId": "DXC-1042",
+  "title": "Render localized Hero Banner with WCAG contrast scrim",
+  "persona": "Merchandising Editor",
+  "atomicEntityRef": "heroBanner",
+  "storyPoints": 3,
+  "scenarios": [
+    {
+      "name": "Published localized hero renders primary CTA",
+      "given": "A heroBanner entry exists for locale de-DE with headline, backgroundMedia, and primaryCta",
+      "when": "A shopper visits the localized campaign landing page",
+      "then": "The page renders the German headline and a keyboard-focusable CTA link with >= 4.5:1 contrast"
+    },
+    {
+      "name": "Missing optional eyebrow does not break layout",
+      "given": "A heroBanner entry omits the optional eyebrow field",
+      "when": "The editorial preview or live page renders",
+      "then": "The layout collapses the eyebrow slot cleanly with zero cumulative layout shift"
+    }
+  ],
+  "nfrBounds": {
+    "wcagLevel": "2.2-AA",
+    "lcpContributionMs": 1200,
+    "analyticsEvent": "promo_banner_view"
+  }
+}

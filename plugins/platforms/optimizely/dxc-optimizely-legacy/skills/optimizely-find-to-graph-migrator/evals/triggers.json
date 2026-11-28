@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-find-to-graph-migrator",
+  "plugin": "dxc-optimizely-legacy",
+  "shouldTrigger": [
+    {
+      "prompt": "Run the Roslyn and csproj analyzer to audit EPiServer.Find usages, [Obsolete] API breaks, and BinaryFormatter patterns for Optimizely Graph rewrites.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Scan EPiServer.Find TermsFacetFor and SearchClient calls in CMS 12 and generate an Optimizely Graph rewrite plan.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Audit benchmarks/fixtures/optimizely-cms12-find for EPiServer.Find migration to Optimizely Graph.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Configure Optimizely CMS 13 Visual Builder and Opti ID on net10.0 from scratch.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Greenfield CMS 13 belongs to dxc-optimizely."
+    },
+    {
+      "prompt": "Migrate Sitecore XP 10.4 MVC controllers and Helix layers to SitecoreAI Content SDK.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "legacy",
+      "reason": "Cross-platform Sitecore migration prompt."
+    },
+    {
+      "prompt": "Translate Umbraco 13 AngularJS App_Plugins controllers to Umbraco 17 Lit Bellissima.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy",
+      "reason": "Cross-platform Umbraco migration prompt."
+    }
+  ]
+}

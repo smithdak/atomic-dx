@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-28T17:15:08.937Z",
+  "packCount": 16,
+  "packs": [
+    {
+      "id": "strategy",
+      "displayName": "Strategy & Discovery",
+      "description": "Product discovery, domain architecture, content strategy, and governance.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "strategy",
+        "architect"
+      ],
+      "plugins": [
+        "atomic-core",
+        "atomic-secops",
+        "dxc-strategy-presales"
+      ]
+    },
+    {
+      "id": "design",
+      "displayName": "Atomic Design & UX",
+      "description": "Vendor-neutral Atomic Design systems, Figma contracts, and UX accessibility specs.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "ux",
+        "frontend"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-composable-fe",
+        "dxc-ux-design-systems"
+      ]
+    },
+    {
+      "id": "delivery",
+      "displayName": "BA & QA Delivery",
+      "description": "Business analysis acceptance criteria, content-model verification, and QA gates.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "ba",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-ba-delivery",
+        "dxc-qa-launch-growth",
+        "dxc-strategy-presales"
+      ]
+    },
+    {
+      "id": "sitecore",
+      "displayName": "SitecoreAI / XM Cloud (Modern)",
+      "description": "Modern SitecoreAI / XM Cloud headless delivery using @sitecore-content-sdk/nextjs.",
+      "platform": "sitecore",
+      "generation": "modern",
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-sitecore"
+      ]
+    },
+    {
+      "id": "sitecore-xp",
+      "displayName": "Sitecore XP 10.x (Legacy)",
+      "description": "Legacy Sitecore XP 10.x (net48, MVC, Helix, JSS) maintenance and hardening.",
+      "platform": "sitecore",
+      "generation": "legacy",
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-sitecore-xp"
+      ]
+    },
+    {
+      "id": "sitecore-migrate",
+      "displayName": "Sitecore XP -> SitecoreAI Migrate",
+      "description": "Upgrade bridge from Sitecore XP / JSS to SitecoreAI Content SDK and XM Cloud.",
+      "platform": "sitecore",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-sitecore-xp"
+      ]
+    },
+    {
+      "id": "optimizely",
+      "displayName": "Optimizely CMS 13 + Graph (Modern)",
+      "description": "Modern Optimizely CMS 13 (net10.0) with Optimizely Graph and SaaS Core.",
+      "platform": "optimizely",
+      "generation": "modern",
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-optimizely"
+      ]
+    },
+    {
+      "id": "optimizely-legacy",
+      "displayName": "Optimizely CMS 12 + Find (Legacy)",
+      "description": "Legacy Optimizely CMS 12 (net8.0) with EPiServer.Find and Commerce 14.",
+      "platform": "optimizely",
+      "generation": "legacy",
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-optimizely-legacy"
+      ]
+    },
+    {
+      "id": "optimizely-migrate",
+      "displayName": "Optimizely CMS 12 -> CMS 13 Migrate",
+      "description": "Upgrade bridge from Optimizely CMS 12 / Find to CMS 13 / Optimizely Graph.",
+      "platform": "optimizely",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-optimizely-legacy"
+      ]
+    },
+    {
+      "id": "umbraco",
+      "displayName": "Umbraco 17 Bellissima (Modern)",
+      "description": "Modern Umbraco 17 (net10.0) with Bellissima Lit backoffice and Delivery API.",
+      "platform": "umbraco",
+      "generation": "modern",
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-umbraco"
+      ]
+    },
+    {
+      "id": "umbraco-legacy",
+      "displayName": "Umbraco 13 LTS (Legacy)",
+      "description": "Legacy Umbraco 13 LTS (net8.0) with AngularJS App_Plugins backoffice extensions.",
+      "platform": "umbraco",
+      "generation": "legacy",
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-umbraco-legacy"
+      ]
+    },
+    {
+      "id": "umbraco-migrate",
+      "displayName": "Umbraco 13 -> Umbraco 17 Migrate",
+      "description": "Upgrade bridge from Umbraco 13 AngularJS App_Plugins to Umbraco 17 Lit Bellissima.",
+      "platform": "umbraco",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-umbraco-legacy"
+      ]
+    },
+    {
+      "id": "commerce",
+      "displayName": "Agentic Commerce (UCP / ACP / MCP)",
+      "description": "B2B/B2C commerce contracts, UCP discovery, ACP delegated checkout, and MCP tools.",
+      "platform": "multi",
+      "generation": "modern",
+      "roles": [
+        "commerce",
+        "architect",
+        "dev"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-agentic-commerce",
+        "dxc-optimizely",
+        "dxc-sitecore",
+        "dxc-umbraco"
+      ]
+    },
+    {
+      "id": "frontend",
+      "displayName": "Composable Frontend",
+      "description": "Next.js, React, Lit Web Components, Core Web Vitals, and WCAG accessibility.",
+      "platform": "universal",
+      "generation": "modern",
+      "roles": [
+        "frontend",
+        "ux",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-composable-fe",
+        "dxc-optimizely",
+        "dxc-sitecore",
+        "dxc-umbraco"
+      ]
+    },
+    {
+      "id": "migration",
+      "displayName": "Cross-DXP Migration",
+      "description": "Cross-platform content-model parity, URL redirect mapping, and cutover verification.",
+      "platform": "multi",
+      "generation": "bridge",
+      "roles": [
+        "migration",
+        "ba",
+        "qa"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-migration-data",
+        "dxc-optimizely-legacy",
+        "dxc-sitecore-xp",
+        "dxc-umbraco-legacy"
+      ]
+    },
+    {
+      "id": "launch-growth",
+      "displayName": "Launch & Growth",
+      "description": "Technical SEO, structured data, experimentation, telemetry, and production readiness.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "growth",
+        "qa",
+        "strategy"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-qa-launch-growth"
+      ]
+    }
+  ]
+}

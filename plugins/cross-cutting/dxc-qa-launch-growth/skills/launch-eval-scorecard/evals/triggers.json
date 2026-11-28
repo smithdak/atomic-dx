@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "launch-eval-scorecard",
+  "plugin": "dxc-qa-launch-growth",
+  "shouldTrigger": [
+    "Capture a regression eval task and inspect the interactive benchmarks/scorecard.html uplift and SkillShift drift viewer",
+    "Check whether benchmarks/scorecard.json and scorecard.html are synchronized and all drift flags are healthy",
+    "Review Baseline vs With-Skill pass@1 uplift bars and Hallucination Cliff metrics on the Scorecard"
+  ],
+  "shouldNotTrigger": [
+    "Run a Black Friday load test and OWASP security header launch gate",
+    "Check GA4 ecommerce events for Sample Ratio Mismatch and JSON-LD schema",
+    "Build an idempotent DAM asset and B2B account ETL pipeline"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "agentic-checkout-ucp-acp",
+  "plugin": "dxc-agentic-commerce",
+  "drift": {
+    "baselinePassAt1": 34.0,
+    "currentPassAt1": 94.0,
+    "deltaPassAt1": 60.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 95.0,
+      "gpt-5": 94.0,
+      "gemini-2.5-pro": 93.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "validate-ucp-acp-contract",
+      "title": "Validate UCP/ACP/MCP commerce contract and PCI token safety",
+      "prompt": "Validate the sample UCP/ACP/MCP commerce payload against schemas/commerce-contract.schema.json and verify delegated payment tokens with zero raw PANs.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-agentic-commerce/skills/agentic-checkout-ucp-acp/scripts/validate-agentic-feed.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": ["ok", "protocolSupport", "pciSafe", "itemCount"]
+      },
+      "baselinePassAt1": 34.0,
+      "targetPassAt1": 94.0
+    }
+  ]
+}

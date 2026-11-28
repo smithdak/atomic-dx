@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "atomic-ui-craft",
+  "plugin": "dxc-composable-fe",
+  "shouldTrigger": [
+    "Audit our semantic CSS design tokens, WCAG 2.2 AA contrast ratios, reduced-motion guards, and anti-AI-slop rules for checkout UX",
+    "Enforce tabular-nums on pricing components, focus-visible rings, and CSS bundle budget <= 28 KB",
+    "Replace hardcoded hex colors in Atomic Design organisms with semantic design token contracts"
+  ],
+  "shouldNotTrigger": [
+    "Set up Next.js App Router PPR streaming and HMAC cacheTag webhook invalidation",
+    "Validate GA4 ecommerce events for Sample Ratio Mismatch and JSON-LD schema",
+    "Run an idempotent DAM asset and B2B account ETL pipeline with parity diffing"
+  ]
+}

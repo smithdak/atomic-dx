@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-migration-data",
+  "displayName": "Cross-DXP Content ETL & SEO Redirect Parity",
+  "version": "1.0.0",
+  "description": "Idempotent, resumable cross-DXP content, SKU, B2B account, and DAM asset ETL pipelines with link rewriting, plus 100k+ URL pre/post SEO 301 redirect, hreflang, canonical, and crawl-budget parity checks.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": ["Sitecore-XP-to-XMCloud", "Optimizely-12-to-13", "Umbraco-13-to-17", "Multi-DXP"],
+  "conflictsWith": [],
+  "roles": ["migration", "dev", "qa"],
+  "packs": ["migration", "sitecore-migrate", "optimizely-migrate", "umbraco-migrate"],
+  "skills": [
+    {
+      "name": "content-catalog-etl",
+      "path": "skills/content-catalog-etl",
+      "description": "Design idempotent, resumable ETL pipelines for CMS pages, SKUs, B2B accounts, DAM assets, internal link rewriting, and parity diff reports."
+    },
+    {
+      "name": "seo-redirect-parity",
+      "path": "skills/seo-redirect-parity",
+      "description": "Audit 100k+ URL pre/post cutover parity for 301 redirect maps, loops, chains, hreflang matrices, canonicals, and faceted crawl budgets."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": false,
+    "tags": ["etl", "migration", "dam", "seo", "301-redirects", "hreflang", "parity"]
+  },
+  "suggestedPrompts": [
+    "Design an idempotent resumable ETL pipeline for pages, SKUs, B2B accounts, and DAM assets with link rewriting",
+    "Audit 100k+ URL redirect rules for 301 chains, loops, hreflang mismatches, and faceted crawl traps",
+    "Generate a source-to-target content parity diff report before DXP cutover"
+  ],
+  "author": {
+    "name": "atomic-dx"
+  }
+}

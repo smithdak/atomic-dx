@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "cro-analytics-geo",
+  "plugin": "dxc-qa-launch-growth",
+  "shouldTrigger": [
+    "Validate GA4 ecommerce purchase event contracts, run a Sample Ratio Mismatch (SRM) chi-square test, and verify 2026 GEO JSON-LD Product graphs",
+    "Validate GA4 CDP ecommerce event contracts and run a Sample Ratio Mismatch (SRM) chi-square check on A/B experiment traffic splits",
+    "Generate linked Schema.org Organization and Product JSON-LD graphs for Generative Engine Optimization"
+  ],
+  "shouldNotTrigger": [
+    "Run a Black Friday peak launch gate for WCAG 2.2 AA and OWASP headers",
+    "Validate 301 redirect chains and loops across 100k legacy URLs",
+    "Design a Next.js App Router storefront with PPR and cacheTag invalidation"
+  ]
+}

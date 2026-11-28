@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../../../../schemas/atomic-content-model.schema.json",
+  "schemaVersion": "1.0.0",
+  "project": {
+    "name": "Enterprise Composable Storefront",
+    "targetPlatform": "multi-dxp",
+    "targetGeneration": "modern",
+    "defaultLocale": "en-US",
+    "supportedLocales": ["en-US", "de-DE", "ja-JP"]
+  },
+  "entities": [
+    {
+      "id": "ctaButton",
+      "name": "CTA Button",
+      "atomicLevel": "atom",
+      "category": "content",
+      "reusable": true,
+      "fields": [
+        { "key": "label", "label": "Button Label", "type": "text", "required": true, "localized": true, "validation": { "maxLength": 40 } },
+        { "key": "href", "label": "Destination Link", "type": "link", "required": true, "localized": true },
+        { "key": "variant", "label": "Visual Variant", "type": "enum", "required": true, "enumValues": ["primary", "secondary", "ghost"] }
+      ],
+      "variants": ["primary", "secondary", "ghost"],
+      "accessibility": {
+        "wcagLevel": "AA",
+        "ariaRequirements": ["Visible 3:1 focus indicator", "Accessible button or link name"]
+      },
+      "qaAcceptanceCriteria": ["Renders keyboard-focusable control with non-empty label"]
+    },
+    {
+      "id": "productTile",
+      "name": "Product Tile",
+      "atomicLevel": "molecule",
+      "category": "commerce",
+      "reusable": true,
+      "fields": [
+        { "key": "sku", "label": "SKU", "type": "text", "required": true },
+        { "key": "title", "label": "Product Title", "type": "text", "required": true, "localized": true },
+        { "key": "heroMedia", "label": "Thumbnail", "type": "media", "required": true }
+      ],
+      "compositionRefs": ["ctaButton"],
+      "accessibility": {
+        "wcagLevel": "AA",
+        "ariaRequirements": ["Meaningful alt text on product thumbnail"]
+      },
+      "qaAcceptanceCriteria": ["Displays localized title, price slot, and primary CTA"]
+    },
+    {
+      "id": "heroBanner",
+      "name": "Hero Banner",
+      "atomicLevel": "organism",
+      "category": "layout",
+      "reusable": true,
+      "fields": [
+        { "key": "eyebrow", "label": "Eyebrow", "type": "text", "required": false, "localized": true },
+        { "key": "headline", "label": "Headline", "type": "text", "required": true, "localized": true, "validation": { "maxLength": 90 } },
+        { "key": "backgroundMedia", "label": "Background Media", "type": "media", "required": true },
+        { "key": "primaryCta", "label": "Primary CTA", "type": "reference", "required": true, "allowedTargets": ["ctaButton"] }
+      ],
+      "compositionRefs": ["ctaButton"],
+      "variants": ["split-left", "full-bleed"],
+      "accessibility": {
+        "wcagLevel": "AA",
+        "ariaRequirements": ["Single h1 per page or semantic h2 when secondary", "Text contrast >= 4.5:1 over media scrim"]
+      },
+      "qaAcceptanceCriteria": ["Maintains >= 4.5:1 contrast with scrim enabled"],
+      "platformHints": {
+        "sitecore": "HeroBanner rendering with Content SDK field helpers",
+        "optimizely": "HeroBannerBlock mapped via Optimizely Graph",
+        "umbraco": "heroBanner Element Type in Block Grid"
+      }
+    },
+    {
+      "id": "landingPageTemplate",
+      "name": "Landing Page Template",
+      "atomicLevel": "template",
+      "category": "layout",
+      "reusable": true,
+      "fields": [
+        { "key": "sections", "label": "Page Sections", "type": "contentList", "required": true, "allowedTargets": ["heroBanner", "productTile"] }
+      ],
+      "compositionRefs": ["heroBanner", "productTile"],
+      "accessibility": {
+        "wcagLevel": "AA",
+        "ariaRequirements": ["Skip-to-main landmark", "Logical heading hierarchy"]
+      },
+      "qaAcceptanceCriteria": ["Renders main landmark and ordered section slots"]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-angularjs-inventory",
+  "plugin": "dxc-umbraco-legacy",
+  "shouldTrigger": [
+    {
+      "prompt": "Run a deterministic inventory of App_Plugins package.manifest AngularJS property editors, angular.module('umbraco') controllers, and legacy C# services.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Scan benchmarks/fixtures/umbraco-13-eol to list all legacyManifests and angularControllers before upgrading to v17.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Inventory all App_Plugins dashboards and AngularJS editors in our Umbraco 13 codebase.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Verify modern Bellissima umbraco-package.json and Lit Web Components on Umbraco 17 net10.0.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "Modern Bellissima verification belongs to umbraco-bellissima-commerce."
+    },
+    {
+      "prompt": "Set up Umbraco Compose GraphQL Ingestion API and Content Delivery API caching.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "Umbraco Compose belongs to umbraco-17-lts-compose."
+    },
+    {
+      "prompt": "Audit Optimizely CMS 12 EPiServer.Find query facets for migration.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy",
+      "reason": "Optimizely CMS 12 belongs to dxc-optimizely-legacy."
+    }
+  ]
+}

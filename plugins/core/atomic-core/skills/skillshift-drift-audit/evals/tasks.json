@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "skillshift-drift-audit",
+  "plugin": "atomic-core",
+  "drift": {
+    "baselinePassAt1": 50,
+    "currentPassAt1": 92,
+    "deltaPassAt1": 42,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 93,
+      "gpt-5": 92,
+      "gemini-2.5-pro": 91
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-skillshift-uplift-threshold",
+      "title": "Verify SkillShift uplift delta exceeds +2pp floor",
+      "prompt": "Evaluate drift metadata in evals/tasks.json and confirm deltaPassAt1 >= 2pp with healthy status.",
+      "verifier": {
+        "command": "node ./plugins/core/atomic-core/skills/skillshift-drift-audit/scripts/check-drift-thresholds.mjs --tasks ./plugins/core/atomic-core/skills/skillshift-drift-audit/evals/tasks.json",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "plugin",
+          "skill",
+          "baselinePassAt1",
+          "currentPassAt1",
+          "deltaPassAt1",
+          "status"
+        ]
+      },
+      "baselinePassAt1": 50,
+      "targetPassAt1": 92
+    }
+  ]
+}

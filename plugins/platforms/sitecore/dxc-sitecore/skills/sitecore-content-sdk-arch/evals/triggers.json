@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-content-sdk-arch",
+  "plugin": "dxc-sitecore",
+  "shouldTrigger": [
+    "Configure @sitecore-content-sdk/nextjs 1.x sitecore.config.ts with Experience Edge contextId and multisite resolution for SitecoreAI.",
+    "Set up Next.js App Router rendering host in xmcloud.build.json with CLI serialization and JSON-LD structured data.",
+    "Audit our modern SitecoreAI Content SDK repository for Experience Edge configuration and multisite setup."
+  ],
+  "shouldNotTrigger": [
+    "Audit our legacy Sitecore XP 10.1 net48 Helix MVC packages.config for December 2026 EOL risk.",
+    "Migrate Sitecore XP 10.4 Unicorn items and legacy JSS 22 renderings to SitecoreAI Content SDK.",
+    "Build an Optimizely CMS 13 Graph query with ContentType attributes in .NET 10.",
+    "Create a Bellissima Lit property editor extension for Umbraco 17 LTS."
+  ]
+}

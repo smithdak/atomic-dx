@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-8-10-13-eol-maint",
+  "plugin": "dxc-umbraco-legacy",
+  "shouldTrigger": [
+    {
+      "prompt": "Triage our Umbraco 13 LTS (.NET 8) site for the Nov 10 2026 and Dec 14 2026 EOL double-whammy, XLTS options, and cumulative security patches.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Maintain an Umbraco 8 and Umbraco 10 legacy deployment past EOL with security patch verification and AngularJS App_Plugins containment.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Check XLTS coverage and cumulative security patch status for Umbraco 13.5.2 before Dec 14 2026.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Build a modern Umbraco 17 Bellissima Lit Web Component using umbraco-package.json on net10.0.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "Modern Umbraco 17 Bellissima belongs to dxc-umbraco."
+    },
+    {
+      "prompt": "Harden a legacy Sitecore XP 10.4 MVC solution on net48.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "legacy",
+      "reason": "Sitecore XP legacy belongs to dxc-sitecore-legacy."
+    },
+    {
+      "prompt": "Maintain an Optimizely CMS 12 EPiServer.Find legacy index on net8.0.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy",
+      "reason": "Optimizely CMS 12 legacy belongs to dxc-optimizely-legacy."
+    }
+  ]
+}

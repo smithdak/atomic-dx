@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-umbraco",
+  "displayName": "Umbraco 17 LTS & Bellissima (Modern)",
+  "version": "1.0.0",
+  "description": "Modern Umbraco 17 LTS (.NET 10) and Umbraco 18 STS plugin covering Bellissima Lit + TypeScript backoffice extensions, Content Delivery API, Umbraco Compose, Umbraco Commerce 17.3+/18.1+, and @umbraco-cms/mcp-hosted MCP chaining.",
+  "platform": "umbraco",
+  "generation": "modern",
+  "supportedVersions": [
+    "Umbraco 17 LTS (.NET 10)",
+    "Umbraco 18 STS",
+    "Bellissima (Lit + TypeScript)",
+    "Umbraco Compose",
+    "Umbraco Commerce 17.3+ / 18.1+"
+  ],
+  "conflictsWith": [
+    "dxc-umbraco-legacy"
+  ],
+  "roles": [
+    "architect",
+    "dev",
+    "frontend",
+    "commerce",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "umbraco-17-lts-compose",
+      "path": "skills/umbraco-17-lts-compose",
+      "description": "Umbraco 17 LTS (.NET 10) & 18 STS architecture, Content Delivery API, load balancing, UTC date handling, uSync/Deploy CI, Umbraco Compose GraphQL/Ingestion APIs, and @umbraco-cms/mcp-hosted."
+    },
+    {
+      "name": "umbraco-bellissima-commerce",
+      "path": "skills/umbraco-bellissima-commerce",
+      "description": "Bellissima backoffice extensions (umbraco-package.json, TypeScript + Lit Web Components, Management API) and Umbraco Commerce 17.3+/18.1+ store isolation, multi-currency, and Umbraco.Commerce.Testing."
+    },
+    {
+      "name": "umbraco-mcp-chaining-ops",
+      "path": "skills/umbraco-mcp-chaining-ops",
+      "description": "Building and chaining Umbraco Base MCP SDK tools with @umbraco-cms/mcp-hosted and umbraco-commerce-mcp for editorial automation, Commerce, and Forms workflows."
+    }
+  ],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "*",
+      "command": "node ./hooks/guard-modern-umbraco.mjs",
+      "timeoutMs": 5000,
+      "description": "Block legacy AngularJS angular.module('umbraco') and legacy package.manifest patterns in modern Umbraco 17+ projects."
+    }
+  ],
+  "mcpServers": {
+    "umbraco-hosted": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@umbraco-cms/mcp-hosted"
+      ],
+      "description": "Official Umbraco hosted MCP server for Management API and editorial operations."
+    },
+    "umbraco-commerce": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "umbraco-commerce-mcp"
+      ],
+      "description": "Umbraco Commerce MCP server for store, order, product, and currency automation."
+    }
+  },
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": true,
+    "broadFilesystemRead": false,
+    "secrets": [
+      "UMBRACO_CLIENT_SECRET",
+      "UMBRACO_DELIVERY_API_KEY"
+    ],
+    "humanApprovalRequired": true,
+    "readOnly": false,
+    "tags": [
+      "umbraco",
+      "modern",
+      "net10",
+      "bellissima",
+      "lit",
+      "compose",
+      "commerce",
+      "mcp"
+    ]
+  },
+  "rules": [
+    {
+      "name": "umbraco-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true
+    }
+  ],
+  "suggestedPrompts": [
+    "Design an Umbraco 17 LTS (.NET 10) architecture with Content Delivery API, UTC dates, and Umbraco Compose GraphQL.",
+    "Scaffold a Bellissima Lit + TypeScript propertyEditorUi in umbraco-package.json and validate Umbraco Commerce 17.3+ store isolation.",
+    "Chain @umbraco-cms/mcp-hosted with umbraco-commerce-mcp using the Umbraco Base MCP SDK for editorial and commerce automation."
+  ]
+}

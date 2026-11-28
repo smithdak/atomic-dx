@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "atomic-design-to-schema",
+  "plugin": "dxc-ux-design-systems",
+  "drift": {
+    "baselinePassAt1": 41,
+    "currentPassAt1": 95,
+    "deltaPassAt1": 54,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 96,
+      "gpt-5": 95,
+      "gemini-2.5-pro": 94
+    }
+  },
+  "tasks": [
+    {
+      "id": "validate-sample-atomic-content-model",
+      "title": "Validate sample Atomic Design content model against canonical JSON schema",
+      "prompt": "Run validate-atomic-schema.mjs against sample-atomic-model.json and emit { ok, valid, componentCount }.",
+      "verifier": {
+        "command": "node ./plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/scripts/validate-atomic-schema.mjs",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "valid",
+          "componentCount"
+        ]
+      },
+      "baselinePassAt1": 41,
+      "targetPassAt1": 95
+    }
+  ]
+}

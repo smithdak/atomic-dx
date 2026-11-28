@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-12-to-13-bridge",
+  "plugin": "dxc-optimizely-legacy",
+  "shouldTrigger": [
+    {
+      "prompt": "Create a step-by-step upgrade blueprint from Optimizely CMS 12 and Commerce 14 to CMS 13, Commerce Connect 15, Visual Builder, and Opti ID on net10.0.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Plan the transition from Optimizely CMS 12 net8.0 to CMS 13 net10.0 with Opti ID authentication and Visual Builder rollout.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Sequence the Commerce 14.46+ bridge and CMS 12 to CMS 13 upgrade phases.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Architect a greenfield Optimizely SaaS CMS experience with Mark AI and Feature Experimentation.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Greenfield SaaS CMS belongs to dxc-optimizely."
+    },
+    {
+      "prompt": "Upgrade Umbraco 13 LTS AngularJS App_Plugins to Umbraco 17 Bellissima Lit components.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy",
+      "reason": "Cross-platform Umbraco upgrade prompt."
+    },
+    {
+      "prompt": "Upgrade Sitecore XP 10.4 MVC to SitecoreAI Content SDK Next.js 16.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "legacy",
+      "reason": "Cross-platform Sitecore upgrade prompt."
+    }
+  ]
+}

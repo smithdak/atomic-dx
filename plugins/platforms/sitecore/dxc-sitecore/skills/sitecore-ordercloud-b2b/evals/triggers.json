@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-ordercloud-b2b",
+  "plugin": "dxc-sitecore",
+  "shouldTrigger": [
+    "Design Sitecore OrderCloud B2B Buyer Groups, Product Collections for bundles and subscriptions, and ERP/OMS webhooks.",
+    "Enforce OrderEditAfterSubmit and OrderAdmin post-checkout roles instead of Shopper in our OrderCloud middleware.",
+    "Validate OrderCloud X-oc-hash webhook verification and B2B catalog entitlements for SitecoreAI commerce."
+  ],
+  "shouldNotTrigger": [
+    "Configure Next.js App Router multisite routing in sitecore.config.ts for XM Cloud.",
+    "Plan an sc-marketer move_component_on_page layout update with content referrer checks.",
+    "Configure Umbraco Commerce 17.3 store isolation permissions and multi-currency mapping.",
+    "Audit a Sitecore XP 10.4 Solution for net48 and Sitecore.Mvc EOL compliance."
+  ]
+}

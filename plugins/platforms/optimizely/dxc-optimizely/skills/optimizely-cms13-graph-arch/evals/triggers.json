@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-cms13-graph-arch",
+  "plugin": "dxc-optimizely",
+  "shouldTrigger": [
+    {
+      "prompt": "Architect an Optimizely CMS 13 net10.0 solution with Visual Builder, Opti ID, and Optimizely Graph GraphQL queries.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Configure Optimizely SaaS CMS Content Management API (CMA) and opti-saas-cms MCP for Visual Builder elements.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Verify our Optimizely.Graph.Client setup and net10.0 .csproj configuration for CMS 13.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Stabilize a legacy Optimizely CMS 12 net8.0 site running EPiServer.Find before its November 2026 EOL.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy",
+      "reason": "Legacy CMS 12 / EPiServer.Find belongs to dxc-optimizely-legacy."
+    },
+    {
+      "prompt": "Build a SitecoreAI Content SDK Next.js 16 component for XM Cloud.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "modern",
+      "reason": "Cross-platform Sitecore prompt."
+    },
+    {
+      "prompt": "Implement a Commerce Connect 15 IPaymentProcessor using System.Text.Json and BNPL Klarna tokenization.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Should route to optimizely-commerce-15-configured."
+    }
+  ]
+}

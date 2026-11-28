@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "skill-author-eval",
+  "plugin": "atomic-core",
+  "shouldTrigger": [
+    "Author a new AAIF skill SKILL.md within SkillsBench 400-1000 token budgets and create triggers.json and tasks.json evals.",
+    "Check our skill scaffold frontmatter, BM25 description token count, and deterministic Node verifier script.",
+    "Refactor a monolithic skill into 3 modular skills with distinct Trigger F1 keywords and LF line endings."
+  ],
+  "shouldNotTrigger": [
+    "Compile plugin.canonical.json manifests into dist/claude-code and dist/cursor marketplace bundles.",
+    "Check SkillShift pass@1 drift deltas to flag stagnant skills for deprecation.",
+    "Design an Atomic Design content model schema for SitecoreAI and Optimizely CMS 13."
+  ]
+}

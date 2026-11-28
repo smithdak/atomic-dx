@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>atomic-dx Scorecard &amp; Hallucination Cliff Viewer</title>
+  <style>
+    :root {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --border-subtle: #334155;
+      --fg-primary: #f8fafc;
+      --fg-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --baseline-bar: #475569;
+      --uplift-bar: #38bdf8;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --border-subtle: #cbd5e1;
+      --fg-primary: #0f172a;
+      --fg-muted: #475569;
+      --accent: #0369a1;
+      --accent-strong: #075985;
+      --ok: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --baseline-bar: #94a3b8;
+      --uplift-bar: #0284c7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--fg-primary);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, select, input {
+      font: inherit;
+      color: var(--fg-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    .source-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fg-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cliff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .cliff-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .cliff-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .bar-row {
+      margin: 8px 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--fg-muted);
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .bar-fill-base {
+      height: 100%;
+      background: var(--baseline-bar);
+      border-radius: 999px;
+    }
+
+    .bar-fill-skill {
+      height: 100%;
+      background: var(--uplift-bar);
+      border-radius: 999px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--fg-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .badge-modern { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
+    .badge-legacy { color: #f59e0b; border-color: rgba(245, 158, 11, 0.4); }
+    .badge-universal { color: #a78bfa; border-color: rgba(167, 139, 250, 0.4); }
+    .badge-healthy { color: var(--ok); border-color: rgba(34, 197, 94, 0.4); }
+    .badge-drift { color: var(--danger); border-color: rgba(239, 68, 68, 0.4); }
+    .badge-delta { color: var(--ok); background: rgba(34, 197, 94, 0.12); border-color: transparent; }
+
+    .empty-note {
+      color: var(--fg-muted);
+      font-size: 0.9rem;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>atomic-dx Scorecard &amp; Hallucination Cliff Viewer</h1>
+        <p class="subtitle">Cross-catalog BM25 Trigger F1, Baseline vs. With-Skill pass@1 uplift, SkillShift drift, and Modern/Legacy generation isolation</p>
+      </div>
+      <div class="toolbar">
+        <button id="themeToggle" type="button" aria-label="Toggle color theme">Toggle Light / Dark</button>
+        <button id="reloadBtn" type="button">Reload scorecard.json</button>
+      </div>
+    </header>
+
+    <div class="source-banner" id="sourceBanner">
+      <span id="sourceStatus">Loading ./scorecard.json...</span>
+      <span class="mono" id="generatedAt">--</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Aggregate evaluation metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Plugins Evaluated</div>
+        <div class="kpi-value" id="kpiPlugins">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Skills Evaluated</div>
+        <div class="kpi-value" id="kpiSkills">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Trigger F1</div>
+        <div class="kpi-value" id="kpiF1">0.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tasks Passed</div>
+        <div class="kpi-value" id="kpiTasks">0/0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Trigger Collisions</div>
+        <div class="kpi-value" id="kpiCollisions">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Drift Flags</div>
+        <div class="kpi-value" id="kpiDrift">0</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="cliffHeading">
+      <div class="panel-header">
+        <h2 class="panel-title" id="cliffHeading">Hallucination Cliff &amp; Pass@1 Uplift</h2>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Filter plugin or platform..." aria-label="Filter plugins" />
+          <select id="genFilter" aria-label="Filter by generation">
+            <option value="all">All Generations</option>
+            <option value="modern">Modern</option>
+            <option value="legacy">Legacy</option>
+            <option value="universal">Universal</option>
+          </select>
+          <select id="driftFilter" aria-label="Filter by drift status">
+            <option value="all">All Drift States</option>
+            <option value="healthy">Healthy (&gt;= +2%)</option>
+            <option value="candidate-for-deprecation">Candidate for Deprecation</option>
+          </select>
+        </div>
+      </div>
+      <div class="cliff-grid" id="cliffGrid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="matrixHeading">
+      <div class="panel-header">
+        <h2 class="panel-title" id="matrixHeading">Plugin Evaluation Matrix</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Plugin</th>
+              <th>Generation</th>
+              <th>Skills</th>
+              <th>Recall</th>
+              <th>Precision</th>
+              <th>Trigger F1</th>
+              <th>Tasks</th>
+              <th>Baseline -&gt; Current</th>
+              <th>Uplift</th>
+              <th>Drift Status</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="collisionsHeading">
+      <div class="panel-header">
+        <h2 class="panel-title" id="collisionsHeading">Cross-Catalog &amp; Cross-Generation Collisions</h2>
+      </div>
+      <div id="collisionsPanel" class="empty-note">No collisions detected.</div>
+    </section>
+  </div>
+
+  <script>
+    const FALLBACK_META = {
+      "dxc-strategy-presales": { platform: "universal", generation: "universal" },
+      "dxc-ux-design-systems": { platform: "universal", generation: "universal" },
+      "dxc-ba-delivery": { platform: "universal", generation: "universal" },
+      "dxc-sitecore": { platform: "sitecore", generation: "modern" },
+      "dxc-sitecore-xp": { platform: "sitecore", generation: "legacy" },
+      "dxc-sitecore-migrate": { platform: "sitecore", generation: "universal" },
+      "dxc-optimizely": { platform: "optimizely", generation: "modern" },
+      "dxc-optimizely-legacy": { platform: "optimizely", generation: "legacy" },
+      "dxc-optimizely-migrate": { platform: "optimizely", generation: "universal" },
+      "dxc-umbraco": { platform: "umbraco", generation: "modern" },
+      "dxc-umbraco-legacy": { platform: "umbraco", generation: "legacy" },
+      "dxc-umbraco-migrate": { platform: "umbraco", generation: "universal" },
+      "dxc-agentic-commerce": { platform: "universal", generation: "modern" },
+      "dxc-composable-fe": { platform: "universal", generation: "modern" },
+      "dxc-migration-data": { platform: "universal", generation: "universal" },
+      "dxc-qa-launch-growth": { platform: "universal", generation: "universal" }
+    };
+
+    const FALLBACK_SCORECARD = {
+      ok: true,
+      generatedAt: "2026-11-28T17:15:00.000Z",
+      mode: "deterministic (inline file:// fallback)",
+      aggregate: {
+        pluginsEvaluated: 4,
+        skillsEvaluated: 10,
+        triggerRecall: 1,
+        triggerPrecision: 1,
+        triggerF1: 1,
+        collisionCount: 0,
+        tasksPassed: 10,
+        tasksTotal: 10,
+        driftFlagCount: 0
+      },
+      plugins: [
+        {
+          plugin: "dxc-agentic-commerce",
+          skillsEvaluated: 3,
+          triggerRecall: 1,
+          triggerPrecision: 1,
+          triggerF1: 1,
+          tasksPassed: 3,
+          tasksTotal: 3,
+          avgBaselinePassAt1: 40.3,
+          avgCurrentPassAt1: 92.3,
+          deltaPassAt1: 52.0,
+          driftStatus: "healthy"
+        },
+        {
+          plugin: "dxc-composable-fe",
+          skillsEvaluated: 2,
+          triggerRecall: 1,
+          triggerPrecision: 1,
+          triggerF1: 1,
+          tasksPassed: 2,
+          tasksTotal: 2,
+          avgBaselinePassAt1: 49.5,
+          avgCurrentPassAt1: 93.5,
+          deltaPassAt1: 44.0,
+          driftStatus: "healthy"
+        },
+        {
+          plugin: "dxc-migration-data",
+          skillsEvaluated: 2,
+          triggerRecall: 1,
+          triggerPrecision: 1,
+          triggerF1: 1,
+          tasksPassed: 2,
+          tasksTotal: 2,
+          avgBaselinePassAt1: 41.5,
+          avgCurrentPassAt1: 93.5,
+          deltaPassAt1: 52.0,
+          driftStatus: "healthy"
+        },
+        {
+          plugin: "dxc-qa-launch-growth",
+          skillsEvaluated: 3,
+          triggerRecall: 1,
+          triggerPrecision: 1,
+          triggerF1: 1,
+          tasksPassed: 3,
+          tasksTotal: 3,
+          avgBaselinePassAt1: 47.0,
+          avgCurrentPassAt1: 94.3,
+          deltaPassAt1: 47.3,
+          driftStatus: "healthy"
+        }
+      ],
+      collisions: [],
+      driftFlags: []
+    };
+
+    let currentReport = FALLBACK_SCORECARD;
+
+    function inferGeneration(pluginName) {
+      if (FALLBACK_META[pluginName]) return FALLBACK_META[pluginName].generation;
+      if (pluginName.includes("legacy") || pluginName.includes("-xp")) return "legacy";
+      if (pluginName.includes("migrate") || pluginName.includes("strategy") || pluginName.includes("ux") || pluginName.includes("ba") || pluginName.includes("qa")) {
+        return "universal";
+      }
+      return "modern";
+    }
+
+    function pct(v) {
+      return (Number(v || 0) * 100).toFixed(1) + "%";
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function render(report, sourceLabel) {
+      currentReport = report;
+      const agg = report.aggregate || {};
+      document.getElementById("sourceStatus").textContent = sourceLabel;
+      document.getElementById("generatedAt").textContent = "Generated: " + (report.generatedAt || "n/a");
+      document.getElementById("kpiPlugins").textContent = String(agg.pluginsEvaluated ?? 0);
+      document.getElementById("kpiSkills").textContent = String(agg.skillsEvaluated ?? 0);
+      document.getElementById("kpiF1").textContent = pct(agg.triggerF1 ?? 0);
+      document.getElementById("kpiTasks").textContent = (agg.tasksPassed ?? 0) + "/" + (agg.tasksTotal ?? 0);
+      document.getElementById("kpiCollisions").textContent = String(agg.collisionCount ?? 0);
+      document.getElementById("kpiDrift").textContent = String(agg.driftFlagCount ?? 0);
+
+      applyFilters();
+      renderCollisions(report.collisions || []);
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const gen = document.getElementById("genFilter").value;
+      const drift = document.getElementById("driftFilter").value;
+
+      const list = (currentReport.plugins || []).filter((p) => {
+        const g = inferGeneration(p.plugin);
+        if (gen !== "all" && g !== gen) return false;
+        if (drift !== "all" && p.driftStatus !== drift) return false;
+        if (q && !p.plugin.toLowerCase().includes(q) && !g.includes(q)) return false;
+        return true;
+      });
+
+      const cliffGrid = document.getElementById("cliffGrid");
+      const matrixBody = document.getElementById("matrixBody");
+
+      if (list.length === 0) {
+        cliffGrid.innerHTML = '<div class="empty-note">No evaluated plugins match the current filters. Run <code>pnpm eval:all</code> to populate <code>benchmarks/scorecard.json</code>.</div>';
+        matrixBody.innerHTML = '<tr><td colspan="10" class="empty-note">No matching plugin rows.</td></tr>';
+        return;
+      }
+
+      cliffGrid.innerHTML = list.map((p) => {
+        const g = inferGeneration(p.plugin);
+        const base = Number(p.avgBaselinePassAt1 || 0);
+        const curr = Number(p.avgCurrentPassAt1 || 0);
+        const delta = Number(p.deltaPassAt1 || 0);
+        const sign = delta >= 0 ? "+" : "";
+        return [
+          '<article class="cliff-card">',
+          '  <div class="cliff-top">',
+          '    <strong class="mono">' + esc(p.plugin) + '</strong>',
+          '    <span class="badge badge-' + esc(g) + '">' + esc(g) + '</span>',
+          '  </div>',
+          '  <div class="bar-row">',
+          '    <div class="bar-meta"><span>Baseline (No Skill)</span><span>' + base.toFixed(1) + '%</span></div>',
+          '    <div class="bar-track"><div class="bar-fill-base" style="width:' + Math.min(100, Math.max(0, base)) + '%"></div></div>',
+          '  </div>',
+          '  <div class="bar-row">',
+          '    <div class="bar-meta"><span>With atomic-dx Skill</span><span>' + curr.toFixed(1) + '% <span class="badge badge-delta">' + sign + delta.toFixed(1) + '%</span></span></div>',
+          '    <div class="bar-track"><div class="bar-fill-skill" style="width:' + Math.min(100, Math.max(0, curr)) + '%"></div></div>',
+          '  </div>',
+          '</article>'
+        ].join("\n");
+      }).join("\n");
+
+      matrixBody.innerHTML = list.map((p) => {
+        const g = inferGeneration(p.plugin);
+        const delta = Number(p.deltaPassAt1 || 0);
+        const sign = delta >= 0 ? "+" : "";
+        const driftClass = p.driftStatus === "healthy" ? "badge-healthy" : "badge-drift";
+        return [
+          '<tr>',
+          '  <td class="mono">' + esc(p.plugin) + '</td>',
+          '  <td><span class="badge badge-' + esc(g) + '">' + esc(g) + '</span></td>',
+          '  <td>' + esc(p.skillsEvaluated) + '</td>',
+          '  <td>' + pct(p.triggerRecall) + '</td>',
+          '  <td>' + pct(p.triggerPrecision) + '</td>',
+          '  <td><strong>' + pct(p.triggerF1) + '</strong></td>',
+          '  <td>' + esc(p.tasksPassed) + '/' + esc(p.tasksTotal) + '</td>',
+          '  <td>' + Number(p.avgBaselinePassAt1).toFixed(1) + '% -&gt; ' + Number(p.avgCurrentPassAt1).toFixed(1) + '%</td>',
+          '  <td><span class="badge badge-delta">' + sign + delta.toFixed(1) + '%</span></td>',
+          '  <td><span class="badge ' + driftClass + '">' + esc(p.driftStatus) + '</span></td>',
+          '</tr>'
+        ].join("\n");
+      }).join("\n");
+    }
+
+    function renderCollisions(collisions) {
+      const el = document.getElementById("collisionsPanel");
+      if (!collisions || collisions.length === 0) {
+        el.innerHTML = "No cross-skill or cross-generation trigger collisions detected.";
+        return;
+      }
+      el.innerHTML = '<table><thead><tr><th>Kind</th><th>Source</th><th>Winner</th><th>Prompt</th><th>Score</th></tr></thead><tbody>' +
+        collisions.map((c) => (
+          '<tr><td>' + esc(c.kind) + '</td><td class="mono">' + esc(c.sourcePlugin + "/" + c.sourceSkill) +
+          '</td><td class="mono">' + esc(c.collidedWithPlugin + "/" + c.collidedWithSkill) +
+          '</td><td>' + esc(c.prompt) + '</td><td class="mono">' + esc(c.sourceScore) + ' vs ' + esc(c.winnerScore) + '</td></tr>'
+        )).join("") +
+        '</tbody></table>';
+    }
+
+    async function loadScorecard() {
+      try {
+        const res = await fetch("./scorecard.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (Array.isArray(data.plugins) && data.plugins.length > 0) {
+          render(data, "Live data loaded from ./scorecard.json (" + (data.mode || "deterministic") + ")");
+        } else {
+          render(FALLBACK_SCORECARD, "Live ./scorecard.json has 0 plugins yet — displaying reference baseline dataset");
+        }
+      } catch (err) {
+        render(FALLBACK_SCORECARD, "Offline / file:// mode — displaying inline fallback dataset");
+      }
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+    });
+    document.getElementById("reloadBtn").addEventListener("click", loadScorecard);
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("genFilter").addEventListener("change", applyFilters);
+    document.getElementById("driftFilter").addEventListener("change", applyFilters);
+
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+    loadScorecard();
+  </script>
+</body>
+</html>

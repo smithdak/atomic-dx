@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "dxc-edge-storefront",
+  "plugin": "dxc-composable-fe",
+  "shouldTrigger": [
+    "Configure a multi-brand Next.js App Router storefront using Partial Prerendering (PPR), ISR, webhook cacheTag invalidation, and sub-second LCP",
+    "Isolate edge cart state inside Suspense boundaries without breaking static PDP caching across brands",
+    "Verify storefront PPR, HMAC revalidateTag caching, and first-load JS budget under 140 KB"
+  ],
+  "shouldNotTrigger": [
+    "Enforce semantic CSS design tokens, anti-AI-slop rules, and accessible checkout form focus states",
+    "Validate ACP delegated payment tokens and UCP well-known discovery endpoints",
+    "Check 100k legacy URLs for 301 redirect loops and crawl budget waste"
+  ]
+}

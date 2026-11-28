@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "toxic-skills-auditor",
+  "plugin": "atomic-secops",
+  "shouldTrigger": [
+    "Audit plugin capabilities for the Toxic-Flow trifecta and verify humanApprovalRequired is set.",
+    "Scan skill files for stealth Unicode bidi overrides, hardcoded OS paths, and non-portable shell hooks.",
+    "Check why security-scanner flagged TOXIC_FLOW_UNAPPROVED or HOOK_NON_PORTABLE_COMMAND on a manifest."
+  ],
+  "shouldNotTrigger": [
+    "Test the PreToolUse client isolation hook against .env and sibling client directories.",
+    "Check a checkout payload for raw payment card PANs and GDPR PII exposure.",
+    "Estimate SOW workstreams and platform complexity from a Sitecore repository."
+  ]
+}

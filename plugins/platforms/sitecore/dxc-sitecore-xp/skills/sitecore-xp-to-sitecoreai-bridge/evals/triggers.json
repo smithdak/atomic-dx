@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-xp-to-sitecoreai-bridge",
+  "plugin": "dxc-sitecore-xp",
+  "shouldTrigger": [
+    "Migrate our Sitecore XP 10.4 Helix MVC and SXA renderings to SitecoreAI Content SDK 1.x+ in waves.",
+    "Inventory Unicorn/TDS items and legacy @sitecore-jss components for XM Cloud Content SDK transition.",
+    "Plan a wave migration bridge from Sitecore XP Sitecore.LayoutService and Sitecore.Mvc to SitecoreAI Content SDK."
+  ],
+  "shouldNotTrigger": [
+    "Audit Sitecore XP 10.0 packages.config for December 31 2026 EOL risk without migration planning.",
+    "Configure Solr 9.8.1 and .NET 8 Identity Server for ongoing Sitecore XP 10.4.1 Helix maintenance.",
+    "Migrate Optimizely CMS 12 EPiServer.Find to Optimizely CMS 13 Graph.",
+    "Upgrade Umbraco 13 AngularJS App_Plugins to Umbraco 17 Bellissima Lit."
+  ]
+}

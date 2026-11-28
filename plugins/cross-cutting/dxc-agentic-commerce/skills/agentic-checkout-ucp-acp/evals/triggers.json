@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "agentic-checkout-ucp-acp",
+  "plugin": "dxc-agentic-commerce",
+  "shouldTrigger": [
+    {
+      "prompt": "Implement a UCP well-known discovery endpoint and ACP checkout session handler using delegated payment tokens and an MCP storefront bridge",
+      "expectedPlatform": "universal",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Validate our OpenAI Stripe ACP delegated token checkout contract against commerce-contract.schema.json with zero raw PANs",
+      "expectedPlatform": "universal",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Expose readOnlyTools and mutatingTools in an MCP storefront server with human confirmation on autonomous agent order submit",
+      "expectedPlatform": "universal",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Build a Sitecore XP 10.4 MVC controller rendering on .NET Framework 4.8",
+      "reason": "Legacy Sitecore XP task"
+    },
+    {
+      "prompt": "Audit 120k legacy URLs for 301 redirect loops and hreflang canonical parity",
+      "reason": "Belongs to seo-redirect-parity"
+    },
+    {
+      "prompt": "Check GA4 ecommerce events for Sample Ratio Mismatch and JSON-LD Product markup",
+      "reason": "Belongs to cro-analytics-geo"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "multi-runtime-compiler",
+  "plugin": "atomic-core",
+  "shouldTrigger": [
+    "Validate plugin.canonical.json and compile plugins into skills.sh, Antigravity, Claude Code, Cursor, Codex, and Gemini CLI targets.",
+    "Debug why Antigravity plugin.json or Claude Code CLAUDE_PLUGIN_ROOT hooks failed compilation in dist/.",
+    "Verify Role+Generation pack routing in packs.json and registry.json for a universal plugin."
+  ],
+  "shouldNotTrigger": [
+    "Author a new SKILL.md within 400-1000 tokens and write evals/triggers.json.",
+    "Evaluate SkillShift pass@1 uplift deltas to flag deprecation candidates.",
+    "Run PCI PAN and secret detection in the PreToolUse client isolation hook."
+  ]
+}

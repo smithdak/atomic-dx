@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "content-catalog-etl",
+  "plugin": "dxc-migration-data",
+  "drift": {
+    "baselinePassAt1": 44.0,
+    "currentPassAt1": 92.0,
+    "deltaPassAt1": 48.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 93.0,
+      "gpt-5": 92.0,
+      "gemini-2.5-pro": 91.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-etl-content-parity",
+      "title": "Verify idempotent ETL checkpoints, link rewrites, and source/target parity",
+      "prompt": "Validate the resumable ETL parity report across DAM assets, CMS pages, commerce SKUs, and B2B accounts for >=99.9% parity and zero unresolved links.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-migration-data/skills/content-catalog-etl/scripts/verify-etl-parity.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": ["ok", "checkpointIdempotent", "sourceCount", "targetCount", "parityPercent", "unresolvedLinks"]
+      },
+      "baselinePassAt1": 44.0,
+      "targetPassAt1": 92.0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://xmc.sitecorecloud.io/schemas/xmcloud.build.schema.json",
+  "renderingHosts": {
+    "nextjs": {
+      "path": "./",
+      "nodeVersion": "22.x",
+      "jssAppName": "atomic-enterprise",
+      "buildCommand": "build",
+      "runCommand": "start"
+    }
+  },
+  "postActions": {
+    "actions": {
+      "warmUpCm": {
+        "urls": ["/sitecore/api/layout/render/jss"]
+      }
+    }
+  }
+}

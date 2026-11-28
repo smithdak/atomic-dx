@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-commerce-15-configured",
+  "plugin": "dxc-optimizely",
+  "drift": {
+    "baselinePassAt1": 48,
+    "currentPassAt1": 92,
+    "deltaPassAt1": 44,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 93,
+      "gemini-2.5-pro": 92,
+      "gpt-4o": 91
+    }
+  },
+  "tasks": [
+    {
+      "id": "commerce15-pci-and-net10-check",
+      "title": "Verify Commerce Connect 15 .NET 10 and PCI compliance",
+      "prompt": "Audit benchmarks/fixtures/optimizely-cms13-graph for EPiServer.Commerce.Core 15+, net10.0 target framework, System.Text.Json serialization, and zero PCI violations.",
+      "fixture": "benchmarks/fixtures/optimizely-cms13-graph",
+      "verifier": {
+        "command": "node plugins/platforms/optimizely/dxc-optimizely/skills/optimizely-commerce-15-configured/scripts/check-commerce15-pci.mjs --fixture benchmarks/fixtures/optimizely-cms13-graph",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "commerceEdition",
+          "pciCompliant",
+          "serializationStandard"
+        ]
+      },
+      "baselinePassAt1": 48,
+      "targetPassAt1": 92
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "dxc-platform-selector",
+  "plugin": "dxc-strategy-presales",
+  "shouldTrigger": [
+    "Run a weighted DXP platform selection scorecard comparing modern SaaS DXP and commerce suites plus TCO.",
+    "Evaluate digital experience platform candidates across multi-brand governance, editorial velocity, and legacy EOL remediation.",
+    "Score shortlist DXP options for a presales architecture recommendation with licensing TCO weights."
+  ],
+  "shouldNotTrigger": [
+    "Estimate SOW workstreams and complexity tiers by scanning a codebase directory.",
+    "Synthesize raw stakeholder interview transcripts into a discovery assumption log.",
+    "Validate an Atomic Design content model JSON schema."
+  ]
+}

@@ -1,0 +1,61 @@
+name: Uplift Eval (Live Sandboxed)
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Optional plugin name filter (leave empty for all plugins)
+        required: false
+        default: ""
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  live-uplift:
+    name: Sandboxed Live Skill Uplift Evaluation
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-live-eval'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Compile targets
+        run: pnpm compile
+
+      - name: Run live uplift evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.plugin }}" ]; then
+            pnpm eval:all -- --live --plugin "${{ inputs.plugin }}"
+          else
+            pnpm eval:all -- --live
+          fi
+
+      - name: Upload live uplift report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-uplift-scorecard
+          path: benchmarks/scorecard.json
+          if-no-files-found: ignore

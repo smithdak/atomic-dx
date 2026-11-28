@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-content-sdk-arch",
+  "plugin": "dxc-sitecore",
+  "drift": {
+    "baselinePassAt1": 35,
+    "currentPassAt1": 85,
+    "deltaPassAt1": 50,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "gemini-4": 86,
+      "claude-4.5": 85,
+      "gpt-5": 84
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-sitecoreai-content-sdk-fixture",
+      "title": "Verify SitecoreAI Content SDK 1.x fixture compliance",
+      "prompt": "Run check-content-sdk.mjs against benchmarks/fixtures/sitecore-ai-content-sdk to verify @sitecore-content-sdk/nextjs, Experience Edge, xmcloud.build.json, and zero legacy JSS references.",
+      "fixture": "benchmarks/fixtures/sitecore-ai-content-sdk",
+      "verifier": {
+        "command": "node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-content-sdk-arch/scripts/check-content-sdk.mjs --fixture benchmarks/fixtures/sitecore-ai-content-sdk",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "contentSdkFound",
+          "legacyJssFound",
+          "issues"
+        ]
+      },
+      "baselinePassAt1": 35,
+      "targetPassAt1": 85
+    }
+  ]
+}

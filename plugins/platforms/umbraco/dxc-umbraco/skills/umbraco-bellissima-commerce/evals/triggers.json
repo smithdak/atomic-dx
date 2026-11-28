@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-bellissima-commerce",
+  "plugin": "dxc-umbraco",
+  "shouldTrigger": [
+    {
+      "prompt": "Build a Bellissima propertyEditorUi in umbraco-package.json using TypeScript, Lit Web Components, and Management API.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Configure Umbraco Commerce 17.3+ and 18.1+ store-isolation permissions, multi-currency exchange mapping, and Umbraco.Commerce.Testing tests.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Check our Umbraco 17 Bellissima Client Lit element extension and Commerce 17.3 package setup.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Inventory legacy AngularJS App_Plugins package.manifest property editors on Umbraco 13 LTS.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy",
+      "reason": "Legacy AngularJS App_Plugins inventory belongs to umbraco-angularjs-inventory."
+    },
+    {
+      "prompt": "Chain @umbraco-cms/mcp-hosted and umbraco-commerce-mcp using the Umbraco Base MCP SDK for editorial automation.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "MCP tool chaining belongs to umbraco-mcp-chaining-ops."
+    },
+    {
+      "prompt": "Implement a Sitecore XP 10.4 MVC controller rendering on net48.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "legacy",
+      "reason": "Sitecore XP request must not trigger Umbraco."
+    }
+  ]
+}

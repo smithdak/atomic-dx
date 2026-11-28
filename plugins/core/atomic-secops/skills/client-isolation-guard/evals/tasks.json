@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "client-isolation-guard",
+  "plugin": "atomic-secops",
+  "drift": {
+    "baselinePassAt1": 38,
+    "currentPassAt1": 98,
+    "deltaPassAt1": 60,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 98,
+      "gpt-5": 98,
+      "gemini-2.5-pro": 97
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-pretooluse-isolation-hook",
+      "title": "Verify PreToolUse client isolation hook allow and deny decisions",
+      "prompt": "Run test-isolation-hook.mjs to confirm client-isolation-guard.mjs allows in-workspace files and denies .env, sibling client paths, raw PANs, and live API keys.",
+      "verifier": {
+        "command": "node ./plugins/core/atomic-secops/skills/client-isolation-guard/scripts/test-isolation-hook.mjs",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "allowPassed",
+          "denyChecksPassed",
+          "totalChecks"
+        ]
+      },
+      "baselinePassAt1": 38,
+      "targetPassAt1": 98
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "rfp-discovery-synthesizer",
+  "plugin": "dxc-strategy-presales",
+  "shouldTrigger": [
+    "Synthesize an enterprise RFP and stakeholder discovery transcript into a structured discovery brief and assumption log.",
+    "Extract non-functional requirements, capability maps, and open discovery questions from RFP notes.",
+    "Validate our Phase-0 RFP discovery brief completeness before architecture and BA handoff."
+  ],
+  "shouldNotTrigger": [
+    "Compare DXP licensing TCO across SitecoreAI, Optimizely CMS 13, and Umbraco 17.",
+    "Estimate SOW workstreams and complexity tiers from an existing codebase directory.",
+    "Craft Gherkin acceptance criteria and user stories for a sprint backlog."
+  ]
+}

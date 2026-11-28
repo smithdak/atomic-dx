@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-ux-design-systems",
+  "displayName": "DXC UX & Atomic Design Systems",
+  "version": "1.0.0",
+  "description": "Vendor-neutral Atomic Design content modeling, Figma-to-schema translation, checkout IA teardown, and WCAG 2.2 AA inclusive design governance.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": [
+    "AAIF-1.0",
+    "2026-DXC"
+  ],
+  "conflictsWith": [],
+  "roles": [
+    "ux",
+    "frontend"
+  ],
+  "packs": [
+    "design"
+  ],
+  "skills": [
+    {
+      "name": "atomic-design-to-schema",
+      "path": "skills/atomic-design-to-schema",
+      "description": "Translate Figma design systems and Atomic Design hierarchies (atoms, molecules, organisms, templates, pages) into validated atomic-content-model.schema.json contracts."
+    },
+    {
+      "name": "ux-ia-checkout-teardown",
+      "path": "skills/ux-ia-checkout-teardown",
+      "description": "Audit multi-brand navigation information architecture, faceted PLP discovery, and guest or B2B checkout funnel friction with measurable conversion heuristics."
+    },
+    {
+      "name": "wcag-inclusive-design",
+      "path": "skills/wcag-inclusive-design",
+      "description": "Specify WCAG 2.2 Level AA accessibility requirements, keyboard focus order, ARIA live regions, contrast tokens, and inclusive error recovery across components."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": [
+      "ux",
+      "design-systems",
+      "atomic-design",
+      "wcag",
+      "checkout-ia"
+    ]
+  },
+  "suggestedPrompts": [
+    "Convert a Figma component library into a validated Atomic Design content model JSON.",
+    "Run a checkout funnel and information architecture teardown for B2B/B2C UX.",
+    "Generate WCAG 2.2 AA keyboard, contrast, and ARIA annotations for design components."
+  ]
+}

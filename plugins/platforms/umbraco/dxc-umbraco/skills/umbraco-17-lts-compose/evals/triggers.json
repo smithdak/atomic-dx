@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-17-lts-compose",
+  "plugin": "dxc-umbraco",
+  "shouldTrigger": [
+    {
+      "prompt": "Configure Umbraco 17 LTS on .NET 10 with Content Delivery API, backoffice load balancing, UTC date handling, and uSync CI.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Design an Umbraco Compose GraphQL and Ingestion API pipeline alongside Umbraco 18 STS and @umbraco-cms/mcp-hosted.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Plan Umbraco Deploy schema promotion and SchedulingPublisher subscriber topology for an Umbraco 17 LTS site.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Audit legacy Umbraco 13 LTS App_Plugins package.manifest AngularJS controllers before the December 2026 EOL.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy",
+      "reason": "Legacy Umbraco 13 AngularJS audit belongs to umbraco-angularjs-inventory."
+    },
+    {
+      "prompt": "Scaffold a SitecoreAI XM Cloud Next.js component using @sitecore-content-sdk/nextjs.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "modern",
+      "reason": "Sitecore platform request must not trigger Umbraco."
+    },
+    {
+      "prompt": "Configure Optimizely CMS 13 Graph indexed content types on .NET 10.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Optimizely platform request must not trigger Umbraco."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-composable-fe",
+  "displayName": "Composable Frontend & Edge Storefront",
+  "version": "1.0.0",
+  "description": "Multi-brand Next.js App Router storefronts with ISR/PPR, webhook cache-tag invalidation, edge cart state, sub-second LCP budgets, and anti-AI-slop semantic design token craft.",
+  "platform": "universal",
+  "generation": "modern",
+  "supportedVersions": ["Next.js-15", "Next.js-16", "React-19", "Lit-3", "Tailwind-4"],
+  "conflictsWith": [],
+  "roles": ["frontend", "ux"],
+  "packs": ["frontend", "design"],
+  "skills": [
+    {
+      "name": "dxc-edge-storefront",
+      "path": "skills/dxc-edge-storefront",
+      "description": "Architect multi-brand Next.js App Router storefronts with ISR/PPR, webhook cacheTag invalidation, edge cart state, and sub-second LCP budgets."
+    },
+    {
+      "name": "atomic-ui-craft",
+      "path": "skills/atomic-ui-craft",
+      "description": "Enforce anti-AI-slop semantic design tokens, WCAG AA accessible checkout UX, and strict JS bundle and motion budgets."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": ["nextjs", "app-router", "ppr", "isr", "design-tokens", "wcag", "lcp"]
+  },
+  "suggestedPrompts": [
+    "Design a multi-brand Next.js App Router storefront with PPR, cacheTag webhook invalidation, and sub-second LCP",
+    "Audit our storefront bundle and caching budget with check-storefront-budget.mjs",
+    "Enforce semantic design tokens, accessible checkout UX, and anti-AI-slop UI craft rules"
+  ],
+  "author": {
+    "name": "atomic-dx"
+  }
+}

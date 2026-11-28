@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-mcp-chaining-ops",
+  "plugin": "dxc-umbraco",
+  "drift": {
+    "baselinePassAt1": 50,
+    "currentPassAt1": 90,
+    "deltaPassAt1": 40,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet": 91,
+      "gpt-5": 90,
+      "gemini-2.5-pro": 89
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-umbraco-mcp-chaining-config",
+      "title": "Verify Umbraco MCP chaining server configuration and approval gates",
+      "prompt": "Validate that umbraco-hosted and umbraco-commerce MCP servers and humanApprovalRequired guardrails are configured for modern Umbraco chaining.",
+      "fixture": "benchmarks/fixtures/umbraco-17-bellissima",
+      "verifier": {
+        "command": "node plugins/platforms/umbraco/dxc-umbraco/skills/umbraco-mcp-chaining-ops/scripts/verify-mcp-chain.mjs --fixture benchmarks/fixtures/umbraco-17-bellissima",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "serversConfigured",
+          "hasHostedMcp",
+          "hasCommerceMcp",
+          "humanApprovalRequired"
+        ],
+        "timeoutMs": 15000
+      },
+      "baselinePassAt1": 50,
+      "targetPassAt1": 90
+    }
+  ]
+}

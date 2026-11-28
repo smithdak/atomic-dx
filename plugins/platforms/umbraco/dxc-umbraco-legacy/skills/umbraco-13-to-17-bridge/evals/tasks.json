@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-13-to-17-bridge",
+  "plugin": "dxc-umbraco-legacy",
+  "drift": {
+    "baselinePassAt1": 45,
+    "currentPassAt1": 91,
+    "deltaPassAt1": 46,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet": 92,
+      "gpt-5": 91,
+      "gemini-2.5-pro": 90
+    }
+  },
+  "tasks": [
+    {
+      "id": "plan-umbraco-13-to-17-cutover",
+      "title": "Generate Umbraco 13 to 17 (.NET 10 + Bellissima Lit) cutover plan",
+      "prompt": "Run plan-13-to-17-cutover.mjs against benchmarks/fixtures/umbraco-13-eol to generate the net10.0 target framework, Bellissima rewrite map, and database cutover checklist.",
+      "fixture": "benchmarks/fixtures/umbraco-13-eol",
+      "verifier": {
+        "command": "node plugins/platforms/umbraco/dxc-umbraco-legacy/skills/umbraco-13-to-17-bridge/scripts/plan-13-to-17-cutover.mjs --fixture benchmarks/fixtures/umbraco-13-eol",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "sourceFramework",
+          "targetFramework",
+          "manifestsToMigrate",
+          "cutoverChecklist"
+        ],
+        "timeoutMs": 15000
+      },
+      "baselinePassAt1": 45,
+      "targetPassAt1": 91
+    }
+  ]
+}

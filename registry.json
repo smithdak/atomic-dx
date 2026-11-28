@@ -1,0 +1,414 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-28T17:15:08.937Z",
+  "pluginCount": 15,
+  "targets": [
+    "skills-sh",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli"
+  ],
+  "plugins": [
+    {
+      "name": "atomic-core",
+      "displayName": "Atomic Core (Skill Authoring, Compiler & SkillShift)",
+      "version": "1.0.0",
+      "description": "Core skill-authoring discipline, SkillsBench token budgets, 6-target AAIF compilation, and SkillShift drift auditing for atomic-dx maintainers.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "architect",
+        "dev"
+      ],
+      "skills": [
+        "skill-author-eval",
+        "multi-runtime-compiler",
+        "skillshift-drift-audit"
+      ],
+      "source": "plugins/core/atomic-core"
+    },
+    {
+      "name": "atomic-secops",
+      "displayName": "Atomic SecOps (Client Isolation, Toxic-Flow & PCI Guardrails)",
+      "version": "1.0.0",
+      "description": "Mandatory enterprise safety floor across all 16 DXC packs: PreToolUse client-workspace isolation hook, toxic-flow capability auditing, and PCI/PII egress verification.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "skills": [
+        "client-isolation-guard",
+        "toxic-skills-auditor",
+        "pci-pii-egress-check"
+      ],
+      "source": "plugins/core/atomic-secops"
+    },
+    {
+      "name": "dxc-agentic-commerce",
+      "displayName": "Agentic Commerce (UCP / ACP / MCP)",
+      "version": "1.0.0",
+      "description": "Enterprise B2B/B2C agentic commerce protocols (Google/Shopify/Visa/Mastercard UCP, OpenAI/Stripe/Meta ACP delegated payment tokens, MCP Storefront bridges), ERP/PIM/OMS/Tax/PSP mesh contracts, and real-time SKU/tier pricing feed audits.",
+      "platform": "universal",
+      "generation": "modern",
+      "supportedVersions": [
+        "UCP-2026",
+        "ACP-2026",
+        "MCP-2025-11",
+        "OrderCloud",
+        "commercetools",
+        "Shopify-Plus"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "commerce",
+        "architect",
+        "dev"
+      ],
+      "skills": [
+        "agentic-checkout-ucp-acp",
+        "composable-commerce-mesh",
+        "catalog-pricing-feed-audit"
+      ],
+      "source": "plugins/cross-cutting/dxc-agentic-commerce"
+    },
+    {
+      "name": "dxc-ba-delivery",
+      "displayName": "DXC Business Analysis & Delivery Governance",
+      "version": "1.0.0",
+      "description": "Enterprise delivery lifecycle toolkit: INVEST user stories with Gherkin acceptance criteria, executive SteerCo RAID reporting, and UAT/cutover runbook orchestration.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "ba",
+        "qa"
+      ],
+      "skills": [
+        "dxc-story-ac-craft",
+        "exec-steerco-raid",
+        "uat-cutover-orchestrator"
+      ],
+      "source": "plugins/team/dxc-ba-delivery"
+    },
+    {
+      "name": "dxc-composable-fe",
+      "displayName": "Composable Frontend & Edge Storefront",
+      "version": "1.0.0",
+      "description": "Multi-brand Next.js App Router storefronts with ISR/PPR, webhook cache-tag invalidation, edge cart state, sub-second LCP budgets, and anti-AI-slop semantic design token craft.",
+      "platform": "universal",
+      "generation": "modern",
+      "supportedVersions": [
+        "Next.js-15",
+        "Next.js-16",
+        "React-19",
+        "Lit-3",
+        "Tailwind-4"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "frontend",
+        "ux"
+      ],
+      "skills": [
+        "dxc-edge-storefront",
+        "atomic-ui-craft"
+      ],
+      "source": "plugins/cross-cutting/dxc-composable-fe"
+    },
+    {
+      "name": "dxc-migration-data",
+      "displayName": "Cross-DXP Content ETL & SEO Redirect Parity",
+      "version": "1.0.0",
+      "description": "Idempotent, resumable cross-DXP content, SKU, B2B account, and DAM asset ETL pipelines with link rewriting, plus 100k+ URL pre/post SEO 301 redirect, hreflang, canonical, and crawl-budget parity checks.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "Sitecore-XP-to-XMCloud",
+        "Optimizely-12-to-13",
+        "Umbraco-13-to-17",
+        "Multi-DXP"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "migration",
+        "dev",
+        "qa"
+      ],
+      "skills": [
+        "content-catalog-etl",
+        "seo-redirect-parity"
+      ],
+      "source": "plugins/cross-cutting/dxc-migration-data"
+    },
+    {
+      "name": "dxc-optimizely",
+      "displayName": "DXC Optimizely Modern (CMS 13, SaaS, Graph, Commerce 15)",
+      "version": "1.0.0",
+      "description": "Modern Optimizely DXP engineering for CMS 13 (.NET 10), SaaS CMS, Visual Builder, Optimizely Graph, Opti ID, Commerce Connect 15, Configured Commerce, and Mark AI.",
+      "platform": "optimizely",
+      "generation": "modern",
+      "supportedVersions": [
+        "Optimizely CMS 13 (.NET 10)",
+        "Optimizely SaaS CMS",
+        "Optimizely Graph",
+        "Commerce Connect 15",
+        "Configured Commerce (.NET 10)",
+        "Mark AI"
+      ],
+      "conflictsWith": [
+        "dxc-optimizely-legacy"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "commerce",
+        "qa"
+      ],
+      "skills": [
+        "optimizely-cms13-graph-arch",
+        "optimizely-commerce-15-configured",
+        "optimizely-mark-experimentation-geo"
+      ],
+      "source": "plugins/platforms/optimizely/dxc-optimizely"
+    },
+    {
+      "name": "dxc-optimizely-legacy",
+      "displayName": "DXC Optimizely Legacy & Upgrade Bridge (CMS 11/12, Find -> CMS 13)",
+      "version": "1.0.0",
+      "description": "Legacy Optimizely CMS 11/12 stabilization, Commerce 14 BinaryFormatter remediation (14.46+), EPiServer.Find audit, and CMS 13 (.NET 10) + Optimizely Graph upgrade bridge.",
+      "platform": "optimizely",
+      "generation": "legacy",
+      "supportedVersions": [
+        "Optimizely CMS 11 (.NET Framework EOL Apr 2026)",
+        "Optimizely CMS 12 (.NET 8 EOL Nov 2026)",
+        "Optimizely Commerce 14 (14.46+ .NET 10 bridge)",
+        "EPiServer.Find"
+      ],
+      "conflictsWith": [
+        "dxc-optimizely"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "migration",
+        "qa"
+      ],
+      "skills": [
+        "optimizely-cms11-12-maint",
+        "optimizely-find-to-graph-migrator",
+        "optimizely-12-to-13-bridge"
+      ],
+      "source": "plugins/platforms/optimizely/dxc-optimizely-legacy"
+    },
+    {
+      "name": "dxc-qa-launch-growth",
+      "displayName": "QA Launch Gate, CRO Analytics & Eval Scorecard",
+      "version": "1.0.0",
+      "description": "Enterprise release readiness gates (E2E checkout, WCAG 2.2 AA, CWV/LCP, Black Friday load testing, PCI/GDPR/OWASP headers), GA4/CDP & SRM experimentation analytics, 2026 GEO JSON-LD graphs, and interactive regression Scorecard workflows.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "WCAG-2.2-AA",
+        "GA4",
+        "OWASP-ASVS",
+        "Schema.org-2026"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "qa",
+        "growth"
+      ],
+      "skills": [
+        "peak-launch-gate",
+        "cro-analytics-geo",
+        "launch-eval-scorecard"
+      ],
+      "source": "plugins/cross-cutting/dxc-qa-launch-growth"
+    },
+    {
+      "name": "dxc-sitecore",
+      "displayName": "SitecoreAI & XM Cloud (Modern)",
+      "version": "1.0.0",
+      "description": "Modern SitecoreAI, XM Cloud, Content SDK 1.x+ (Next.js App Router, Experience Edge), OrderCloud B2B/B2C commerce, and Developer/Marketer MCP workflows.",
+      "platform": "sitecore",
+      "generation": "modern",
+      "supportedVersions": [
+        "SitecoreAI",
+        "XM Cloud",
+        "Sitecore Content SDK 1.x",
+        "OrderCloud"
+      ],
+      "conflictsWith": [
+        "dxc-sitecore-xp"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "commerce",
+        "qa"
+      ],
+      "skills": [
+        "sitecore-content-sdk-arch",
+        "sitecore-ordercloud-b2b",
+        "sitecore-mcp-orchestrator"
+      ],
+      "source": "plugins/platforms/sitecore/dxc-sitecore"
+    },
+    {
+      "name": "dxc-sitecore-xp",
+      "displayName": "Sitecore XP 9.x–10.4.1 & SitecoreAI Bridge",
+      "version": "1.0.0",
+      "description": "Legacy Sitecore XP 9.x-10.4.1 (Helix, MVC, SXA, JSS, net48) maintenance, December 2026 EOL risk triage, and migration bridge to SitecoreAI Content SDK 1.x+.",
+      "platform": "sitecore",
+      "generation": "legacy",
+      "supportedVersions": [
+        "Sitecore XP 9.x",
+        "Sitecore XP 10.0-10.1 (EOL Dec 31 2026)",
+        "Sitecore XP 10.2-10.3",
+        "Sitecore XP 10.4.1",
+        "Sitecore JSS Legacy"
+      ],
+      "conflictsWith": [
+        "dxc-sitecore"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "migration",
+        "qa"
+      ],
+      "skills": [
+        "sitecore-xp-helix-maint",
+        "sitecore-xp-eol-triage",
+        "sitecore-xp-to-sitecoreai-bridge"
+      ],
+      "source": "plugins/platforms/sitecore/dxc-sitecore-xp"
+    },
+    {
+      "name": "dxc-strategy-presales",
+      "displayName": "DXC Strategy & Presales (RFP, Platform Selection & SOW Sizing)",
+      "version": "1.0.0",
+      "description": "Enterprise presales and digital strategy toolkit: RFP discovery synthesis, DXP/commerce platform selection matrix, and deterministic SOW footprint estimation.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "strategy",
+        "architect"
+      ],
+      "skills": [
+        "rfp-discovery-synthesizer",
+        "dxc-platform-selector",
+        "sow-sizing-estimator"
+      ],
+      "source": "plugins/team/dxc-strategy-presales"
+    },
+    {
+      "name": "dxc-umbraco",
+      "displayName": "Umbraco 17 LTS & Bellissima (Modern)",
+      "version": "1.0.0",
+      "description": "Modern Umbraco 17 LTS (.NET 10) and Umbraco 18 STS plugin covering Bellissima Lit + TypeScript backoffice extensions, Content Delivery API, Umbraco Compose, Umbraco Commerce 17.3+/18.1+, and @umbraco-cms/mcp-hosted MCP chaining.",
+      "platform": "umbraco",
+      "generation": "modern",
+      "supportedVersions": [
+        "Umbraco 17 LTS (.NET 10)",
+        "Umbraco 18 STS",
+        "Bellissima (Lit + TypeScript)",
+        "Umbraco Compose",
+        "Umbraco Commerce 17.3+ / 18.1+"
+      ],
+      "conflictsWith": [
+        "dxc-umbraco-legacy"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "commerce",
+        "qa"
+      ],
+      "skills": [
+        "umbraco-17-lts-compose",
+        "umbraco-bellissima-commerce",
+        "umbraco-mcp-chaining-ops"
+      ],
+      "source": "plugins/platforms/umbraco/dxc-umbraco"
+    },
+    {
+      "name": "dxc-umbraco-legacy",
+      "displayName": "Umbraco 8/10/13 LTS & v17 Upgrade Bridge (Legacy)",
+      "version": "1.0.0",
+      "description": "Legacy Umbraco 8, 10, and 13 LTS maintenance and upgrade bridge plugin covering .NET 8 / Umbraco 13 Dec 14 2026 EOL and XLTS triage, AngularJS App_Plugins inventory, and Umbraco 13 to Umbraco 17 LTS (.NET 10 + Bellissima Lit) migration.",
+      "platform": "umbraco",
+      "generation": "legacy",
+      "supportedVersions": [
+        "Umbraco 8 (.NET Framework EOL Feb 2025)",
+        "Umbraco 10 (EOL Jun 2025)",
+        "Umbraco 13 LTS (EOL Dec 14 2026 / XLTS)"
+      ],
+      "conflictsWith": [
+        "dxc-umbraco"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "migration",
+        "qa"
+      ],
+      "skills": [
+        "umbraco-8-10-13-eol-maint",
+        "umbraco-angularjs-inventory",
+        "umbraco-13-to-17-bridge"
+      ],
+      "source": "plugins/platforms/umbraco/dxc-umbraco-legacy"
+    },
+    {
+      "name": "dxc-ux-design-systems",
+      "displayName": "DXC UX & Atomic Design Systems",
+      "version": "1.0.0",
+      "description": "Vendor-neutral Atomic Design content modeling, Figma-to-schema translation, checkout IA teardown, and WCAG 2.2 AA inclusive design governance.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "ux",
+        "frontend"
+      ],
+      "skills": [
+        "atomic-design-to-schema",
+        "ux-ia-checkout-teardown",
+        "wcag-inclusive-design"
+      ],
+      "source": "plugins/team/dxc-ux-design-systems"
+    }
+  ]
+}

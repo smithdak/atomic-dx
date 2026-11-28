@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "seo-redirect-parity",
+  "plugin": "dxc-migration-data",
+  "shouldTrigger": [
+    "Check our 100k URL 301 redirect map CSV for redirect loops, multi-hop chains, missing 301 statuses, hreflang symmetry, and faceted crawl budget",
+    "Validate pre/post cutover canonical URLs and redirect parity across international locales",
+    "Detect circular 301 redirect loops and collapse multi-hop chains before DNS cutover"
+  ],
+  "shouldNotTrigger": [
+    "Design an idempotent resumable DAM asset and B2B account ETL pipeline",
+    "Audit semantic CSS design tokens and WCAG AA checkout contrast ratios",
+    "Run GA4 Sample Ratio Mismatch chi-square checks and JSON-LD product schema validation"
+  ]
+}

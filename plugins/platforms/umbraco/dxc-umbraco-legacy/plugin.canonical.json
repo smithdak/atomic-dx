@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-umbraco-legacy",
+  "displayName": "Umbraco 8/10/13 LTS & v17 Upgrade Bridge (Legacy)",
+  "version": "1.0.0",
+  "description": "Legacy Umbraco 8, 10, and 13 LTS maintenance and upgrade bridge plugin covering .NET 8 / Umbraco 13 Dec 14 2026 EOL and XLTS triage, AngularJS App_Plugins inventory, and Umbraco 13 to Umbraco 17 LTS (.NET 10 + Bellissima Lit) migration.",
+  "platform": "umbraco",
+  "generation": "legacy",
+  "supportedVersions": [
+    "Umbraco 8 (.NET Framework EOL Feb 2025)",
+    "Umbraco 10 (EOL Jun 2025)",
+    "Umbraco 13 LTS (EOL Dec 14 2026 / XLTS)"
+  ],
+  "conflictsWith": [
+    "dxc-umbraco"
+  ],
+  "roles": [
+    "architect",
+    "dev",
+    "migration",
+    "qa"
+  ],
+  "skills": [
+    {
+      "name": "umbraco-8-10-13-eol-maint",
+      "path": "skills/umbraco-8-10-13-eol-maint",
+      "description": "Umbraco 8/10/13 LTS legacy maintenance, .NET 8 Nov 10 2026 + Umbraco 13 Dec 14 2026 EOL double-whammy, XLTS triage, cumulative security patch verification, and AngularJS App_Plugins maintenance."
+    },
+    {
+      "name": "umbraco-angularjs-inventory",
+      "path": "skills/umbraco-angularjs-inventory",
+      "description": "Deterministic scanner inventorying App_Plugins/*/package.manifest AngularJS property editors, dashboards, and legacy C# services in preparation for Umbraco 17 LTS migration."
+    },
+    {
+      "name": "umbraco-13-to-17-bridge",
+      "path": "skills/umbraco-13-to-17-bridge",
+      "description": "End-to-end Umbraco 13 LTS to Umbraco 17 LTS (.NET 10) + Bellissima Lit migration playbook, App_Plugins rewrite mapping, and database cutover checklist."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": [
+      "umbraco",
+      "legacy",
+      "eol",
+      "xlts",
+      "angularjs",
+      "app-plugins",
+      "migration"
+    ]
+  },
+  "rules": [
+    {
+      "name": "umbraco-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true
+    }
+  ],
+  "suggestedPrompts": [
+    "Triage our Umbraco 13 LTS (.NET 8) estate against the Nov/Dec 2026 EOL double-whammy and XLTS security patch requirements.",
+    "Inventory all App_Plugins/*/package.manifest AngularJS controllers and legacy C# services before migrating to Umbraco 17.",
+    "Generate the Umbraco 13 LTS to Umbraco 17 LTS (.NET 10 + Bellissima Lit) upgrade bridge playbook and database cutover checklist."
+  ]
+}

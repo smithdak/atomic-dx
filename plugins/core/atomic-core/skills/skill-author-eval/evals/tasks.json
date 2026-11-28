@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "skill-author-eval",
+  "plugin": "atomic-core",
+  "drift": {
+    "baselinePassAt1": 52,
+    "currentPassAt1": 94,
+    "deltaPassAt1": 42,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 95,
+      "gpt-5": 94,
+      "gemini-2.5-pro": 93
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-skill-scaffold-contract",
+      "title": "Validate AAIF skill scaffold, token budgets, and eval files",
+      "prompt": "Run check-skill-scaffold.mjs against skill-author-eval to verify frontmatter, token budgets, LF endings, and eval contracts.",
+      "verifier": {
+        "command": "node ./plugins/core/atomic-core/skills/skill-author-eval/scripts/check-skill-scaffold.mjs --skill-dir ./plugins/core/atomic-core/skills/skill-author-eval",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "skillName",
+          "descriptionTokens",
+          "bodyTokens",
+          "hasTriggers",
+          "hasTasks",
+          "lfClean"
+        ]
+      },
+      "baselinePassAt1": 52,
+      "targetPassAt1": 94
+    }
+  ]
+}

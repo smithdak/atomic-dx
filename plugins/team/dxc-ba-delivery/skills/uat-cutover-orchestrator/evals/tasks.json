@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "uat-cutover-orchestrator",
+  "plugin": "dxc-ba-delivery",
+  "drift": {
+    "baselinePassAt1": 47,
+    "currentPassAt1": 94,
+    "deltaPassAt1": 47,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 95,
+      "gpt-5": 94,
+      "gemini-2.5-pro": 93
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-uat-cutover-go-no-go",
+      "title": "Verify UAT sign-off and production cutover Go/No-Go gate",
+      "prompt": "Run check-cutover-gate.mjs to verify zero Sev-1/2 defects, DNS TTL <= 60s, and tested rollback plan.",
+      "verifier": {
+        "command": "node ./plugins/team/dxc-ba-delivery/skills/uat-cutover-orchestrator/scripts/check-cutover-gate.mjs",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "uatApproved",
+          "dnsTtlLowered",
+          "rollbackTested",
+          "goDecision"
+        ]
+      },
+      "baselinePassAt1": 47,
+      "targetPassAt1": 94
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "name": "Atomic.Bellissima.Extensions",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "propertyEditorUi",
+      "alias": "Atomic.ModernHeroEditorUi",
+      "name": "Modern Hero Editor UI",
+      "element": "/App_Plugins/Atomic/modern-hero-editor.js",
+      "meta": {
+        "label": "Modern Hero",
+        "propertyEditorSchemaAlias": "Umbraco.Plain.Json"
+      }
+    }
+  ]
+}

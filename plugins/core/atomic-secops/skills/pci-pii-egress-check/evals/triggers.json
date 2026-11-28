@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "pci-pii-egress-check",
+  "plugin": "atomic-secops",
+  "shouldTrigger": [
+    "Check checkout and analytics payloads for PCI DSS raw cardholder PANs, GDPR PII minimization, and delegated payment tokens.",
+    "Verify no live Stripe or AWS secret keys or Luhn-valid payment card numbers leak in JSON fixtures.",
+    "Run PCI and PII egress hygiene verification before deploying an agentic commerce storefront."
+  ],
+  "shouldNotTrigger": [
+    "Test the PreToolUse client isolation hook for .env and sibling workspace paths.",
+    "Audit plugin capabilities for the Toxic-Flow trifecta.",
+    "Draft a client steering committee RAID executive update."
+  ]
+}

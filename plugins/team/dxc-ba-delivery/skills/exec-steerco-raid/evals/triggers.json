@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "exec-steerco-raid",
+  "plugin": "dxc-ba-delivery",
+  "shouldTrigger": [
+    "Prepare an executive SteerCo status report and RAID register with RAG ratings, owners, and due dates.",
+    "Audit our Risks, Assumptions, Issues, and Dependencies log for unowned high-severity escalations.",
+    "Synthesize sprint blockers into a Steering Committee executive summary with decisions required."
+  ],
+  "shouldNotTrigger": [
+    "Write Gherkin Given-When-Then user stories for a sprint backlog.",
+    "Generate a production cutover checklist with DNS TTL lowering and rollback triggers.",
+    "Synthesize an RFP document into a capability matrix."
+  ]
+}

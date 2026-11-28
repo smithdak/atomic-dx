@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "sitecore-xp-helix-maint",
+  "plugin": "dxc-sitecore-xp",
+  "shouldTrigger": [
+    "Fix cross-Feature Helix Foundation/Feature/Project dependency issues in our Sitecore XP 10.4.1 solution.",
+    "Configure Solr 9.8.1 and .NET 8 Identity Server for Sitecore XP 10.4.1 with Unicorn, TDS, SCS, and SPE.",
+    "Maintain legacy JSS, MVC, and SXA modules in an existing Sitecore XP 10.3 Helix solution."
+  ],
+  "shouldNotTrigger": [
+    "Audit our Sitecore XP 10.0 packages.config for December 31 2026 EOL risk.",
+    "Migrate Sitecore XP Helix MVC renderings and Unicorn items to SitecoreAI Content SDK 1.x+.",
+    "Configure @sitecore-content-sdk/nextjs 1.x App Router with Experience Edge for SitecoreAI.",
+    "Maintain Umbraco 13 LTS AngularJS App_Plugins dashboards."
+  ]
+}

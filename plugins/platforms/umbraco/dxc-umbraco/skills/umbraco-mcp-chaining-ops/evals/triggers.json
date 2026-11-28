@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-mcp-chaining-ops",
+  "plugin": "dxc-umbraco",
+  "shouldTrigger": [
+    {
+      "prompt": "Build and chain Umbraco Base MCP SDK tools connecting @umbraco-cms/mcp-hosted, umbraco-commerce-mcp, and Umbraco Forms editorial automation.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Design a multi-step MCP chaining workflow across Umbraco Management API and Umbraco Commerce MCP with human approval gates.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Create a custom Umbraco Base MCP SDK tool collection for Forms submissions and editorial publishing.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Audit Umbraco 8 and Umbraco 13 LTS EOL security patches and XLTS triage status.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy",
+      "reason": "Legacy EOL maintenance belongs to umbraco-8-10-13-eol-maint."
+    },
+    {
+      "prompt": "Build a Bellissima Lit propertyEditorUi component in umbraco-package.json.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "Bellissima UI component authoring belongs to umbraco-bellissima-commerce."
+    },
+    {
+      "prompt": "Validate an ACP delegated payment checkout payload for Shopify Plus.",
+      "expectedPlatform": "universal",
+      "expectedGeneration": "modern",
+      "reason": "Cross-cutting ACP checkout belongs to dxc-agentic-commerce."
+    }
+  ]
+}

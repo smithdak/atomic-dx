@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-13-to-17-bridge",
+  "plugin": "dxc-umbraco-legacy",
+  "shouldTrigger": [
+    {
+      "prompt": "Build an Umbraco 13 LTS to Umbraco 17 LTS (.NET 10) migration playbook and database cutover checklist rewriting App_Plugins to Bellissima Lit.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Plan the Umbraco 13 to 17 upgrade bridge converting AngularJS property editors to umbraco-package.json Lit elements with database cutover steps.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    },
+    {
+      "prompt": "Generate a bridge migration checklist to upgrade Umbraco 13.5.2 on net8.0 to Umbraco 17 LTS on net10.0.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "legacy"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Configure Umbraco Compose GraphQL Ingestion API and SchedulingPublisher load balancing for a greenfield Umbraco 17 site.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "Greenfield Umbraco 17 Compose architecture belongs to umbraco-17-lts-compose."
+    },
+    {
+      "prompt": "Upgrade Sitecore XP 10.4 MVC Helix solutions to SitecoreAI XM Cloud Content SDK.",
+      "expectedPlatform": "sitecore",
+      "expectedGeneration": "legacy",
+      "reason": "Sitecore XP migration belongs to dxc-sitecore-legacy."
+    },
+    {
+      "prompt": "Migrate Optimizely CMS 12 EPiServer.Find queries to Optimizely CMS 13 Graph.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy",
+      "reason": "Optimizely CMS 12 migration belongs to dxc-optimizely-legacy."
+    }
+  ]
+}

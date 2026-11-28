@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "multi-runtime-compiler",
+  "plugin": "atomic-core",
+  "drift": {
+    "baselinePassAt1": 48,
+    "currentPassAt1": 96,
+    "deltaPassAt1": 48,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 96,
+      "gpt-5": 96,
+      "gemini-2.5-pro": 95
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-canonical-manifest-compile-readiness",
+      "title": "Verify canonical manifest fields for 6-target compilation",
+      "prompt": "Validate plugin.canonical.json required fields, LF endings, and 6-target readiness for atomic-core.",
+      "verifier": {
+        "command": "node ./plugins/core/atomic-core/skills/multi-runtime-compiler/scripts/verify-manifest-targets.mjs --manifest ./plugins/core/atomic-core/plugin.canonical.json",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "plugin",
+          "targetsReady",
+          "skillCount",
+          "missingKeys"
+        ]
+      },
+      "baselinePassAt1": 48,
+      "targetPassAt1": 96
+    }
+  ]
+}

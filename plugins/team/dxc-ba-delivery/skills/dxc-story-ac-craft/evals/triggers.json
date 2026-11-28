@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "dxc-story-ac-craft",
+  "plugin": "dxc-ba-delivery",
+  "shouldTrigger": [
+    "Write INVEST user stories with Gherkin Given-When-Then acceptance criteria linked to an Atomic schema entity.",
+    "Check story acceptance criteria completeness, negative edge scenarios, and NFR bounds for Jira sprint readiness.",
+    "Convert content model requirements into testable Given-When-Then user stories for BA and QA."
+  ],
+  "shouldNotTrigger": [
+    "Prepare an executive SteerCo RAG status report and RAID escalation log.",
+    "Orchestrate UAT sign-off gates and production DNS cutover rollback runbooks.",
+    "Validate an Atomic Design JSON file against schemas/atomic-content-model.schema.json."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-agentic-commerce",
+  "displayName": "Agentic Commerce (UCP / ACP / MCP)",
+  "version": "1.0.0",
+  "description": "Enterprise B2B/B2C agentic commerce protocols (Google/Shopify/Visa/Mastercard UCP, OpenAI/Stripe/Meta ACP delegated payment tokens, MCP Storefront bridges), ERP/PIM/OMS/Tax/PSP mesh contracts, and real-time SKU/tier pricing feed audits.",
+  "platform": "universal",
+  "generation": "modern",
+  "supportedVersions": ["UCP-2026", "ACP-2026", "MCP-2025-11", "OrderCloud", "commercetools", "Shopify-Plus"],
+  "conflictsWith": [],
+  "roles": ["commerce", "architect", "dev"],
+  "packs": ["commerce"],
+  "skills": [
+    {
+      "name": "agentic-checkout-ucp-acp",
+      "path": "skills/agentic-checkout-ucp-acp",
+      "description": "Implement UCP discovery, ACP delegated payment token checkout with zero raw PANs, and MCP Storefront bridges."
+    },
+    {
+      "name": "composable-commerce-mesh",
+      "path": "skills/composable-commerce-mesh",
+      "description": "Design resilient ERP, PIM, OMS, Avalara Tax, and PSP integration contracts across SAP, Dynamics, NetSuite, Adyen, Stripe, and OrderCloud."
+    },
+    {
+      "name": "catalog-pricing-feed-audit",
+      "path": "skills/catalog-pricing-feed-audit",
+      "description": "Audit SKU/variant hierarchies, B2B contract price books, and real-time inventory freshness for agentic commerce feeds."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": true,
+    "externalNetworkEgress": true,
+    "broadFilesystemRead": false,
+    "secrets": ["PSP_DELEGATED_TOKEN_SIGNING_KEY"],
+    "humanApprovalRequired": true,
+    "readOnly": false,
+    "tags": ["ucp", "acp", "mcp", "commerce", "b2b", "b2c", "pci-safe"]
+  },
+  "suggestedPrompts": [
+    "Design a UCP and ACP agentic checkout bridge using delegated payment tokens and MCP storefront tools",
+    "Map an idempotent ERP, PIM, OMS, Avalara tax, and Adyen payment mesh for B2B2C commerce",
+    "Audit our SKU variant tree, B2B contract pricing tiers, and real-time inventory feed"
+  ],
+  "author": {
+    "name": "atomic-dx"
+  }
+}

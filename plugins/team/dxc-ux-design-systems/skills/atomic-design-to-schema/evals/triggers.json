@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "atomic-design-to-schema",
+  "plugin": "dxc-ux-design-systems",
+  "shouldTrigger": [
+    "Translate a Figma design system into a validated Atomic Design content model JSON matching atomic-content-model.schema.json.",
+    "Validate atoms, molecules, organisms, templates, and compositionRefs against the canonical Atomic Design schema.",
+    "Design vendor-neutral Atomic content model entity schemas, field keys, compositionRefs, and platformHints."
+  ],
+  "shouldNotTrigger": [
+    "Audit guest vs B2B checkout funnel drop-off and mega-nav information architecture.",
+    "Verify WCAG 2.2 AA contrast ratios, focus order, and ARIA live region compliance.",
+    "Write Gherkin Given-When-Then acceptance criteria for Jira sprint stories."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "composable-commerce-mesh",
+  "plugin": "dxc-agentic-commerce",
+  "shouldTrigger": [
+    "Design a composable commerce mesh integrating SAP S/4HANA ERP, Akeneo PIM, Fluent OMS, Avalara AvaTax, and Adyen PSP with outbox idempotency",
+    "Configure Dynamics 365 and NetSuite ERP order release with OrderCloud and Stripe HMAC webhook verification",
+    "Set Avalara tax timeout fallback and dead-letter queue retry policies for Shopify Plus and commercetools checkout"
+  ],
+  "shouldNotTrigger": [
+    "Generate a UCP well-known discovery manifest and ACP delegated payment token handler",
+    "Check Next.js App Router PPR streaming and cacheTag revalidation budgets",
+    "Verify Umbraco 17 Bellissima Lit web component registration in umbraco-package.json"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atomic-dx.dev/schemas/evals.schema.json",
+  "title": "atomic-dx Skill Evaluation Contracts",
+  "description": "Schema for skill evals/triggers.json and evals/tasks.json files.",
+  "oneOf": [
+    { "$ref": "#/$defs/triggersFile" },
+    { "$ref": "#/$defs/tasksFile" }
+  ],
+  "$defs": {
+    "triggerPrompt": {
+      "oneOf": [
+        { "type": "string", "minLength": 5 },
+        {
+          "type": "object",
+          "required": ["prompt"],
+          "properties": {
+            "prompt": { "type": "string", "minLength": 5 },
+            "expectedPlatform": { "type": "string" },
+            "expectedGeneration": { "type": "string" },
+            "reason": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "triggersFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "plugin", "shouldTrigger", "shouldNotTrigger"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "skill": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "plugin": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "shouldTrigger": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/triggerPrompt" }
+        },
+        "shouldNotTrigger": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/triggerPrompt" }
+        }
+      }
+    },
+    "tasksFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "plugin", "tasks"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "skill": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "plugin": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "drift": {
+          "type": "object",
+          "properties": {
+            "baselinePassAt1": { "type": "number", "minimum": 0, "maximum": 100 },
+            "currentPassAt1": { "type": "number", "minimum": 0, "maximum": 100 },
+            "deltaPassAt1": { "type": "number", "minimum": -100, "maximum": 100 },
+            "lastEvaluated": { "type": "string" },
+            "modelMatrix": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "prompt", "verifier", "baselinePassAt1", "targetPassAt1"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "title": { "type": "string", "minLength": 3 },
+              "prompt": { "type": "string", "minLength": 10 },
+              "fixture": { "type": "string" },
+              "verifier": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["command"],
+                "properties": {
+                  "command": { "type": "string", "minLength": 3 },
+                  "expectedExitCode": { "type": "integer", "minimum": 0 },
+                  "expectedJsonFields": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 120000 }
+                }
+              },
+              "baselinePassAt1": { "type": "number", "minimum": 0, "maximum": 100 },
+              "targetPassAt1": { "type": "number", "minimum": 0, "maximum": 100 },
+              "liveCheck": {
+                "type": "object",
+                "properties": {
+                  "enabled": { "type": "boolean" },
+                  "rubric": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

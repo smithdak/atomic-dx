@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-qa-launch-growth",
+  "displayName": "QA Launch Gate, CRO Analytics & Eval Scorecard",
+  "version": "1.0.0",
+  "description": "Enterprise release readiness gates (E2E checkout, WCAG 2.2 AA, CWV/LCP, Black Friday load testing, PCI/GDPR/OWASP headers), GA4/CDP & SRM experimentation analytics, 2026 GEO JSON-LD graphs, and interactive regression Scorecard workflows.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": ["WCAG-2.2-AA", "GA4", "OWASP-ASVS", "Schema.org-2026"],
+  "conflictsWith": [],
+  "roles": ["qa", "growth"],
+  "packs": ["launch-growth", "delivery"],
+  "skills": [
+    {
+      "name": "peak-launch-gate",
+      "path": "skills/peak-launch-gate",
+      "description": "Execute pre-launch production gates for E2E checkout flows, WCAG 2.2 AA accessibility, CWV/LCP, Black Friday peak load readiness, and PCI/GDPR/OWASP security headers."
+    },
+    {
+      "name": "cro-analytics-geo",
+      "path": "skills/cro-analytics-geo",
+      "description": "Validate GA4 and CDP ecommerce event contracts, experimentation Sample Ratio Mismatch (SRM) chi-square checks, and 2026 GEO JSON-LD Product and Organization graphs."
+    },
+    {
+      "name": "launch-eval-scorecard",
+      "path": "skills/launch-eval-scorecard",
+      "description": "Run regression eval capture, SkillShift drift tracking, and interactive Scorecard reporting linked to benchmarks/scorecard.html."
+    }
+  ],
+  "hooks": [],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": true,
+    "tags": ["qa", "launch-gate", "wcag", "cwv", "owasp", "ga4", "geo", "scorecard"]
+  },
+  "suggestedPrompts": [
+    "Run a peak Black Friday launch gate checking E2E checkout, WCAG 2.2 AA, LCP, and OWASP security headers",
+    "Verify GA4 ecommerce tracking, A/B test Sample Ratio Mismatch (SRM), and 2026 GEO JSON-LD graphs",
+    "Capture regression eval metrics and update the benchmarks/scorecard.html release view"
+  ],
+  "author": {
+    "name": "atomic-dx"
+  }
+}

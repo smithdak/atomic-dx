@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-12-to-13-bridge",
+  "plugin": "dxc-optimizely-legacy",
+  "drift": {
+    "baselinePassAt1": 40,
+    "currentPassAt1": 92,
+    "deltaPassAt1": 52,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 93,
+      "gemini-2.5-pro": 92,
+      "gpt-4o": 91
+    }
+  },
+  "tasks": [
+    {
+      "id": "cms12-to-13-upgrade-blueprint",
+      "title": "Generate CMS 12 / Commerce 14 to CMS 13 net10.0 upgrade blueprint",
+      "prompt": "Inspect benchmarks/fixtures/optimizely-cms12-find and emit a phased CMS 12 / Commerce 14 to CMS 13 / Commerce Connect 15 (.NET 10) + Visual Builder + Opti ID upgrade blueprint.",
+      "fixture": "benchmarks/fixtures/optimizely-cms12-find",
+      "verifier": {
+        "command": "node plugins/platforms/optimizely/dxc-optimizely-legacy/skills/optimizely-12-to-13-bridge/scripts/plan-12-to-13-upgrade.mjs --fixture benchmarks/fixtures/optimizely-cms12-find",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "sourceFramework",
+          "targetFramework",
+          "upgradePhases"
+        ]
+      },
+      "baselinePassAt1": 40,
+      "targetPassAt1": 92
+    }
+  ]
+}

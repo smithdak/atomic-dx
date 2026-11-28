@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "umbraco-8-10-13-eol-maint",
+  "plugin": "dxc-umbraco-legacy",
+  "drift": {
+    "baselinePassAt1": 52,
+    "currentPassAt1": 91,
+    "deltaPassAt1": 39,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet": 92,
+      "gpt-5": 91,
+      "gemini-2.5-pro": 90
+    }
+  },
+  "tasks": [
+    {
+      "id": "triage-umbraco-13-eol-fixture",
+      "title": "Verify Umbraco 13 LTS and .NET 8 EOL double-whammy triage",
+      "prompt": "Run check-umbraco-eol.mjs against benchmarks/fixtures/umbraco-13-eol to verify net8.0 TFM, Umbraco 13.5.2 version, and EOL risk classification.",
+      "fixture": "benchmarks/fixtures/umbraco-13-eol",
+      "verifier": {
+        "command": "node plugins/platforms/umbraco/dxc-umbraco-legacy/skills/umbraco-8-10-13-eol-maint/scripts/check-umbraco-eol.mjs --fixture benchmarks/fixtures/umbraco-13-eol",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "platform",
+          "generation",
+          "targetFramework",
+          "umbracoVersion",
+          "eolRisk"
+        ],
+        "timeoutMs": 15000
+      },
+      "baselinePassAt1": 52,
+      "targetPassAt1": 91
+    }
+  ]
+}

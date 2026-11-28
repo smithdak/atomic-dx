@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "skillshift-drift-audit",
+  "plugin": "atomic-core",
+  "shouldTrigger": [
+    "Audit SkillShift pass@1 drift deltas across models to flag skills with deltaPassAt1 under 2pp for deprecation.",
+    "Inspect Trigger F1 collision telemetry and modelMatrix regression thresholds in evals/tasks.json.",
+    "Determine whether a skill still provides meaningful uplift over unaided frontier models."
+  ],
+  "shouldNotTrigger": [
+    "Author a new SKILL.md frontmatter and check token budget limits.",
+    "Compile plugin.canonical.json into Antigravity and Claude Code packages.",
+    "Validate an Atomic Design JSON content model schema."
+  ]
+}

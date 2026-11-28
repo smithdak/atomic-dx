@@ -1,0 +1,54 @@
+name: SkillShift Drift Matrix
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift-matrix:
+    name: Cross-Model SkillShift Drift Check (${{ matrix.model }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model:
+          - claude-sonnet-4
+          - gpt-4.1
+          - gemini-2.5-pro
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Run SkillShift drift evaluation
+        env:
+          SKILLSHIFT_TARGET_MODEL: ${{ matrix.model }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: pnpm eval:all
+
+      - name: Upload model drift scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-scorecard-${{ matrix.model }}
+          path: benchmarks/scorecard.json
+          if-no-files-found: ignore

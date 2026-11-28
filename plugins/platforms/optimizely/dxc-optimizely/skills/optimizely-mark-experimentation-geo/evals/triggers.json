@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../schemas/evals.schema.json",
+  "skill": "optimizely-mark-experimentation-geo",
+  "plugin": "dxc-optimizely",
+  "shouldTrigger": [
+    {
+      "prompt": "Orchestrate Optimizely Mark AI (formerly Opal) agents with Feature Experimentation flags and 2026 GEO JSON-LD optimization.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Configure Optimizely Feature Experimentation typed variation flags with opti-experimentation MCP and GEO structured metadata.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    },
+    {
+      "prompt": "Design a 2026 GEO citation strategy and Mark AI editorial workflow for Optimizely SaaS CMS.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern"
+    }
+  ],
+  "shouldNotTrigger": [
+    {
+      "prompt": "Audit EPiServer.Find facets in legacy Optimizely CMS 12 for migration to Optimizely Graph.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "legacy",
+      "reason": "Legacy Find migration belongs to dxc-optimizely-legacy."
+    },
+    {
+      "prompt": "Implement an Umbraco 17 Bellissima Lit backoffice property editor.",
+      "expectedPlatform": "umbraco",
+      "expectedGeneration": "modern",
+      "reason": "Cross-platform Umbraco prompt."
+    },
+    {
+      "prompt": "Build a Commerce Connect 15 IPaymentProcessor and Klarna BNPL integration on net10.0.",
+      "expectedPlatform": "optimizely",
+      "expectedGeneration": "modern",
+      "reason": "Should route to optimizely-commerce-15-configured."
+    }
+  ]
+}

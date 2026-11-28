@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "client-isolation-guard",
+  "plugin": "atomic-secops",
+  "shouldTrigger": [
+    "Test the PreToolUse client-isolation-guard hook blocking .env, .ssh, id_rsa, and cross-client sibling workspace paths.",
+    "Configure multi-tenant workspace isolation boundaries so agents cannot traverse outside workspacePaths.",
+    "Verify why a tool call targeting AWS credentials or an external client directory was denied by the isolation hook."
+  ],
+  "shouldNotTrigger": [
+    "Audit a plugin manifest capabilities object for the Toxic-Flow trifecta.",
+    "Validate an Atomic Design JSON content model schema for SitecoreAI.",
+    "Run SOW workstream sizing against a SitecoreAI fixture repository."
+  ]
+}

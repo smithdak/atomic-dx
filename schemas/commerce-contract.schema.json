@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atomic-dx.dev/schemas/commerce-contract.schema.json",
+  "title": "atomic-dx Canonical Agentic Commerce Contract",
+  "description": "Canonical B2B/B2C + UCP/ACP/MCP agentic commerce contract schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "serviceName", "commerceMode", "protocols", "catalog", "checkout", "agenticGuardrails"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "serviceName": { "type": "string", "minLength": 2 },
+    "commerceMode": {
+      "type": "string",
+      "enum": ["b2c", "b2b", "b2b2c"]
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "sitecore-ordercloud",
+        "optimizely-configured-commerce",
+        "optimizely-customized-commerce",
+        "umbraco-commerce",
+        "composable-custom"
+      ]
+    },
+    "protocols": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ucp", "acp", "mcp"],
+      "properties": {
+        "ucp": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "version": { "type": "string" },
+            "wellKnownPath": { "type": "string" },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["discovery", "catalog", "cart", "checkout", "order-status", "returns", "b2b-quotes"]
+              }
+            }
+          }
+        },
+        "acp": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "version": { "type": "string" },
+            "checkoutSessionEndpoint": { "type": "string" },
+            "delegatedPaymentProvider": { "type": "string" }
+          }
+        },
+        "mcp": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "serverName": { "type": "string" },
+            "readOnlyTools": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "mutatingTools": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "required": ["currencies", "locales", "identifierType"],
+      "properties": {
+        "currencies": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Z]{3}$" }
+        },
+        "locales": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "identifierType": {
+          "type": "string",
+          "enum": ["sku", "gtin", "mpn", "composite"]
+        },
+        "priceBooks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "realTimeInventory": { "type": "boolean" }
+      }
+    },
+    "b2b": {
+      "type": "object",
+      "properties": {
+        "accountHierarchy": { "type": "boolean" },
+        "contractPricing": { "type": "boolean" },
+        "purchaseOrdersEnabled": { "type": "boolean" },
+        "approvalWorkflowRequired": { "type": "boolean" },
+        "quoteToOrderEnabled": { "type": "boolean" },
+        "buyerRoles": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "checkout": {
+      "type": "object",
+      "required": ["idempotencyKeyRequired", "guestCheckoutAllowed", "paymentTokenization"],
+      "properties": {
+        "idempotencyKeyRequired": { "type": "boolean" },
+        "guestCheckoutAllowed": { "type": "boolean" },
+        "paymentTokenization": {
+          "type": "string",
+          "enum": ["delegated-token", "psp-hosted", "b2b-po-invoice"]
+        },
+        "taxCalculationMode": {
+          "type": "string",
+          "enum": ["external-tax-engine", "built-in", "tax-exempt-b2b"]
+        },
+        "shippingRateMode": {
+          "type": "string",
+          "enum": ["carrier-realtime", "table-rate", "freight-quote"]
+        }
+      }
+    },
+    "agenticGuardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requireHumanConfirmationForSubmit",
+        "maxAutonomousOrderAmount",
+        "piiRedactionFields",
+        "auditLogRequired"
+      ],
+      "properties": {
+        "requireHumanConfirmationForSubmit": { "type": "boolean" },
+        "maxAutonomousOrderAmount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "piiRedactionFields": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "auditLogRequired": { "type": "boolean" },
+        "rateLimitPerMinute": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

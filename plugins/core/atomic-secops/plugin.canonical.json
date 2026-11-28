@@ -1,0 +1,85 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "atomic-secops",
+  "displayName": "Atomic SecOps (Client Isolation, Toxic-Flow & PCI Guardrails)",
+  "version": "1.0.0",
+  "description": "Mandatory enterprise safety floor across all 16 DXC packs: PreToolUse client-workspace isolation hook, toxic-flow capability auditing, and PCI/PII egress verification.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": [
+    "AAIF-1.0",
+    "2026-DXC"
+  ],
+  "conflictsWith": [],
+  "roles": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "packs": [
+    "strategy",
+    "design",
+    "delivery",
+    "sitecore",
+    "sitecore-xp",
+    "sitecore-migrate",
+    "optimizely",
+    "optimizely-legacy",
+    "optimizely-migrate",
+    "umbraco",
+    "umbraco-legacy",
+    "umbraco-migrate",
+    "commerce",
+    "frontend",
+    "migration",
+    "launch-growth"
+  ],
+  "skills": [
+    {
+      "name": "client-isolation-guard",
+      "path": "skills/client-isolation-guard",
+      "description": "Enforce multi-tenant client workspace boundaries via PreToolUse hook blocking .env, .ssh, id_rsa, AWS credential files, cross-client sibling paths, and raw payment card numbers."
+    },
+    {
+      "name": "toxic-skills-auditor",
+      "path": "skills/toxic-skills-auditor",
+      "description": "Audit plugins and skills for the Toxic-Flow trifecta, instruction-override injection vectors, stealth Unicode, hardcoded user paths, and non-portable shell hooks."
+    },
+    {
+      "name": "pci-pii-egress-check",
+      "path": "skills/pci-pii-egress-check",
+      "description": "Verify PCI DSS and GDPR/PII compliance across agent payloads, ensuring delegated payment tokens replace raw card numbers and zero live credentials cross boundaries."
+    }
+  ],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "*",
+      "command": "node ./hooks/client-isolation-guard.mjs",
+      "timeoutMs": 5000,
+      "description": "Blocks access to secrets, cross-client sibling workspaces, raw PANs, and live API keys before any tool call executes."
+    }
+  ],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": true,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": true,
+    "readOnly": true,
+    "tags": [
+      "secops",
+      "isolation",
+      "pci",
+      "pii",
+      "toxic-flow",
+      "guardrails"
+    ]
+  },
+  "suggestedPrompts": [
+    "Test the PreToolUse client-isolation-guard hook against secret and sibling workspace paths.",
+    "Audit a plugin manifest for Toxic-Flow capability combinations and stealth Unicode.",
+    "Verify checkout and telemetry payloads for PCI PANs, PII leakage, and live tokens."
+  ]
+}
