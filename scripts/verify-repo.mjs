@@ -817,6 +817,117 @@ async function checkPlaybooksAndDelegationCli() {
   }
 }
 
+const DOC_REQUIRED_FILES = [
+  "README.md",
+  "CONTRIBUTING.md",
+  "AGENTS.md",
+  "docs/quickstart.md",
+  "docs/executive-overview.md",
+  "docs/architecture.md",
+  "docs/catalog.md",
+  "docs/security-and-evals.md",
+  "docs/gtm-positioning.md",
+  "traces/fortune500-replatform-trace.md"
+];
+
+const STALE_PERSONA_AGENT_NAMES = [
+  "agency-engagement-director",
+  "secops-reviewer",
+  "launch-readiness-auditor",
+  "sitecore-arch-reviewer",
+  "optimizely-arch-reviewer",
+  "umbraco-arch-reviewer",
+  "strategy-presales-partner",
+  "ux-design-director",
+  "delivery-ba-lead",
+  "migration-factory-lead",
+  "commerce-erp-architect",
+  "composable-fe-lead",
+  "cloud-data-ai-architect",
+  "managed-ops-sre-lead"
+];
+
+function stripMarkdownCode(markdown) {
+  const lines = markdown.split("\n");
+  const kept = [];
+  let inFence = false;
+  let fenceChar = "";
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    const trimmed = line.trimStart();
+    if (!inFence) {
+      const openMatch = trimmed.match(/^(`{3,}|~{3,})/);
+      if (openMatch) {
+        inFence = true;
+        fenceChar = openMatch[1][0];
+        fenceLen = openMatch[1].length;
+        continue;
+      }
+      kept.push(line.replace(/`[^`\n]+`/g, ""));
+    } else {
+      const closeRe = new RegExp(`^\\${fenceChar}{${fenceLen},}\\s*$`);
+      if (closeRe.test(trimmed)) {
+        inFence = false;
+        fenceChar = "";
+        fenceLen = 0;
+      }
+    }
+  }
+  return kept.join("\n");
+}
+
+async function checkDocsCohesionAndLinks() {
+  const linkRe = /\[[^\]]*\]\(([^)]+)\)/g;
+
+  for (const relPath of DOC_REQUIRED_FILES) {
+    const absPath = path.join(rootDir, relPath);
+    assert(await exists(absPath), `Missing required documentation file: ${relPath}`);
+
+    const raw = await readFile(absPath, "utf8");
+    assert(!raw.includes("\r\n"), `Documentation file uses CRLF instead of LF: ${relPath}`);
+
+    for (const staleName of STALE_PERSONA_AGENT_NAMES) {
+      const staleRe = new RegExp(`(?<![a-z0-9-])${staleName}(?![a-z0-9-])`);
+      assert(!staleRe.test(raw), `Stale persona agent name '${staleName}' found in ${relPath}`);
+    }
+
+    if (relPath === "README.md") {
+      assert(raw.includes("<!-- SCORECARD:START -->"), "README.md missing <!-- SCORECARD:START -->");
+      assert(raw.includes("<!-- SCORECARD:END -->"), "README.md missing <!-- SCORECARD:END -->");
+    }
+
+    const stripped = stripMarkdownCode(raw);
+    const docDir = path.dirname(absPath);
+    for (const match of stripped.matchAll(linkRe)) {
+      let target = match[1].trim();
+      if (!target) continue;
+      if (target.startsWith("<") && target.endsWith(">")) {
+        target = target.slice(1, -1).trim();
+      } else {
+        target = target.split(/\s+/)[0];
+      }
+      if (
+        !target ||
+        target.startsWith("#") ||
+        /^https?:\/\//i.test(target) ||
+        /^mailto:/i.test(target)
+      ) {
+        continue;
+      }
+
+      const cleanTarget = target.split("#")[0].split("?")[0].trim();
+      if (!cleanTarget) continue;
+
+      const resolved = path.resolve(docDir, cleanTarget);
+      assert(
+        await exists(resolved),
+        `Broken relative Markdown link in ${relPath}: '${match[1]}' -> '${path.relative(rootDir, resolved).replace(/\\/g, "/")}' does not exist`
+      );
+    }
+  }
+}
+
 async function main() {
   const checks = [
     ["1. Zero stale sitecore-xp / dxc-sitecore-xp references", checkNoStaleSitecoreXp],
@@ -831,7 +942,8 @@ async function main() {
     ["10. PreToolUse hooks --explain JSON & zero stale Opal AI mentions", checkExplainHooksAndNoOpalAi],
     ["11. Zero extra persona .md files under plugins/**/agents/ and registry.json", checkExactFourFrontierAgents],
     ["12. MCP server stdio JSON-RPC 2.0 (6 tools, 4 resources, 4-agent team)", checkMcpServerStdio],
-    ["13. Playbooks (5/5) 1+3 schema + atomic-dx delegate & team CLI", checkPlaybooksAndDelegationCli]
+    ["13. Playbooks (5/5) 1+3 schema + atomic-dx delegate & team CLI", checkPlaybooksAndDelegationCli],
+    ["14. Documentation cohesion, link integrity & zero stale references", checkDocsCohesionAndLinks]
   ];
 
   for (const [label, fn] of checks) {

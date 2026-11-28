@@ -1,6 +1,18 @@
 # AGENTS.md — `atomic-dx` Universal Contributor & Agent Contract
 
-This repository (`atomic-dx`) builds an enterprise Agentic DX & DXP plugin suite covering Strategy -> UX -> BA -> Development -> QA across **Sitecore**, **Optimizely**, **Umbraco** (both modern and legacy/upgrade bridges), **Atomic Design**, and **Agentic Commerce (UCP/ACP/MCP)**.
+This repository (`atomic-dx`) builds an enterprise Agentic DX & DXP plugin suite covering Strategy -> UX -> BA -> Development -> QA -> Managed Ops across **Sitecore** (Modern Content SDK + Legacy XP/MVC), **Optimizely** (Modern CMS 13/Graph + Legacy CMS 11/12/Find/Commerce 14), **Umbraco** (Modern 17 Bellissima + Legacy 8/10/13 LTS), **Azure / Databricks / Coveo AI**, **Agentic Commerce (UCP/ACP/MCP)**, **24x7 Managed Ops**, and **Cross-DXP Atomic Codegen**.
+
+## Progressive Documentation Map
+
+Do not scan the entire repository for context—read only the target document needed for your task:
+
+- [README.md](./README.md) — Landing overview, 1 + 3 architectural thesis, quick install, and live eval scorecard.
+- [docs/quickstart.md](./docs/quickstart.md) — CLI (`detect`, `init-client`, `generate`, `delegate`, `team`), MCP stdio server, and IDE setup.
+- [docs/architecture.md](./docs/architecture.md) — Canonical compiler, 6 target runtimes, 1 + 3 isolation boundaries, and PreToolUse guardrails.
+- [docs/catalog.md](./docs/catalog.md) — Full catalog of 17 plugins, 49 progressive skills, and 19 installation packs.
+- [docs/security-and-evals.md](./docs/security-and-evals.md) — ToxicSkills/DDIPE scanner, client isolation, BM25 trigger F1, and SkillShift drift gates.
+- [traces/fortune500-replatform-trace.md](./traces/fortune500-replatform-trace.md) — End-to-end multi-stage Fortune 500 Sitecore XP -> SitecoreAI execution trace.
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Authoring workflow, eval schemas, link hygiene, and verification commands.
 
 ## Core Engineering & SkillsBench Rules
 
