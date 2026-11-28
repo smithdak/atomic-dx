@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "enterprise-data-ai-context",
+  "plugin": "dxc-cloud-data-ai",
+  "shouldTrigger": [
+    "Design a Databricks Unity Catalog and Microsoft Fabric medallion CDP pipeline with PII masking before RAG embedding",
+    "Verify Enterprise AI Context Architecture MCP grounding tenant ACL pre-filters and citation governance",
+    "Audit our Document-to-ERP OCR/NER invoice automation confidence thresholds and human review queue"
+  ],
+  "shouldNotTrigger": [
+    "Audit Azure Front Door WAF, Private Link origin isolation, and AKS autoscaling for 5,000 orders/hour",
+    "Configure Coveo Automatic Relevance Tuning query pipelines and Atomic SDK commerce facets",
+    "Generate a quarterly business review QBR ROI scorecard and CWV executive readout"
+  ]
+}

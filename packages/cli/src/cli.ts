@@ -2,7 +2,17 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { generateFromAtomicModel, type GenerateTargetOption } from "@atomic-dx/atomic-codegen";
-import { compileAll, discoverPlugins, PACK_TEMPLATES, resolvePacks, type PackDefinition } from "@atomic-dx/compiler";
+import {
+  compileAll,
+  discoverPlugins,
+  listTeam,
+  PACK_TEMPLATES,
+  planDelegation,
+  resolvePacks,
+  type Generation,
+  type PackDefinition,
+  type Platform
+} from "@atomic-dx/compiler";
 import { runAudit } from "@atomic-dx/security-scanner";
 import { runEvals } from "@atomic-dx/eval-harness";
 import { detectProject } from "./detect.js";
@@ -18,6 +28,8 @@ const INSTALL_TARGETS = [
 
 const CODEGEN_TARGETS = ["all", "sitecore", "optimizely", "umbraco", "gherkin"] as const;
 const CLIENT_RUNTIMES = ["all", "antigravity", "claude-code", "cursor", "codex", "gemini-cli"] as const;
+const DELEGATE_PLATFORMS = ["sitecore", "optimizely", "umbraco", "universal"] as const;
+const DELEGATE_GENERATIONS = ["modern", "legacy", "universal"] as const;
 const CLIENT_SLUG_RE = /^[a-z0-9-]+$/;
 
 type InstallTarget = (typeof INSTALL_TARGETS)[number];
@@ -77,7 +89,11 @@ Usage:
                                      Generate Sitecore, Optimizely, Umbraco, and Gherkin artifacts from canonical model
   atomic-dx init-client <client-slug> --pack <pack-id> [--dir <target-dir>] [--runtime all|antigravity|claude-code|cursor|codex|gemini-cli] [--json]
                                      Scaffold client-isolated workspace (.atomic-dx.json, .agents/plugins.json, AGENTS.md)
-  atomic-dx packs [--json]           List all 16 Role+Generation packs
+  atomic-dx delegate <playbook-or-objective> [--client <slug>] [--platform sitecore|optimizely|umbraco] [--generation modern|legacy] [--json]
+                                     Plan multi-specialist agency delegation across playbooks, packs, and approval gates
+  atomic-dx team [--role <role>] [--platform <platform>] [--json]
+                                     List the 17-specialist Virtual Agency Org Chart with roles, packs, and capabilities
+  atomic-dx packs [--json]           List all 19 Role+Generation packs
   atomic-dx install-cmd --pack <pack-id> [--target all|antigravity|claude-code|cursor|codex|gemini-cli|skills-sh] [--json]
                                      Print ready-to-copy install commands for a Role+Generation pack
   atomic-dx doctor [--json]          Run compile, security audit, and eval harness executive summary
@@ -582,6 +598,115 @@ async function main(): Promise<void> {
     );
     if (!report.ok) {
       process.exitCode = 1;
+    }
+    return;
+  }
+
+  if (command === "delegate") {
+    const positional = getPositionalArgs(args, new Set(["--client", "--platform", "--generation", "--playbook"]));
+    const clientSlug = getArgValue(args, "--client");
+    const platformArg = getArgValue(args, "--platform");
+    const generationArg = getArgValue(args, "--generation");
+    const playbookId = getArgValue(args, "--playbook");
+    const asJson = args.includes("--json");
+    const objective = positional.join(" ").trim() || playbookId;
+
+    if (!objective) {
+      console.error("Missing <playbook-or-objective> or --playbook <id>. Example: atomic-dx delegate rfp-to-proposal");
+      process.exitCode = 1;
+      return;
+    }
+
+    if (clientSlug && !CLIENT_SLUG_RE.test(clientSlug)) {
+      console.error("Invalid --client slug. Expected lowercase kebab-case matching ^[a-z0-9-]+$.");
+      process.exitCode = 1;
+      return;
+    }
+
+    if (platformArg && !(DELEGATE_PLATFORMS as readonly string[]).includes(platformArg)) {
+      console.error(`Invalid --platform '${platformArg}'. Expected one of: ${DELEGATE_PLATFORMS.join(", ")}`);
+      process.exitCode = 1;
+      return;
+    }
+
+    if (generationArg && !(DELEGATE_GENERATIONS as readonly string[]).includes(generationArg)) {
+      console.error(`Invalid --generation '${generationArg}'. Expected one of: ${DELEGATE_GENERATIONS.join(", ")}`);
+      process.exitCode = 1;
+      return;
+    }
+
+    const plan = await planDelegation({
+      rootDir,
+      objective,
+      ...(playbookId ? { playbookId } : {}),
+      ...(clientSlug ? { clientSlug } : {}),
+      ...(platformArg ? { platform: platformArg as Platform } : {}),
+      ...(generationArg ? { generation: generationArg as Generation } : {})
+    });
+
+    if (asJson) {
+      console.log(JSON.stringify(plan, null, 2));
+      return;
+    }
+
+    console.log(`Playbook:    ${plan.playbookId} — ${plan.playbookTitle}`);
+    console.log(`Match:       ${plan.matchReason}`);
+    if (plan.clientSlug) {
+      console.log(`Client:      ${plan.clientSlug}`);
+    }
+    console.log(`Target:      ${plan.platform} / ${plan.generation}`);
+    console.log(`Packs:       ${plan.recommendedPacks.join(", ")}`);
+    if (plan.excludedConflictingPlugins.length > 0) {
+      console.log(`Excluded:    ${plan.excludedConflictingPlugins.join(", ")}`);
+    }
+    console.log(`Checkpoints: ${plan.humanCheckpoints} human approval gate(s)`);
+    console.log("\nPhases:");
+    for (const phase of plan.phases) {
+      const gate = phase.humanApprovalGate ? " [HUMAN GATE]" : "";
+      const parallel = phase.parallelWith.length > 0 ? ` (parallel: ${phase.parallelWith.join(", ")})` : "";
+      console.log(`  ${phase.step}. [${phase.ownerAgent}] ${phase.title}${parallel}${gate}`);
+      if (phase.verifierCommand) {
+        console.log(`     verify: ${phase.verifierCommand}`);
+      }
+    }
+    console.log("\nNext Commands:");
+    for (const cmd of plan.nextCommands) {
+      console.log(`  ${cmd}`);
+    }
+    return;
+  }
+
+  if (command === "team") {
+    const roleArg = getArgValue(args, "--role");
+    const platformArg = getArgValue(args, "--platform");
+    const asJson = args.includes("--json");
+    const team = await listTeam(rootDir, {
+      ...(roleArg ? { role: roleArg } : {}),
+      ...(platformArg ? { platform: platformArg } : {})
+    });
+
+    const payload = {
+      ok: true,
+      teamCount: team.teamCount,
+      specialists: team.specialists
+    };
+
+    if (asJson) {
+      console.log(JSON.stringify(payload, null, 2));
+      return;
+    }
+
+    console.log(`atomic-dx Virtual Agency Org Chart (${team.teamCount} specialist(s))`);
+    console.log("--------------------------------------------------------------------------------");
+    for (const s of team.specialists) {
+      const caps = [
+        s.capabilities.humanApprovalRequired ? "approval-gate" : "auto",
+        s.capabilities.externalNetworkEgress ? "egress" : "local",
+        s.capabilities.readOnly ? "read-only" : "read-write"
+      ].join(",");
+      console.log(
+        `${s.agent.padEnd(28)} ${s.plugin.padEnd(24)} roles=[${s.roles.join(",")}] packs=[${s.packs.join(",")}] (${caps})`
+      );
     }
     return;
   }

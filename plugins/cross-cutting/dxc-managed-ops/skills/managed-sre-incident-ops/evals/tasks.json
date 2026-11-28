@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "managed-sre-incident-ops",
+  "plugin": "dxc-managed-ops",
+  "drift": {
+    "baselinePassAt1": 43.0,
+    "currentPassAt1": 94.0,
+    "deltaPassAt1": 51.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 95.0,
+      "gpt-5": 94.0,
+      "gemini-2.5-pro": 93.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-managed-sre-sla",
+      "title": "Verify 24x7 SLA targets, OpenTelemetry predictive alerts, and zero-downtime patch strategy",
+      "prompt": "Run check-sla-readiness.mjs on the sample SRE operations manifest to verify availability SLOs, synthetic and predictive alerts, and blue-green cumulative patching.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "slaPass",
+          "observabilityPass",
+          "patchPass",
+          "availabilityTargetPct"
+        ]
+      },
+      "baselinePassAt1": 43.0,
+      "targetPassAt1": 94.0
+    }
+  ]
+}

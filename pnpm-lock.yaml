@@ -201,6 +201,28 @@ importers:
 
   packages/eval-harness: {}
 
+  packages/mcp-server:
+    dependencies:
+      '@atomic-dx/atomic-codegen':
+        specifier: workspace:*
+        version: link:../atomic-codegen
+      '@atomic-dx/compiler':
+        specifier: workspace:*
+        version: link:../compiler
+      '@atomic-dx/eval-harness':
+        specifier: workspace:*
+        version: link:../eval-harness
+      '@atomic-dx/security-scanner':
+        specifier: workspace:*
+        version: link:../security-scanner
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.0
+        version: 22.20.7
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
   packages/security-scanner: {}
 
 packages:

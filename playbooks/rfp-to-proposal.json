@@ -1,0 +1,123 @@
+{
+  "$schema": "../schemas/playbook.schema.json",
+  "id": "rfp-to-proposal",
+  "title": "RFP Discovery to Executive Proposal & SOW",
+  "summary": "Transforms raw enterprise DXP/commerce RFPs into platform selection matrices, canonical Atomic content models, B2B/Cloud/Search architecture blueprints, INVEST SOW sizing, and SteerCo approval packs.",
+  "clientOutcomes": [
+    "Defensible 3-year DXP & Commerce TCO comparison across SitecoreAI, Optimizely CMS 13, and Umbraco 17 LTS",
+    "Vendor-neutral canonical Atomic Design content model validated via cross-DXP codegen",
+    "Traceable effort breakdown, RAID log, and fixed/hybrid SOW ready for executive SteerCo sign-off"
+  ],
+  "triggerKeywords": [
+    "rfp",
+    "proposal",
+    "sow",
+    "presales",
+    "platform selection",
+    "tco",
+    "discovery",
+    "estimate",
+    "bid"
+  ],
+  "recommendedPacks": [
+    "agency-operator",
+    "strategy",
+    "design",
+    "delivery",
+    "cloud-data-ai"
+  ],
+  "estimatedHumanCheckpoints": 2,
+  "phases": [
+    {
+      "step": 1,
+      "id": "rfp-strategy-selection",
+      "title": "RFP Synthesis & DXP Platform Selection Matrix",
+      "ownerAgent": "strategy-presales-partner",
+      "parallelWith": [],
+      "inputs": [
+        "Client RFP PDF/brief and stakeholder interview notes",
+        "Target brand/tenant count, ERP/PIM constraints, and 3-year budget envelope"
+      ],
+      "outputs": [
+        "Structured discovery brief (discovery-brief.json)",
+        "Scored DXP & Commerce TCO platform recommendation (SitecoreAI / Optimizely / Umbraco)"
+      ],
+      "verifierCommand": "node plugins/team/dxc-strategy-presales/skills/rfp-discovery-synthesizer/scripts/validate-discovery-brief.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Confirm target DXP platform, OneWeb multi-brand tenant model, and 3-year license/cloud TCO assumptions before drafting architecture and SOW."
+    },
+    {
+      "step": 2,
+      "id": "canonical-atomic-schema",
+      "title": "Canonical Atomic Design Content & Component Contract",
+      "ownerAgent": "ux-design-director",
+      "parallelWith": [
+        "b2b-cloud-search-arch"
+      ],
+      "inputs": [
+        "Approved discovery brief and brand/channel inventory",
+        "Figma token specs and WCAG 2.2 AA accessibility targets"
+      ],
+      "outputs": [
+        "Canonical atomic-content-model.json conforming to schemas/atomic-content-model.schema.json",
+        "Cross-DXP generated starter artifacts and Gherkin feature stubs"
+      ],
+      "verifierCommand": "node plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/scripts/validate-atomic-schema.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 3,
+      "id": "b2b-cloud-search-arch",
+      "title": "B2B Commerce, Azure Cloud & AI Search Reference Architecture",
+      "ownerAgent": "cloud-data-ai-architect",
+      "parallelWith": [
+        "canonical-atomic-schema"
+      ],
+      "inputs": [
+        "Approved discovery brief and non-functional SLAs (peak orders/hr, RPO/RTO)",
+        "ERP/PunchOut/Tax/Search integration requirements"
+      ],
+      "outputs": [
+        "Azure landing zone, FinOps cost model, and Coveo/Graph search topology",
+        "B2B commerce & ERP circuit-breaker integration blueprint"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-agentic-commerce/skills/composable-commerce-mesh/scripts/validate-mesh-contract.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 4,
+      "id": "ba-sow-effort-raid",
+      "title": "BA Work Breakdown, SOW Effort Sizing & RAID Register",
+      "ownerAgent": "delivery-ba-lead",
+      "parallelWith": [],
+      "inputs": [
+        "Canonical Atomic content model and component/template counts",
+        "B2B commerce, cloud, and search integration architecture"
+      ],
+      "outputs": [
+        "Deterministic SOW footprint & sprint staffing model",
+        "INVEST epic/story backlog with Gherkin ACs and SteerCo RAID register"
+      ],
+      "verifierCommand": "node plugins/team/dxc-strategy-presales/skills/sow-sizing-estimator/scripts/estimate-footprint.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 5,
+      "id": "steerco-proposal-gate",
+      "title": "Executive SteerCo Proposal & Risk Sign-Off",
+      "ownerAgent": "agency-engagement-director",
+      "parallelWith": [],
+      "inputs": [
+        "Scored platform TCO brief, Atomic schema, cloud/commerce blueprint, and SOW sizing",
+        "RAID register and SecOps isolation boundary checklist"
+      ],
+      "outputs": [
+        "Client-ready executive proposal deck outline and SOW pricing schedule",
+        "Signed SteerCo commercial & risk approval record"
+      ],
+      "verifierCommand": "node plugins/team/dxc-ba-delivery/skills/exec-steerco-raid/scripts/check-raid-register.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Approve commercial SOW scope, delivery milestones, margin/contingency assumptions, and RAID mitigations prior to client submission."
+    }
+  ]
+}

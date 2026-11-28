@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T17:55:08.513Z",
-  "pluginCount": 15,
+  "generatedAt": "2026-11-28T18:39:42.028Z",
+  "pluginCount": 17,
   "targets": [
     "skills-sh",
     "antigravity",
@@ -32,7 +32,9 @@
         "multi-runtime-compiler",
         "skillshift-drift-audit"
       ],
-      "agents": [],
+      "agents": [
+        "agency-engagement-director"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -100,7 +102,9 @@
         "composable-commerce-mesh",
         "catalog-pricing-feed-audit"
       ],
-      "agents": [],
+      "agents": [
+        "commerce-erp-architect"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": true,
@@ -130,7 +134,9 @@
         "exec-steerco-raid",
         "uat-cutover-orchestrator"
       ],
-      "agents": [],
+      "agents": [
+        "delivery-ba-lead"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -138,6 +144,41 @@
         "readOnly": true
       },
       "source": "plugins/team/dxc-ba-delivery"
+    },
+    {
+      "name": "dxc-cloud-data-ai",
+      "displayName": "DXC Cloud, Data, Coveo Search & Enterprise AI",
+      "version": "1.0.0",
+      "description": "Enterprise Azure cloud architecture (Front Door, Private Link, Bicep/Terraform IaC, FinOps), Databricks and Microsoft Fabric lakehouse/CDP pipelines, Enterprise AI Context Architecture with OCR/NER document-to-ERP automation, and Coveo AI Search & Relevance for headless DXPs.",
+      "platform": "universal",
+      "generation": "modern",
+      "supportedVersions": [
+        "Azure 2026 (Bicep/AKS/Front Door)",
+        "Databricks / Microsoft Fabric",
+        "Coveo AI Search & Relevance",
+        "Enterprise AI Context Architecture"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "cloud",
+        "data-ai",
+        "architect"
+      ],
+      "skills": [
+        "azure-dxc-cloud-arch",
+        "enterprise-data-ai-context",
+        "coveo-enterprise-search"
+      ],
+      "agents": [
+        "cloud-data-ai-architect"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": true,
+        "readOnly": false
+      },
+      "source": "plugins/cross-cutting/dxc-cloud-data-ai"
     },
     {
       "name": "dxc-composable-fe",
@@ -162,7 +203,9 @@
         "dxc-edge-storefront",
         "atomic-ui-craft"
       ],
-      "agents": [],
+      "agents": [
+        "composable-fe-lead"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -170,6 +213,41 @@
         "readOnly": true
       },
       "source": "plugins/cross-cutting/dxc-composable-fe"
+    },
+    {
+      "name": "dxc-managed-ops",
+      "displayName": "DXC Managed SRE, Value Realization & Co-Delivery",
+      "version": "1.0.0",
+      "description": "24x7 enterprise Managed SRE operations (SLA runbooks, synthetic monitoring, predictive downtime triage, OpenTelemetry/App Insights alerts, zero-downtime cumulative security patching), executive Value Realization QBR scorecards, and zero-lock-in Client Co-Delivery enablement.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "24x7 Enterprise SLA",
+        "OpenTelemetry / App Insights",
+        "QBR Value Realization",
+        "Co-Delivery Enablement"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "ops",
+        "qa",
+        "growth"
+      ],
+      "skills": [
+        "managed-sre-incident-ops",
+        "value-realization-qbr",
+        "client-codelivery-enablement"
+      ],
+      "agents": [
+        "managed-ops-sre-lead"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": false
+      },
+      "source": "plugins/cross-cutting/dxc-managed-ops"
     },
     {
       "name": "dxc-migration-data",
@@ -194,7 +272,9 @@
         "content-catalog-etl",
         "seo-redirect-parity"
       ],
-      "agents": [],
+      "agents": [
+        "migration-factory-lead"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -271,7 +351,9 @@
         "optimizely-find-to-graph-migrator",
         "optimizely-12-to-13-bridge"
       ],
-      "agents": [],
+      "agents": [
+        "optimizely-legacy-specialist"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -381,7 +463,9 @@
         "sitecore-xp-eol-triage",
         "sitecore-xp-to-sitecoreai-bridge"
       ],
-      "agents": [],
+      "agents": [
+        "sitecore-legacy-specialist"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -411,7 +495,9 @@
         "dxc-platform-selector",
         "sow-sizing-estimator"
       ],
-      "agents": [],
+      "agents": [
+        "strategy-presales-partner"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -486,7 +572,9 @@
         "umbraco-angularjs-inventory",
         "umbraco-13-to-17-bridge"
       ],
-      "agents": [],
+      "agents": [
+        "umbraco-legacy-specialist"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,
@@ -516,7 +604,9 @@
         "ux-ia-checkout-teardown",
         "wcag-inclusive-design"
       ],
-      "agents": [],
+      "agents": [
+        "ux-design-director"
+      ],
       "hookCount": 0,
       "capabilities": {
         "humanApprovalRequired": false,

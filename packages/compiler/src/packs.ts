@@ -128,6 +128,30 @@ export const PACK_TEMPLATES: Omit<PackDefinition, "plugins">[] = [
     platform: "universal",
     generation: "universal",
     roles: ["growth", "qa", "strategy"]
+  },
+  {
+    id: "cloud-data-ai",
+    displayName: "Cloud, Data & Enterprise AI",
+    description: "Azure Cloud, Databricks/Fabric, Coveo AI Search & Context Architecture.",
+    platform: "universal",
+    generation: "modern",
+    roles: ["cloud", "data-ai", "architect"]
+  },
+  {
+    id: "managed-ops",
+    displayName: "Managed Operations & Value Realization",
+    description: "24x7 Managed SRE Support, Value Realization QBRs & Co-Delivery.",
+    platform: "universal",
+    generation: "universal",
+    roles: ["ops", "qa", "growth"]
+  },
+  {
+    id: "agency-operator",
+    displayName: "1-Human-Operator Full Agency Command",
+    description: "Default delegation command center combining core skillshift, SecOps guardrails, strategy/presales, and BA delivery governance.",
+    platform: "universal",
+    generation: "universal",
+    roles: ["strategy", "ba", "architect"]
   }
 ];
 
@@ -160,6 +184,15 @@ function pluginMatchesPackByRule(plugin: DiscoveredPlugin, pack: Omit<PackDefini
   if (pack.id === "frontend") return m.roles.includes("frontend") && m.generation !== "legacy";
   if (pack.id === "migration") return m.roles.includes("migration");
   if (pack.id === "launch-growth") return m.roles.includes("growth");
+  if (pack.id === "cloud-data-ai") return m.roles.includes("cloud") || m.roles.includes("data-ai");
+  if (pack.id === "managed-ops") return m.roles.includes("ops");
+  if (pack.id === "agency-operator") {
+    return (
+      m.platform === "universal" &&
+      m.generation !== "legacy" &&
+      (m.roles.includes("strategy") || m.roles.includes("ba") || m.name === "atomic-core" || m.name === "atomic-secops")
+    );
+  }
 
   // Universal role packs: strategy, design, delivery
   return m.platform === "universal" && m.generation !== "legacy";

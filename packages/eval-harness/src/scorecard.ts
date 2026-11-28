@@ -43,6 +43,10 @@ const HTML_START_MARKER = '/* SCORECARD_DATA:START */';
 const HTML_END_MARKER = '/* SCORECARD_DATA:END */';
 const HTML_PACKS_START_MARKER = '/* PACKS_DATA:START */';
 const HTML_PACKS_END_MARKER = '/* PACKS_DATA:END */';
+const HTML_TEAM_START_MARKER = '/* TEAM_DATA:START */';
+const HTML_TEAM_END_MARKER = '/* TEAM_DATA:END */';
+const HTML_PLAYBOOKS_START_MARKER = '/* PLAYBOOKS_DATA:START */';
+const HTML_PLAYBOOKS_END_MARKER = '/* PLAYBOOKS_DATA:END */';
 
 function replaceHtmlMarkerBlock(
   content: string,
@@ -93,7 +97,8 @@ function buildScorecardMarkdown(report: EvalReport): string {
 /**
  * Writes benchmarks/scorecard.json, updates README.md between
  * <!-- SCORECARD:START --> and <!-- SCORECARD:END -->, and syncs
- * benchmarks/scorecard.html between SCORECARD_DATA and PACKS_DATA markers.
+ * benchmarks/scorecard.html between SCORECARD_DATA, PACKS_DATA,
+ * TEAM_DATA, and PLAYBOOKS_DATA markers.
  */
 export async function writeScorecard(
   rootDir: string,
@@ -148,6 +153,55 @@ export async function writeScorecard(
         );
       } catch {
         // packs.json absent or invalid JSON; preserve existing PACKS_DATA block
+      }
+
+      try {
+        const registryRaw = await fs.readFile(path.join(rootDir, 'registry.json'), 'utf8');
+        const registryJson = JSON.parse(registryRaw) as {
+          schemaVersion?: string;
+          generatedAt?: string;
+          pluginCount?: number;
+          plugins?: unknown[];
+        };
+        if (Array.isArray(registryJson.plugins) && registryJson.plugins.length > 0) {
+          updatedHtml = replaceHtmlMarkerBlock(
+            updatedHtml,
+            HTML_TEAM_START_MARKER,
+            HTML_TEAM_END_MARKER,
+            {
+              schemaVersion: registryJson.schemaVersion ?? '1.0.0',
+              generatedAt: registryJson.generatedAt ?? report.generatedAt,
+              pluginCount: registryJson.pluginCount ?? registryJson.plugins.length,
+              plugins: registryJson.plugins,
+            }
+          );
+        }
+      } catch {
+        // registry.json absent or invalid JSON; preserve existing TEAM_DATA block
+      }
+
+      try {
+        const playbooksDir = path.join(rootDir, 'playbooks');
+        const entries = await fs.readdir(playbooksDir);
+        const jsonFiles = entries.filter((f) => f.endsWith('.json')).sort();
+        const playbooks: unknown[] = [];
+        for (const file of jsonFiles) {
+          const raw = await fs.readFile(path.join(playbooksDir, file), 'utf8');
+          playbooks.push(JSON.parse(raw) as unknown);
+        }
+        if (playbooks.length > 0) {
+          updatedHtml = replaceHtmlMarkerBlock(
+            updatedHtml,
+            HTML_PLAYBOOKS_START_MARKER,
+            HTML_PLAYBOOKS_END_MARKER,
+            {
+              playbookCount: playbooks.length,
+              playbooks,
+            }
+          );
+        }
+      } catch {
+        // playbooks/ absent or unreadable; preserve existing PLAYBOOKS_DATA block
       }
 
       const normalized = updatedHtml.replace(/\r\n/g, '\n');

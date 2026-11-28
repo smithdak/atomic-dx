@@ -200,7 +200,7 @@ async function checkAntigravityCompiledOutputs() {
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
     .sort();
-  assert(entries.length === 15, `Expected 15 Antigravity compiled plugins, got ${entries.length}`);
+  assert(entries.length === 17, `Expected 17 Antigravity compiled plugins, got ${entries.length}`);
 
   let hooksChecked = 0;
   for (const pluginName of entries) {
@@ -249,15 +249,15 @@ async function readValidJson(relPath) {
 async function checkAllSixDistTargets() {
   const registry = await readValidJson("registry.json");
   const packs = await readValidJson("packs.json");
-  assert(registry.pluginCount === 15, `registry.json expected 15 plugins, got ${registry.pluginCount}`);
-  assert(packs.packCount === 16, `packs.json expected 16 packs, got ${packs.packCount}`);
+  assert(registry.pluginCount === 17, `registry.json expected 17 plugins, got ${registry.pluginCount}`);
+  assert(packs.packCount === 19, `packs.json expected 19 packs, got ${packs.packCount}`);
 
   const ccMarket = await readValidJson("dist/claude-code/.claude-plugin/marketplace.json");
   const curMarket = await readValidJson("dist/cursor/.cursor-plugin/marketplace.json");
   const codexMarket = await readValidJson("dist/codex/.agents/plugins/marketplace.json");
-  assert(ccMarket.plugins?.length === 15, "Claude Code marketplace must list 15 plugins");
-  assert(curMarket.plugins?.length === 15, "Cursor marketplace must list 15 plugins");
-  assert(codexMarket.plugins?.length === 15, "Codex marketplace must list 15 plugins");
+  assert(ccMarket.plugins?.length === 17, "Claude Code marketplace must list 17 plugins");
+  assert(curMarket.plugins?.length === 17, "Cursor marketplace must list 17 plugins");
+  assert(codexMarket.plugins?.length === 17, "Codex marketplace must list 17 plugins");
 
   for (const p of registry.plugins) {
     assert(p.hookCount !== undefined && p.capabilities !== undefined, `registry.json entry ${p.name} missing hookCount/capabilities`);
@@ -270,7 +270,7 @@ async function checkAllSixDistTargets() {
 
   const skillsShDir = path.join(rootDir, "dist", "skills-sh", "skills");
   const skillDirs = (await readdir(skillsShDir, { withFileTypes: true })).filter((d) => d.isDirectory());
-  assert(skillDirs.length >= 43, `Expected >= 43 skills-sh directories, got ${skillDirs.length}`);
+  assert(skillDirs.length >= 49, `Expected >= 49 skills-sh directories, got ${skillDirs.length}`);
   for (const d of skillDirs) {
     assert(await exists(path.join(skillsShDir, d.name, "SKILL.md")), `skills-sh/${d.name} missing SKILL.md`);
   }
@@ -520,6 +520,258 @@ async function checkExplainHooksAndNoOpalAi() {
   }
 }
 
+async function checkAll17SpecialistSubagents() {
+  const registry = await readValidJson("registry.json");
+  assert(
+    Array.isArray(registry.plugins) && registry.plugins.length === 17,
+    `Expected 17 plugins in registry.json for subagent check, got ${registry.plugins?.length ?? 0}`
+  );
+
+  let totalAgents = 0;
+  for (const p of registry.plugins) {
+    assert(
+      Array.isArray(p.agents) && p.agents.length >= 1,
+      `Plugin '${p.name}' must have agents.length >= 1 in registry.json`
+    );
+    for (const agentName of p.agents) {
+      totalAgents += 1;
+      const fileName = `${agentName}.md`;
+      const srcFile = path.join(rootDir, p.source, "agents", fileName);
+      const agFile = path.join(rootDir, "dist", "antigravity", "plugins", p.name, "agents", fileName);
+      const ccFile = path.join(rootDir, "dist", "claude-code", "plugins", p.name, "agents", fileName);
+
+      assert(await exists(srcFile), `Missing source subagent: ${p.source}/agents/${fileName}`);
+      assert(await exists(agFile), `Missing Antigravity subagent: dist/antigravity/plugins/${p.name}/agents/${fileName}`);
+      assert(await exists(ccFile), `Missing Claude Code subagent: dist/claude-code/plugins/${p.name}/agents/${fileName}`);
+    }
+  }
+  assert(totalAgents >= 17, `Expected >= 17 specialist subagents across 17 plugins, got ${totalAgents}`);
+}
+
+function runMcpStdioSession(requests) {
+  return new Promise((resolve, reject) => {
+    const serverPath = path.resolve(rootDir, "packages/mcp-server/dist/index.js");
+    const child = spawn(process.execPath, [serverPath], {
+      cwd: rootDir,
+      stdio: ["pipe", "pipe", "pipe"]
+    });
+
+    const expectedIds = new Set(requests.filter((r) => r.id !== undefined).map((r) => r.id));
+    const responses = new Map();
+    let stdoutBuf = "";
+    let stderrBuf = "";
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      child.kill();
+      reject(new Error(`MCP stdio session timed out. Received ids=[${[...responses.keys()].join(",")}], stderr=${stderrBuf}`));
+    }, 10000);
+
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => {
+      stderrBuf += chunk;
+    });
+
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", (chunk) => {
+      stdoutBuf += chunk;
+      let newlineIdx = stdoutBuf.indexOf("\n");
+      while (newlineIdx !== -1) {
+        const line = stdoutBuf.slice(0, newlineIdx).trim();
+        stdoutBuf = stdoutBuf.slice(newlineIdx + 1);
+        if (line.length > 0) {
+          let parsed;
+          try {
+            parsed = JSON.parse(line);
+          } catch (err) {
+            clearTimeout(timer);
+            settled = true;
+            child.kill();
+            reject(new Error(`Invalid JSON-RPC line from MCP server: ${line} (${err.message})`));
+            return;
+          }
+          if (parsed.id !== undefined) {
+            responses.set(parsed.id, parsed);
+            if (responses.size >= expectedIds.size) {
+              child.stdin.end();
+            }
+          }
+        }
+        newlineIdx = stdoutBuf.indexOf("\n");
+      }
+    });
+
+    child.on("error", (err) => {
+      if (settled) return;
+      clearTimeout(timer);
+      settled = true;
+      reject(err);
+    });
+
+    child.on("close", (code) => {
+      if (settled) return;
+      clearTimeout(timer);
+      settled = true;
+      resolve({ code: code ?? 1, responses, stderr: stderrBuf.trim() });
+    });
+
+    for (const req of requests) {
+      child.stdin.write(`${JSON.stringify(req)}\n`);
+    }
+  });
+}
+
+async function checkMcpServerStdio() {
+  const mcpEntry = path.join(rootDir, "packages", "mcp-server", "dist", "index.js");
+  assert(await exists(mcpEntry), "Missing built MCP server at packages/mcp-server/dist/index.js");
+
+  const session = await runMcpStdioSession([
+    {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-11-25",
+        capabilities: {},
+        clientInfo: { name: "atomic-dx-verify", version: "1.0.0" }
+      }
+    },
+    { jsonrpc: "2.0", method: "notifications/initialized" },
+    { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+    {
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: { name: "atomic_list_team", arguments: {} }
+    },
+    {
+      jsonrpc: "2.0",
+      id: 4,
+      method: "tools/call",
+      params: {
+        name: "atomic_plan_delegation",
+        arguments: { objective: "rfp-to-proposal", clientSlug: "meridian", platform: "sitecore" }
+      }
+    },
+    { jsonrpc: "2.0", id: 5, method: "resources/list", params: {} }
+  ]);
+
+  assert(session.code === 0, `MCP server exited with code ${session.code}: ${session.stderr}`);
+
+  const initRes = session.responses.get(1);
+  assert(initRes && !initRes.error && initRes.result?.serverInfo?.name === "atomic-dx-mcp", "MCP initialize response invalid");
+
+  const toolsRes = session.responses.get(2);
+  const toolNames = new Set((toolsRes?.result?.tools ?? []).map((t) => t.name));
+  const expectedTools = [
+    "atomic_plan_delegation",
+    "atomic_detect_estate",
+    "atomic_generate_dxp",
+    "atomic_init_client",
+    "atomic_audit_repo",
+    "atomic_list_team"
+  ];
+  for (const name of expectedTools) {
+    assert(toolNames.has(name), `MCP tools/list missing tool '${name}'`);
+  }
+  assert(toolNames.size === 6, `MCP tools/list expected 6 tools, got ${toolNames.size}`);
+
+  const teamCallRes = session.responses.get(3);
+  assert(teamCallRes && !teamCallRes.error && Array.isArray(teamCallRes.result?.content), "MCP atomic_list_team failed");
+  const teamPayload = JSON.parse(teamCallRes.result.content[0].text);
+  assert(
+    (teamPayload.teamCount ?? teamPayload.specialists?.length) === 17,
+    `MCP atomic_list_team expected 17 specialists, got ${teamPayload.teamCount ?? teamPayload.specialists?.length}`
+  );
+
+  const planCallRes = session.responses.get(4);
+  assert(planCallRes && !planCallRes.error && Array.isArray(planCallRes.result?.content), "MCP atomic_plan_delegation failed");
+  const planPayload = JSON.parse(planCallRes.result.content[0].text);
+  assert(
+    planPayload.playbookId === "rfp-to-proposal" && planPayload.platform === "sitecore" && Array.isArray(planPayload.phases) && planPayload.phases.length > 0,
+    `MCP atomic_plan_delegation returned unexpected payload: ${planCallRes.result.content[0].text}`
+  );
+
+  const resourcesRes = session.responses.get(5);
+  const resourceUris = new Set((resourcesRes?.result?.resources ?? []).map((r) => r.uri));
+  for (const uri of ["atomic://registry", "atomic://packs", "atomic://scorecard", "atomic://playbooks"]) {
+    assert(resourceUris.has(uri), `MCP resources/list missing resource '${uri}'`);
+  }
+  assert(resourceUris.size === 4, `MCP resources/list expected 4 resources, got ${resourceUris.size}`);
+}
+
+async function checkPlaybooksAndDelegationCli() {
+  const expectedPlaybooks = [
+    "rfp-to-proposal.json",
+    "legacy-eol-modernization.json",
+    "multi-brand-b2b-commerce.json",
+    "azure-data-ai-search.json",
+    "managed-ops-qbr.json"
+  ];
+
+  const registry = await readValidJson("registry.json");
+  const knownAgents = new Set((registry.plugins ?? []).flatMap((p) => p.agents ?? []));
+  const packsJson = await readValidJson("packs.json");
+  const knownPacks = new Set((packsJson.packs ?? []).map((p) => p.id));
+
+  const playbooksDir = path.join(rootDir, "playbooks");
+  assert(await exists(playbooksDir), "Missing playbooks/ directory");
+
+  for (const fileName of expectedPlaybooks) {
+    const pb = await readValidJson(`playbooks/${fileName}`);
+    assert(typeof pb.id === "string" && /^[a-z0-9-]+$/.test(pb.id), `${fileName}: invalid id`);
+    assert(typeof pb.title === "string" && pb.title.length >= 4, `${fileName}: invalid title`);
+    assert(typeof pb.summary === "string" && pb.summary.length >= 10, `${fileName}: invalid summary`);
+    assert(Array.isArray(pb.clientOutcomes) && pb.clientOutcomes.length >= 1, `${fileName}: empty clientOutcomes`);
+    assert(Array.isArray(pb.triggerKeywords) && pb.triggerKeywords.length >= 1, `${fileName}: empty triggerKeywords`);
+    assert(Array.isArray(pb.recommendedPacks) && pb.recommendedPacks.length >= 1, `${fileName}: empty recommendedPacks`);
+    for (const packId of pb.recommendedPacks) {
+      assert(knownPacks.has(packId), `${fileName}: unknown recommendedPack '${packId}'`);
+    }
+    assert(Number.isInteger(pb.estimatedHumanCheckpoints) && pb.estimatedHumanCheckpoints >= 0, `${fileName}: invalid estimatedHumanCheckpoints`);
+    assert(Array.isArray(pb.phases) && pb.phases.length >= 1, `${fileName}: empty phases`);
+    for (const phase of pb.phases) {
+      assert(Number.isInteger(phase.step) && phase.step >= 1, `${fileName}: invalid phase step`);
+      assert(typeof phase.id === "string" && /^[a-z0-9-]+$/.test(phase.id), `${fileName}: invalid phase id`);
+      assert(typeof phase.ownerAgent === "string" && knownAgents.has(phase.ownerAgent), `${fileName}: unknown ownerAgent '${phase.ownerAgent}'`);
+      assert(Array.isArray(phase.parallelWith), `${fileName}: phase ${phase.id} parallelWith must be array`);
+      assert(Array.isArray(phase.inputs) && phase.inputs.length >= 1, `${fileName}: phase ${phase.id} inputs missing`);
+      assert(Array.isArray(phase.outputs) && phase.outputs.length >= 1, `${fileName}: phase ${phase.id} outputs missing`);
+      assert(typeof phase.humanApprovalGate === "boolean", `${fileName}: phase ${phase.id} humanApprovalGate must be boolean`);
+    }
+  }
+
+  const delegateRes = await runNode("packages/cli/dist/cli.js", [
+    "delegate",
+    "rfp-to-proposal",
+    "--client",
+    "meridian",
+    "--platform",
+    "sitecore",
+    "--json"
+  ]);
+  assert(delegateRes.code === 0, `atomic-dx delegate failed (exit ${delegateRes.code}): ${delegateRes.stderr}`);
+  const delegateOut = JSON.parse(delegateRes.stdout);
+  assert(delegateOut.ok === true, "atomic-dx delegate expected ok: true");
+  assert(delegateOut.playbookId === "rfp-to-proposal", `Expected playbookId 'rfp-to-proposal', got '${delegateOut.playbookId}'`);
+  assert(delegateOut.clientSlug === "meridian", `Expected clientSlug 'meridian', got '${delegateOut.clientSlug}'`);
+  assert(delegateOut.platform === "sitecore", `Expected platform 'sitecore', got '${delegateOut.platform}'`);
+  assert(Array.isArray(delegateOut.recommendedPacks) && delegateOut.recommendedPacks.includes("sitecore"), "delegate missing 'sitecore' pack");
+  assert(Array.isArray(delegateOut.phases) && delegateOut.phases.length > 0, "delegate missing phases");
+
+  const teamRes = await runNode("packages/cli/dist/cli.js", ["team", "--json"]);
+  assert(teamRes.code === 0, `atomic-dx team failed (exit ${teamRes.code}): ${teamRes.stderr}`);
+  const teamOut = JSON.parse(teamRes.stdout);
+  assert(teamOut.ok === true, "atomic-dx team expected ok: true");
+  assert(teamOut.teamCount === 17, `Expected teamCount 17, got ${teamOut.teamCount}`);
+  assert(Array.isArray(teamOut.specialists) && teamOut.specialists.length === 17, `Expected 17 specialists, got ${teamOut.specialists?.length}`);
+  for (const s of teamOut.specialists) {
+    assert(s.agent && s.plugin && Array.isArray(s.roles) && Array.isArray(s.packs) && s.capabilities, `Invalid specialist entry: ${JSON.stringify(s)}`);
+  }
+}
+
 async function main() {
   const checks = [
     ["1. Zero stale sitecore-xp / dxc-sitecore-xp references", checkNoStaleSitecoreXp],
@@ -531,7 +783,10 @@ async function main() {
     ["7. Cross-DXP atomic-dx generate CLI + output validation", checkAtomicCodegenCli],
     ["8. Client-isolated atomic-dx init-client workspace scaffolding", checkInitClientCli],
     ["9. Specialist subagents (5/5) in source, dist, and registry.json", checkSpecialistSubagents],
-    ["10. PreToolUse hooks --explain JSON & zero stale Opal AI mentions", checkExplainHooksAndNoOpalAi]
+    ["10. PreToolUse hooks --explain JSON & zero stale Opal AI mentions", checkExplainHooksAndNoOpalAi],
+    ["11. All 17 plugins have specialist subagents in source, dist, and registry.json", checkAll17SpecialistSubagents],
+    ["12. MCP server stdio JSON-RPC 2.0 (6 tools, 4 resources)", checkMcpServerStdio],
+    ["13. Playbooks (5/5) schema + atomic-dx delegate & team CLI", checkPlaybooksAndDelegationCli]
   ];
 
   for (const [label, fn] of checks) {

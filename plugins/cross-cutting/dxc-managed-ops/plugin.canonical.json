@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-managed-ops",
+  "displayName": "DXC Managed SRE, Value Realization & Co-Delivery",
+  "version": "1.0.0",
+  "description": "24x7 enterprise Managed SRE operations (SLA runbooks, synthetic monitoring, predictive downtime triage, OpenTelemetry/App Insights alerts, zero-downtime cumulative security patching), executive Value Realization QBR scorecards, and zero-lock-in Client Co-Delivery enablement.",
+  "platform": "universal",
+  "generation": "universal",
+  "supportedVersions": [
+    "24x7 Enterprise SLA",
+    "OpenTelemetry / App Insights",
+    "QBR Value Realization",
+    "Co-Delivery Enablement"
+  ],
+  "conflictsWith": [],
+  "roles": ["ops", "qa", "growth"],
+  "packs": ["managed-ops"],
+  "skills": [
+    {
+      "name": "managed-sre-incident-ops",
+      "path": "skills/managed-sre-incident-ops",
+      "description": "Execute 24x7 enterprise SLA runbooks, synthetic monitoring, predictive downtime triage, OpenTelemetry and App Insights alerting, and zero-downtime cumulative security patching."
+    },
+    {
+      "name": "value-realization-qbr",
+      "path": "skills/value-realization-qbr",
+      "description": "Build executive Value Realization QBR scorecards tracking conversion, Core Web Vitals, search relevance, editorial velocity, ROI attribution, and optimization roadmaps."
+    },
+    {
+      "name": "client-codelivery-enablement",
+      "path": "skills/client-codelivery-enablement",
+      "description": "Govern collaborative client co-delivery, engineering handoff rubrics, editorial team training, and zero-lock-in knowledge transfer readiness."
+    }
+  ],
+  "hooks": [],
+  "agents": [
+    {
+      "name": "managed-ops-sre-lead",
+      "path": "agents/managed-ops-sre-lead.md",
+      "description": "24x7 Managed SRE Support, Predictive Incident Ops, Value Realization QBR, and Client Co-Delivery Lead."
+    }
+  ],
+  "rules": [
+    {
+      "name": "managed-ops-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true
+    }
+  ],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": false,
+    "broadFilesystemRead": false,
+    "secrets": [],
+    "humanApprovalRequired": false,
+    "readOnly": false,
+    "tags": [
+      "sre",
+      "24x7",
+      "sla",
+      "qbr",
+      "value-realization",
+      "co-delivery"
+    ]
+  },
+  "suggestedPrompts": [
+    "Validate our 24x7 SRE SLA runbooks, OpenTelemetry/App Insights predictive alerts, and zero-downtime patch strategy",
+    "Generate an executive Value Realization QBR scorecard linking conversion, CWV, search relevance, and editorial velocity to ROI",
+    "Audit client co-delivery engineering handoff rubrics, editorial training, and zero-lock-in exit readiness"
+  ],
+  "author": {
+    "name": "atomic-dx"
+  }
+}

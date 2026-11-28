@@ -1,0 +1,122 @@
+{
+  "$schema": "../schemas/playbook.schema.json",
+  "id": "azure-data-ai-search",
+  "title": "Azure Cloud, Databricks/Fabric AI Context & Coveo Search",
+  "summary": "Provisions resilient Azure landing zones with FinOps controls, governs Databricks/Microsoft Fabric AI context and OCR/NER pipelines, configures Coveo AI Search & merchandising relevance, passes SecOps review, and hands off to Managed SRE Ops.",
+  "clientOutcomes": [
+    "High-availability Azure Front Door + Private Link + AKS/App Service topology sized for peak transactional scale and FinOps budgets",
+    "Governed enterprise AI Context Architecture over Databricks/Fabric lakehouses with PII redaction and OCR/NER document-to-ERP automation",
+    "Coveo AI Search & Commerce merchandising relevance pipelines integrated cleanly with Sitecore, Optimizely, or Umbraco"
+  ],
+  "triggerKeywords": [
+    "azure",
+    "cloud",
+    "finops",
+    "databricks",
+    "fabric",
+    "coveo",
+    "search",
+    "ai context",
+    "rag",
+    "ocr",
+    "ner",
+    "lakehouse"
+  ],
+  "recommendedPacks": [
+    "agency-operator",
+    "cloud-data-ai",
+    "managed-ops"
+  ],
+  "estimatedHumanCheckpoints": 2,
+  "phases": [
+    {
+      "step": 1,
+      "id": "azure-landing-zone-finops",
+      "title": "Azure Landing Zone, Private Link & FinOps Architecture",
+      "ownerAgent": "cloud-data-ai-architect",
+      "parallelWith": [],
+      "inputs": [
+        "Traffic/order throughput projections, RPO/RTO SLAs, and regional compliance constraints",
+        "Target DXP hosting topology (XM Cloud/SitecoreAI, Optimizely PaaS/SaaS, or Umbraco Cloud/Azure)"
+      ],
+      "outputs": [
+        "Bicep/Terraform landing zone spec (Azure Front Door, WAF, Private Link, Managed Identity, AKS/App Service)",
+        "Monthly FinOps budget model with autoscaling ceiling alerts"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-cloud-data-ai/skills/azure-dxc-cloud-arch/scripts/check-azure-readiness.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Approve Azure regional topology, Private Link network boundaries, and FinOps monthly spend ceiling before provisioning data and AI pipelines."
+    },
+    {
+      "step": 2,
+      "id": "databricks-ai-context-ocr",
+      "title": "Databricks/Fabric AI Context Governance & OCR/NER Pipeline",
+      "ownerAgent": "cloud-data-ai-architect",
+      "parallelWith": [
+        "coveo-ai-search-relevance"
+      ],
+      "inputs": [
+        "Enterprise CDP/ERP data sources and unstructured document streams (POs, invoices, spec sheets)",
+        "AI privacy, tenant isolation, and RAG/MCP grounding policies"
+      ],
+      "outputs": [
+        "Medallion lakehouse & governed AI Context contract with PII/tenant ACL enforcement",
+        "Document-to-ERP OCR/NER extraction and confidence-threshold human-escalation pipeline"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-cloud-data-ai/skills/enterprise-data-ai-context/scripts/check-ai-context-governance.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 3,
+      "id": "coveo-ai-search-relevance",
+      "title": "Coveo AI Search Indexing, ML Relevance & Merchandising",
+      "ownerAgent": "cloud-data-ai-architect",
+      "parallelWith": [
+        "databricks-ai-context-ocr"
+      ],
+      "inputs": [
+        "DXP content/catalog feeds and B2B entitlement/security cache rules",
+        "Top search queries, zero-result logs, and commerce merchandising KPIs"
+      ],
+      "outputs": [
+        "Coveo query pipelines, ML Automatic Relevance Tuning (ART) & query suggestions",
+        "Atomic/Headless search UI integration spec for Sitecore/Optimizely/Umbraco"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-cloud-data-ai/skills/coveo-enterprise-search/scripts/check-coveo-pipeline.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 4,
+      "id": "cloud-ai-secops-review",
+      "title": "SecOps Toxic-Flow, Secret & Data Egress Review",
+      "ownerAgent": "secops-reviewer",
+      "parallelWith": [],
+      "inputs": [
+        "Azure IaC manifests, Databricks/Fabric RAG ACLs, and Coveo security identities",
+        "Key Vault / Managed Identity secret bindings"
+      ],
+      "outputs": [
+        "Toxic-flow and egress hygiene verification report",
+        "Zero-static-secret and tenant-ACL attestation"
+      ],
+      "verifierCommand": "node plugins/core/atomic-secops/skills/toxic-skills-auditor/scripts/check-toxic-flow.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Confirm AI RAG/Coveo index permissions enforce tenant/buyer-group ACLs and zero raw PII/secrets leak across boundaries."
+    },
+    {
+      "step": 5,
+      "id": "sre-ops-handoff",
+      "title": "24x7 Telemetry, Synthetic Probes & Managed Ops Handoff",
+      "ownerAgent": "managed-ops-sre-lead",
+      "parallelWith": [],
+      "inputs": [
+        "Azure App Insights / OpenTelemetry dashboards, FinOps alerts, and Coveo/Databricks SLIs"
+      ],
+      "outputs": [
+        "24x7 SRE escalation runbook, SLO error-budget alerts, and client co-delivery handoff checklist"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs",
+      "humanApprovalGate": false
+    }
+  ]
+}

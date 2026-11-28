@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "managed-sre-incident-ops",
+  "plugin": "dxc-managed-ops",
+  "shouldTrigger": [
+    "Audit 24x7 Managed SRE SLA runbooks, Sev-1 15-minute response escalation, and error-budget burn alerts",
+    "Configure OpenTelemetry and Application Insights predictive downtime triage alerts with synthetic checkout probes",
+    "Verify zero-downtime cumulative security patching using blue-green slot swaps and automated rollback probes"
+  ],
+  "shouldNotTrigger": [
+    "Build an executive Value Realization QBR scorecard with conversion uplift, CWV, and ROI attribution",
+    "Review client engineering handoff rubrics, editorial training, and zero-lock-in co-delivery exit readiness",
+    "Audit Azure Front Door Private Link Bicep templates and FinOps costCenter tags"
+  ]
+}

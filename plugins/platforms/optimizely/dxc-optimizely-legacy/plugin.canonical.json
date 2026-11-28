@@ -39,6 +39,13 @@
     }
   ],
   "hooks": [],
+  "agents": [
+    {
+      "name": "optimizely-legacy-specialist",
+      "path": "agents/optimizely-legacy-specialist.md",
+      "description": "Optimizely CMS 11/12 and Commerce 14 legacy specialist for EOL triage, 14.46+ BinaryFormatter remediation, EPiServer.Find to Graph migration, and CMS 13 .NET 10 bridges."
+    }
+  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,

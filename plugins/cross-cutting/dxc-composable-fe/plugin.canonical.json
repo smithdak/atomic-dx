@@ -23,6 +23,13 @@
     }
   ],
   "hooks": [],
+  "agents": [
+    {
+      "name": "composable-fe-lead",
+      "path": "agents/composable-fe-lead.md",
+      "description": "Composable frontend lead for multi-brand Next.js App Router storefronts, ISR/PPR streaming, HMAC webhook cacheTag invalidation, semantic design tokens, and strict CWV budgets."
+    }
+  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,

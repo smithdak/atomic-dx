@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "value-realization-qbr",
+  "plugin": "dxc-managed-ops",
+  "shouldTrigger": [
+    "Build an executive Value Realization QBR scorecard linking conversion uplift, CWV, search CTR, and editorial velocity to ROI",
+    "Validate quarterly business review KPI baselines, ROI attribution ratio, and next-quarter optimization roadmap",
+    "Measure editorial publish velocity gains and search zero-result reduction for our SteerCo QBR readout"
+  ],
+  "shouldNotTrigger": [
+    "Verify 24x7 SRE Sev-1 response SLA and OpenTelemetry predictive downtime alerting",
+    "Audit client engineering co-delivery handoff rubrics and zero-lock-in knowledge transfer",
+    "Configure Coveo Automatic Relevance Tuning query pipelines and Atomic SDK facets"
+  ]
+}

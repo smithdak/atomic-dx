@@ -1,0 +1,106 @@
+{
+  "$schema": "../schemas/playbook.schema.json",
+  "id": "managed-ops-qbr",
+  "title": "24x7 Managed SRE Ops, Drift Audit & Value Realization QBR",
+  "summary": "Operates continuous 24x7 SRE incident prevention, cumulative security patching and SkillShift drift audits, executive Value Realization QBR scorecards, and structured client co-delivery enablement.",
+  "clientOutcomes": [
+    "Proactive 24x7 SLA adherence via synthetic probes, OpenTelemetry SLOs, and zero-downtime security patching",
+    "Verified AI agent/skill quality with zero SkillShift regression across model updates",
+    "Executive QBR scorecard proving conversion, CWV, search relevance, and editorial velocity ROI alongside client team enablement"
+  ],
+  "triggerKeywords": [
+    "managed ops",
+    "sre",
+    "24x7",
+    "sla",
+    "qbr",
+    "value realization",
+    "co-delivery",
+    "patch",
+    "incident",
+    "drift",
+    "telemetry"
+  ],
+  "recommendedPacks": [
+    "agency-operator",
+    "managed-ops",
+    "launch-growth"
+  ],
+  "estimatedHumanCheckpoints": 2,
+  "phases": [
+    {
+      "step": 1,
+      "id": "sre-sla-predictive-alerting",
+      "title": "24x7 SRE SLA Baseline & Predictive Incident Triage",
+      "ownerAgent": "managed-ops-sre-lead",
+      "parallelWith": [],
+      "inputs": [
+        "Production App Insights / OpenTelemetry traces, uptime SLOs, and synthetic checkout/search probes",
+        "Last quarter incident log and error-budget burn rate"
+      ],
+      "outputs": [
+        "SLA readiness & predictive alerting matrix (P1/P2 escalation, saturation thresholds)",
+        "Zero-downtime cumulative security patch schedule"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 2,
+      "id": "secops-patch-drift-audit",
+      "title": "Security Patch Hygiene & SkillShift Eval Drift Audit",
+      "ownerAgent": "secops-reviewer",
+      "parallelWith": [
+        "value-realization-qbr-scorecard"
+      ],
+      "inputs": [
+        "Installed plugin/agent suite, SkillsBench budgets, and eval harness baselines",
+        "Dependency CVE scan and client workspace isolation audit"
+      ],
+      "outputs": [
+        "Security & SkillsBench audit attestation (0 errors, 0 toxic-flow leaks)",
+        "SkillShift drift report confirming deltaPassAt1 >= +2pp across target models"
+      ],
+      "verifierCommand": "node plugins/core/atomic-core/skills/skillshift-drift-audit/scripts/check-drift-thresholds.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Review CVE patch window and SkillShift drift audit; approve maintenance window or model-pinning adjustments if any skill shows drift."
+    },
+    {
+      "step": 3,
+      "id": "value-realization-qbr-scorecard",
+      "title": "Executive Value Realization QBR Scorecard & ROI Attribution",
+      "ownerAgent": "managed-ops-sre-lead",
+      "parallelWith": [
+        "secops-patch-drift-audit"
+      ],
+      "inputs": [
+        "GA4/CDP conversion telemetry, Core Web Vitals trends, Coveo/Graph search CTR, and author publish velocity",
+        "Baseline business case KPIs from SOW"
+      ],
+      "outputs": [
+        "QBR Value Realization Scorecard with ROI attribution and next-quarter optimization backlog",
+        "Experimentation & GEO citation growth summary"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/value-realization-qbr/scripts/check-qbr-scorecard.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 4,
+      "id": "codelivery-enablement-signoff",
+      "title": "Client Co-Delivery Enablement & Next-Quarter Charter",
+      "ownerAgent": "managed-ops-sre-lead",
+      "parallelWith": [],
+      "inputs": [
+        "QBR scorecard, engineering handoff rubrics, and editorial training completion metrics",
+        "Client team skill matrix and backlog priorities"
+      ],
+      "outputs": [
+        "Zero-lock-in co-delivery handoff & training readiness report",
+        "Signed QBR executive summary and next-quarter roadmap"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/client-codelivery-enablement/scripts/check-handoff-readiness.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Approve QBR Value Realization report, next-quarter optimization roadmap, and client co-delivery ownership transitions."
+    }
+  ]
+}

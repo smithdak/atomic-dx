@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "coveo-enterprise-search",
+  "plugin": "dxc-cloud-data-ai",
+  "drift": {
+    "baselinePassAt1": 44.0,
+    "currentPassAt1": 94.0,
+    "deltaPassAt1": 50.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 95.0,
+      "gpt-5": 94.0,
+      "gemini-2.5-pro": 93.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-coveo-pipeline-merchandising",
+      "title": "Verify Coveo search token minting, ML relevance models, merchandising rules, and SDK analytics",
+      "prompt": "Run check-coveo-pipeline.mjs on the sample Coveo pipeline manifest to confirm server-side token minting, ART/QS/DNE ML models, OOS merchandising rules, and Atomic/Headless analytics binding.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-cloud-data-ai/skills/coveo-enterprise-search/scripts/check-coveo-pipeline.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "authPass",
+          "mlPass",
+          "merchandisingPass",
+          "sdkPass"
+        ]
+      },
+      "baselinePassAt1": 44.0,
+      "targetPassAt1": 94.0
+    }
+  ]
+}

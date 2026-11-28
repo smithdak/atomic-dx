@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "coveo-enterprise-search",
+  "plugin": "dxc-cloud-data-ai",
+  "shouldTrigger": [
+    "Configure Coveo AI Search query pipelines with Automatic Relevance Tuning, ML Query Suggestions, and commerce merchandising rules",
+    "Verify @coveo/atomic and @coveo/headless search token minting, security trimming, and OOS demotion expressions",
+    "Audit Coveo click-to-cart analytics and zero-result fallback rules across headless storefront search hubs"
+  ],
+  "shouldNotTrigger": [
+    "Audit Azure Front Door WAF Private Link origin isolation and AKS autoscaling for 5,000 orders/hour",
+    "Design a Databricks Unity Catalog medallion pipeline and OCR/NER invoice extraction workflow",
+    "Verify 24x7 SRE incident SLA runbooks and cumulative zero-downtime security patching"
+  ]
+}

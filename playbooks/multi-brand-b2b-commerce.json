@@ -1,0 +1,127 @@
+{
+  "$schema": "../schemas/playbook.schema.json",
+  "id": "multi-brand-b2b-commerce",
+  "title": "Multi-Brand OneWeb & B2B Agentic Commerce Launch",
+  "summary": "Delivers OneWeb multi-brand DXP foundations with OrderCloud/Configured Commerce B2B PunchOut, LTL freight, ERP circuit-breakers, UCP/ACP agentic checkout, composable Next.js storefronts, and peak-load launch gating.",
+  "clientOutcomes": [
+    "Single OneWeb Atomic Design system powering multiple brands, locales, and tenant design tokens",
+    "Enterprise B2B capabilities: Buyer Groups, Cost Centers, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, and ERP resilience",
+    "Agent-ready commerce via UCP discovery, ACP delegated payment tokens, and sub-second ISR/PPR edge storefronts"
+  ],
+  "triggerKeywords": [
+    "b2b",
+    "commerce",
+    "ordercloud",
+    "configured commerce",
+    "punchout",
+    "ltl",
+    "ucp",
+    "acp",
+    "multi-brand",
+    "oneweb",
+    "checkout",
+    "erp"
+  ],
+  "recommendedPacks": [
+    "agency-operator",
+    "commerce",
+    "frontend",
+    "sitecore",
+    "optimizely",
+    "launch-growth"
+  ],
+  "estimatedHumanCheckpoints": 2,
+  "phases": [
+    {
+      "step": 1,
+      "id": "oneweb-atomic-schema",
+      "title": "OneWeb Multi-Brand Atomic Schema & Checkout IA",
+      "ownerAgent": "ux-design-director",
+      "parallelWith": [],
+      "inputs": [
+        "Multi-brand taxonomy, locale fallback matrix, and B2B buyer journey",
+        "WCAG 2.2 AA and Checkout IA conversion benchmarks"
+      ],
+      "outputs": [
+        "Multi-brand canonical atomic-content-model.json and token contract",
+        "Cross-DXP generated schemas and B2B checkout IA teardown"
+      ],
+      "verifierCommand": "node plugins/team/dxc-ux-design-systems/skills/ux-ia-checkout-teardown/scripts/check-checkout-ia.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 2,
+      "id": "dxp-tenant-foundation",
+      "title": "Multi-Brand DXP Tenant & Experience Edge Architecture",
+      "ownerAgent": "sitecore-arch-reviewer",
+      "parallelWith": [
+        "b2b-erp-agentic-commerce"
+      ],
+      "inputs": [
+        "OneWeb canonical atomic model and brand host/site definitions",
+        "Target modern DXP SDK constraints (Content SDK / CMS 13 / Umbraco 17)"
+      ],
+      "outputs": [
+        "Tenant-isolated site/cache-tag architecture and Graph/Edge schema",
+        "Multi-brand host routing and localization configuration"
+      ],
+      "verifierCommand": "node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-content-sdk-arch/scripts/check-content-sdk.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 3,
+      "id": "b2b-erp-agentic-commerce",
+      "title": "B2B OrderCloud/Configured Commerce, PunchOut & UCP/ACP Mesh",
+      "ownerAgent": "commerce-erp-architect",
+      "parallelWith": [
+        "dxp-tenant-foundation"
+      ],
+      "inputs": [
+        "Canonical commerce-contract.json (ERP, PIM, OMS, Tax, PSP mesh)",
+        "B2B contract pricing, cXML/OCI PunchOut, and UCP/ACP checkout policies"
+      ],
+      "outputs": [
+        "Hardened B2B RBAC, LTL split-shipment, Avalara/Vertex exemption, and ERP circuit-breaker spec",
+        "UCP/ACP delegated tokenized checkout & catalog pricing feed contract"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-agentic-commerce/skills/agentic-checkout-ucp-acp/scripts/validate-agentic-feed.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Confirm PCI zero-raw-card tokenization, ACP/UCP human-confirmation guardrails, B2B credit/approval limits, and ERP outage fallback pricing rules."
+    },
+    {
+      "step": 4,
+      "id": "composable-edge-storefront",
+      "title": "Multi-Brand Composable Next.js Edge Storefront & CWV Hardening",
+      "ownerAgent": "composable-fe-lead",
+      "parallelWith": [],
+      "inputs": [
+        "DXP tenant cache-tag contracts and UCP/ACP commerce APIs",
+        "Multi-brand semantic design tokens and LCP/INP/CLS budgets"
+      ],
+      "outputs": [
+        "App Router ISR/PPR storefront with webhook cache-tag invalidation and edge cart",
+        "Verified Core Web Vitals & semantic token compliance report"
+      ],
+      "verifierCommand": "node plugins/cross-cutting/dxc-composable-fe/skills/dxc-edge-storefront/scripts/check-storefront-budget.mjs",
+      "humanApprovalGate": false
+    },
+    {
+      "step": 5,
+      "id": "commerce-peak-launch-gate",
+      "title": "Peak-Load, PCI Egress, AEO/GEO & Launch Readiness Gate",
+      "ownerAgent": "launch-readiness-auditor",
+      "parallelWith": [],
+      "inputs": [
+        "E2E B2B/agentic checkout suite and Black Friday load test telemetry",
+        "GA4/CDP tracking, Schema.org Product/Offer JSON-LD, and OWASP headers"
+      ],
+      "outputs": [
+        "Peak Launch Gate go/no-go attestation and GEO structured-data audit",
+        "UAT cutover runbook with rollback triggers"
+      ],
+      "verifierCommand": "node plugins/team/dxc-ba-delivery/skills/uat-cutover-orchestrator/scripts/check-cutover-gate.mjs",
+      "humanApprovalGate": true,
+      "gatePrompt": "Approve production commerce cutover after verifying peak load SLA, PCI zero-PAN compliance, PunchOut/LTL E2E pass, and rollback readiness."
+    }
+  ]
+}

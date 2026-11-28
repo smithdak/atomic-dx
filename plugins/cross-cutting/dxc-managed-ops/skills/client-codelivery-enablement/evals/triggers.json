@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "client-codelivery-enablement",
+  "plugin": "dxc-managed-ops",
+  "shouldTrigger": [
+    "Audit client co-delivery governance, shared RACI, engineering handoff rubrics, and zero-lock-in graduation readiness",
+    "Verify shadowed release cycles, CI/CD secret vault ownership transfer, and incident game-day handoff checks",
+    "Prepare editorial training workshops, recorded walkthroughs, and zero proprietary wrapper knowledge transfer checklists"
+  ],
+  "shouldNotTrigger": [
+    "Audit 24x7 Managed SRE Sev-1 SLA runbooks and OpenTelemetry predictive alerting",
+    "Generate a quarterly business review QBR ROI scorecard with conversion uplift and Core Web Vitals",
+    "Configure Coveo Automatic Relevance Tuning query pipelines and commerce merchandising rules"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "dgSpecHash": "NjPqiE2Ol2D0mOWxgOnafSoc/qizpCsfVXsmKyqzhv9Su1xLAJY+vcLWShPTpblEZ3XOLqwEEM8Ftlde7Rz44g==",
+  "success": false,
+  "projectFilePath": "C:\\Users\\dakot\\.gemini\\antigravity\\scratch\\atomic-dx\\benchmarks\\fixtures\\optimizely-cms12-find\\OptimizelyCms12Sample.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package EPiServer.CMS. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, NuGet, nuget.org",
+      "libraryId": "EPiServer.CMS",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package EPiServer.Find. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, NuGet, nuget.org",
+      "libraryId": "EPiServer.Find",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package EPiServer.Commerce.Core. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, NuGet, nuget.org",
+      "libraryId": "EPiServer.Commerce.Core",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

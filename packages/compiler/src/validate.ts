@@ -22,7 +22,10 @@ const VALID_ROLES = new Set<Role>([
   "commerce",
   "frontend",
   "migration",
-  "growth"
+  "growth",
+  "cloud",
+  "data-ai",
+  "ops"
 ]);
 const VALID_HOOK_EVENTS = new Set<HookEvent>([
   "SessionStart",

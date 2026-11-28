@@ -1,0 +1,119 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {}
+  },
+  "libraries": {},
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "EPiServer.CMS >= 12.29.0",
+      "EPiServer.Commerce.Core >= 14.30.0",
+      "EPiServer.Find >= 16.2.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\dakot\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\dakot\\.gemini\\antigravity\\scratch\\atomic-dx\\benchmarks\\fixtures\\optimizely-cms12-find\\OptimizelyCms12Sample.csproj",
+      "projectName": "OptimizelyCms12Sample",
+      "projectPath": "C:\\Users\\dakot\\.gemini\\antigravity\\scratch\\atomic-dx\\benchmarks\\fixtures\\optimizely-cms12-find\\OptimizelyCms12Sample.csproj",
+      "packagesPath": "C:\\Users\\dakot\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dakot\\.gemini\\antigravity\\scratch\\atomic-dx\\benchmarks\\fixtures\\optimizely-cms12-find\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\dakot\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0"
+      ],
+      "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "https://api.nuget.org/v3/index.json": {},
+        "https://www.nuget.org/api/v2": {}
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "projectReferences": {}
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      }
+    },
+    "frameworks": {
+      "net8.0": {
+        "targetAlias": "net8.0",
+        "dependencies": {
+          "EPiServer.CMS": {
+            "target": "Package",
+            "version": "[12.29.0, )"
+          },
+          "EPiServer.Commerce.Core": {
+            "target": "Package",
+            "version": "[14.30.0, )"
+          },
+          "EPiServer.Find": {
+            "target": "Package",
+            "version": "[16.2.0, )"
+          }
+        },
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.AspNetCore.App": {
+            "privateAssets": "none"
+          },
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.101/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  },
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package EPiServer.CMS. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, NuGet, nuget.org",
+      "libraryId": "EPiServer.CMS",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package EPiServer.Find. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, NuGet, nuget.org",
+      "libraryId": "EPiServer.Find",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package EPiServer.Commerce.Core. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, NuGet, nuget.org",
+      "libraryId": "EPiServer.Commerce.Core",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

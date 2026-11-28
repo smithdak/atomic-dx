@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T17:55:08.513Z",
-  "packCount": 16,
+  "generatedAt": "2026-11-28T18:39:42.028Z",
+  "packCount": 19,
   "packs": [
     {
       "id": "strategy",
@@ -14,7 +14,6 @@
         "architect"
       ],
       "plugins": [
-        "atomic-core",
         "atomic-secops",
         "dxc-strategy-presales"
       ]
@@ -273,6 +272,56 @@
       "plugins": [
         "atomic-secops",
         "dxc-qa-launch-growth"
+      ]
+    },
+    {
+      "id": "cloud-data-ai",
+      "displayName": "Cloud, Data & Enterprise AI",
+      "description": "Azure Cloud, Databricks/Fabric, Coveo AI Search & Context Architecture.",
+      "platform": "universal",
+      "generation": "modern",
+      "roles": [
+        "cloud",
+        "data-ai",
+        "architect"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-cloud-data-ai"
+      ]
+    },
+    {
+      "id": "managed-ops",
+      "displayName": "Managed Operations & Value Realization",
+      "description": "24x7 Managed SRE Support, Value Realization QBRs & Co-Delivery.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "ops",
+        "qa",
+        "growth"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-managed-ops"
+      ]
+    },
+    {
+      "id": "agency-operator",
+      "displayName": "1-Human-Operator Full Agency Command",
+      "description": "Default delegation command center combining core skillshift, SecOps guardrails, strategy/presales, and BA delivery governance.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "strategy",
+        "ba",
+        "architect"
+      ],
+      "plugins": [
+        "atomic-core",
+        "atomic-secops",
+        "dxc-ba-delivery",
+        "dxc-strategy-presales"
       ]
     }
   ]

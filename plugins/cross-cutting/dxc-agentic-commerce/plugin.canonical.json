@@ -28,6 +28,13 @@
     }
   ],
   "hooks": [],
+  "agents": [
+    {
+      "name": "commerce-erp-architect",
+      "path": "agents/commerce-erp-architect.md",
+      "description": "Enterprise B2B/B2C commerce and ERP integration architect covering UCP/ACP delegated checkout, MCP storefront tools, PunchOut cXML/OCI, Avalara/Vertex tax, LTL freight, and ERP circuit-breakers."
+    }
+  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": true,

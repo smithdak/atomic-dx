@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schemas/plugin.canonical.schema.json",
+  "name": "dxc-cloud-data-ai",
+  "displayName": "DXC Cloud, Data, Coveo Search & Enterprise AI",
+  "version": "1.0.0",
+  "description": "Enterprise Azure cloud architecture (Front Door, Private Link, Bicep/Terraform IaC, FinOps), Databricks and Microsoft Fabric lakehouse/CDP pipelines, Enterprise AI Context Architecture with OCR/NER document-to-ERP automation, and Coveo AI Search & Relevance for headless DXPs.",
+  "platform": "universal",
+  "generation": "modern",
+  "supportedVersions": [
+    "Azure 2026 (Bicep/AKS/Front Door)",
+    "Databricks / Microsoft Fabric",
+    "Coveo AI Search & Relevance",
+    "Enterprise AI Context Architecture"
+  ],
+  "conflictsWith": [],
+  "roles": ["cloud", "data-ai", "architect"],
+  "packs": ["cloud-data-ai"],
+  "skills": [
+    {
+      "name": "azure-dxc-cloud-arch",
+      "path": "skills/azure-dxc-cloud-arch",
+      "description": "Design and verify Azure Front Door, Private Link, Managed Identity, App Service/AKS autoscaling, Bicep/Terraform IaC, and FinOps budgets for high-throughput DXC estates."
+    },
+    {
+      "name": "enterprise-data-ai-context",
+      "path": "skills/enterprise-data-ai-context",
+      "description": "Architect Databricks/Microsoft Fabric lakehouse and CDP pipelines, Enterprise AI Context Architecture (RAG/MCP grounding, PII masking), and document-to-ERP OCR/NER automation."
+    },
+    {
+      "name": "coveo-enterprise-search",
+      "path": "skills/coveo-enterprise-search",
+      "description": "Configure Coveo AI Search & Relevance pipelines, commerce merchandising rules, ML query suggestions, and Atomic/Headless SDK connectors for Sitecore, Optimizely, and Umbraco."
+    }
+  ],
+  "hooks": [],
+  "agents": [
+    {
+      "name": "cloud-data-ai-architect",
+      "path": "agents/cloud-data-ai-architect.md",
+      "description": "Principal Azure Cloud, Databricks/Fabric Data, Coveo AI Search, and Enterprise AI Context Architect."
+    }
+  ],
+  "rules": [
+    {
+      "name": "cloud-data-ai-rules",
+      "path": "rules/AGENTS.md",
+      "alwaysApply": true
+    }
+  ],
+  "mcpServers": {},
+  "capabilities": {
+    "untrustedExternalInput": false,
+    "externalNetworkEgress": true,
+    "broadFilesystemRead": false,
+    "secrets": ["AZURE_SUBSCRIPTION_ID", "COVEO_API_KEY"],
+    "humanApprovalRequired": true,
+    "readOnly": false,
+    "tags": [
+      "azure",
+      "finops",
+      "databricks",
+      "fabric",
+      "coveo",
+      "context-architecture",
+      "ocr-ner"
+    ]
+  },
+  "suggestedPrompts": [
+    "Audit our Azure Front Door, Private Link, AKS autoscaling, Bicep IaC, and FinOps readiness for 5,000 orders/hour",
+    "Design a Databricks/Fabric AI Context Architecture with PII redaction, RAG/MCP grounding, and OCR/NER ERP ingestion",
+    "Configure Coveo AI Search query pipelines, commerce merchandising rules, and Atomic/Headless SDK connectors"
+  ],
+  "author": {
+    "name": "atomic-dx"
+  }
+}

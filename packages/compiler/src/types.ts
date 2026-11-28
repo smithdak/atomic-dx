@@ -11,7 +11,10 @@ export type Role =
   | "commerce"
   | "frontend"
   | "migration"
-  | "growth";
+  | "growth"
+  | "cloud"
+  | "data-ai"
+  | "ops";
 
 export type HookEvent =
   | "SessionStart"

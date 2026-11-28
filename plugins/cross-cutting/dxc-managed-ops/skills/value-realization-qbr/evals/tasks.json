@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/evals.schema.json",
+  "skill": "value-realization-qbr",
+  "plugin": "dxc-managed-ops",
+  "drift": {
+    "baselinePassAt1": 41.0,
+    "currentPassAt1": 93.0,
+    "deltaPassAt1": 52.0,
+    "lastEvaluated": "2026-11-28",
+    "modelMatrix": {
+      "claude-sonnet-4": 94.0,
+      "gpt-5": 93.0,
+      "gemini-2.5-pro": 92.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "verify-qbr-value-scorecard",
+      "title": "Verify Value Realization QBR KPI telemetry, ROI multiple, and next-quarter roadmap",
+      "prompt": "Run check-qbr-scorecard.mjs on the sample QBR payload to validate conversion/CWV/search/editorial telemetry, ROI attribution >= 1.0x, and prioritized roadmap items.",
+      "verifier": {
+        "command": "node ./plugins/cross-cutting/dxc-managed-ops/skills/value-realization-qbr/scripts/check-qbr-scorecard.mjs --sample",
+        "expectedExitCode": 0,
+        "expectedJsonFields": [
+          "ok",
+          "telemetryPass",
+          "roiPass",
+          "roadmapPass",
+          "roiMultiple"
+        ]
+      },
+      "baselinePassAt1": 41.0,
+      "targetPassAt1": 93.0
+    }
+  ]
+}

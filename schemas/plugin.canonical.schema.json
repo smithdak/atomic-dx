@@ -84,7 +84,10 @@
           "commerce",
           "frontend",
           "migration",
-          "growth"
+          "growth",
+          "cloud",
+          "data-ai",
+          "ops"
         ]
       },
       "uniqueItems": true

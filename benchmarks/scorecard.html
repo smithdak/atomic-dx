@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>atomic-dx — DXC Command Center</title>
+  <title>atomic-dx — Virtual DXC Agency Command Center</title>
   <style>
     :root {
       --bg-canvas: #090d16;
@@ -71,7 +71,7 @@
     }
 
     .container {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 24px 20px 64px;
     }
@@ -118,7 +118,7 @@
       margin: 0;
       color: var(--fg-muted);
       font-size: 0.92rem;
-      max-width: 72ch;
+      max-width: 78ch;
     }
 
     .toolbar {
@@ -388,6 +388,7 @@
     .badge-healthy { color: var(--ok); border-color: rgba(16, 185, 129, 0.4); background: var(--ok-soft); }
     .badge-drift { color: var(--danger); border-color: rgba(244, 63, 94, 0.4); background: var(--danger-soft); }
     .badge-delta { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+    .badge-gate { color: var(--warn); border-color: rgba(245, 158, 11, 0.5); background: var(--warn-soft); }
 
     .empty-note {
       color: var(--fg-muted);
@@ -395,27 +396,27 @@
       padding: 10px 0;
     }
 
-    /* Tab 2: Pack Explorer */
-    .pack-layout {
+    /* Tab 2 & Tab 4 Split Layouts */
+    .pack-layout, .playbook-layout {
       display: grid;
-      grid-template-columns: minmax(280px, 380px) 1fr;
+      grid-template-columns: minmax(280px, 370px) 1fr;
       gap: 18px;
       align-items: start;
     }
 
     @media (max-width: 960px) {
-      .pack-layout { grid-template-columns: 1fr; }
+      .pack-layout, .playbook-layout { grid-template-columns: 1fr; }
     }
 
-    .pack-list {
+    .pack-list, .playbook-list {
       display: grid;
       gap: 8px;
-      max-height: 680px;
+      max-height: 700px;
       overflow-y: auto;
       padding-right: 4px;
     }
 
-    .pack-item {
+    .pack-item, .playbook-item {
       width: 100%;
       text-align: left;
       padding: 12px 14px;
@@ -427,7 +428,7 @@
       gap: 6px;
     }
 
-    .pack-item[aria-pressed="true"] {
+    .pack-item[aria-pressed="true"], .playbook-item[aria-pressed="true"] {
       border-color: var(--accent);
       background: var(--accent-soft);
     }
@@ -490,22 +491,25 @@
       font-size: 0.8rem;
     }
 
-    .runtime-tabs {
+    .runtime-tabs, .discipline-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .runtime-btn {
+    .runtime-btn, .discipline-btn {
       padding: 6px 11px;
       font-size: 0.78rem;
-      font-family: var(--font-mono);
       border-radius: 7px;
       background: var(--bg-elevated);
     }
 
-    .runtime-btn[aria-pressed="true"] {
+    .runtime-btn {
+      font-family: var(--font-mono);
+    }
+
+    .runtime-btn[aria-pressed="true"], .discipline-btn[aria-pressed="true"] {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
@@ -544,15 +548,6 @@
     }
 
     /* Tab 3: Atomic Codegen Preview */
-    .codegen-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
     .codegen-split {
       display: grid;
       grid-template-columns: minmax(300px, 420px) 1fr;
@@ -617,15 +612,167 @@
       color: var(--accent);
       word-break: break-all;
     }
+
+    /* Tab 4: Virtual Team & Delegation Studio */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
+    }
+
+    .specialist-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .specialist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .specialist-name {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .specialist-meta {
+      font-size: 0.78rem;
+      color: var(--fg-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .specialist-focus {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--fg-muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phase-card.has-gate {
+      border-left: 3px solid var(--warn);
+    }
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phase-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .io-grid { grid-template-columns: 1fr; }
+    }
+
+    .io-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+    }
+
+    .io-box ul {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      color: var(--fg-secondary);
+    }
+
+    .io-box li { margin: 2px 0; }
+
+    .gate-callout {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.8rem;
+      color: var(--fg-primary);
+    }
+
+    .verifier-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .outcomes-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--fg-secondary);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="masthead">
       <div>
-        <div class="brand-eyebrow"><span class="brand-dot" aria-hidden="true"></span> atomic-dx · Enterprise DXC Engineering Suite</div>
-        <h1>atomic-dx DXC Command Center</h1>
-        <p class="subtitle">Offline-capable engineering workbench: BM25 Trigger F1 &amp; Hallucination Cliff telemetry, 16 Role+Generation Packs with 6-runtime installers, and deterministic Cross-DXP Atomic Codegen.</p>
+        <div class="brand-eyebrow"><span class="brand-dot" aria-hidden="true"></span> atomic-dx · Virtual DXC Agency Command Center</div>
+        <h1>atomic-dx DXC Agency Command Center</h1>
+        <p class="subtitle">1 human operator + 17 context-quarantined specialists across Sitecore, Optimizely, Umbraco, Azure Cloud/Databricks/Coveo AI, 24x7 Managed SRE Ops, and Agentic Commerce (UCP/ACP/MCP).</p>
       </div>
       <div class="toolbar">
         <button id="themeToggle" type="button" aria-label="Toggle color theme">Toggle Light / Dark</button>
@@ -634,19 +781,22 @@
     </header>
 
     <div class="source-banner" id="sourceBanner">
-      <span id="sourceStatus">Loading ./scorecard.json and ../packs.json...</span>
+      <span id="sourceStatus">Loading ./scorecard.json, ../packs.json, ../registry.json...</span>
       <span class="mono" id="generatedAt">--</span>
     </div>
 
     <div class="tablist" role="tablist" aria-label="atomic-dx Command Center Sections" id="commandTabs">
       <button class="tab-btn" role="tab" id="tab-evals" aria-selected="true" aria-controls="panel-evals" tabindex="0">
-        Eval Scorecard &amp; Cliff <span class="tab-count" id="tabCountEvals">15</span>
+        Eval Scorecard &amp; Cliff <span class="tab-count" id="tabCountEvals">17</span>
       </button>
       <button class="tab-btn" role="tab" id="tab-packs" aria-selected="false" aria-controls="panel-packs" tabindex="-1">
-        Role + Generation Packs <span class="tab-count" id="tabCountPacks">16</span>
+        19-Pack Explorer <span class="tab-count" id="tabCountPacks">19</span>
       </button>
       <button class="tab-btn" role="tab" id="tab-codegen" aria-selected="false" aria-controls="panel-codegen" tabindex="-1">
         Cross-DXP Atomic Codegen <span class="tab-count">4 targets</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-team" aria-selected="false" aria-controls="panel-team" tabindex="-1">
+        Virtual Team &amp; Delegation Studio <span class="tab-count" id="tabCountTeam">17</span>
       </button>
     </div>
 
@@ -683,7 +833,7 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title" id="cliffHeading">Hallucination Cliff &amp; Pass@1 Uplift</h2>
-            <p class="panel-desc">Baseline (no skill) vs. with atomic-dx skill pass@1 uplift across modern and legacy DXP estates.</p>
+            <p class="panel-desc">Baseline (no skill) vs. with atomic-dx skill pass@1 uplift across modern, legacy, cloud/AI, and managed-ops estates.</p>
           </div>
           <div class="filters">
             <input id="searchInput" type="search" placeholder="Filter plugin or platform..." aria-label="Filter plugins" />
@@ -751,13 +901,13 @@
       </section>
     </section>
 
-    <!-- TAB 2: ROLE + GENERATION PACK EXPLORER -->
+    <!-- TAB 2: 19-PACK EXPLORER -->
     <section class="tabpanel" role="tabpanel" id="panel-packs" aria-labelledby="tab-packs" tabindex="0" hidden>
       <section class="panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Role + Generation Pack Explorer</h2>
-            <p class="panel-desc">Select any of the 16 curated packs to inspect included plugins, active <code>atomic-secops</code> floor, generation conflict boundaries, and 6-runtime install commands.</p>
+            <h2 class="panel-title">19-Pack Explorer (Role + Generation Packs)</h2>
+            <p class="panel-desc">Select any of the 19 curated packs to inspect included plugins, active <code>atomic-secops</code> floor, generation conflict boundaries, and 6-runtime install commands.</p>
           </div>
           <div class="filters">
             <input id="packSearchInput" type="search" placeholder="Filter packs or roles..." aria-label="Filter packs" />
@@ -822,6 +972,44 @@
         </div>
       </section>
     </section>
+
+    <!-- TAB 4: VIRTUAL TEAM & DELEGATION STUDIO -->
+    <section class="tabpanel" role="tabpanel" id="panel-team" aria-labelledby="tab-team" tabindex="0" hidden>
+      <section class="panel" aria-labelledby="orgChartHeading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="orgChartHeading">17-Specialist Virtual Agency Org Chart (<code>atomic-dx team</code>)</h2>
+            <p class="panel-desc">One human operator directs 17 context-quarantined specialist subagents backed by <code>registry.json</code>, with strict modern/legacy isolation and <code>atomic-secops</code> guardrails.</p>
+          </div>
+          <div class="filters">
+            <input id="teamSearchInput" type="search" placeholder="Filter specialist, plugin, or role..." aria-label="Filter specialists" />
+          </div>
+        </div>
+
+        <div class="cli-bar">
+          <code id="teamCliCmd">atomic-dx team --json</code>
+          <button id="copyTeamCmdBtn" class="btn-primary" type="button">Copy atomic-dx team Command</button>
+        </div>
+
+        <div class="discipline-bar" id="disciplineFilters" role="group" aria-label="Filter specialists by discipline"></div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="playbookHeading">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="playbookHeading">Engagement Delegation Playbook Viewer (<code>atomic-dx delegate</code>)</h2>
+            <p class="panel-desc">Inspect all 5 multi-phase agency playbooks: owning specialist subagents, parallel tracks, I/O contracts, deterministic verifier commands, and Human Operator Approval Gates.</p>
+          </div>
+          <span class="badge badge-modern" id="playbookCountBadge">5 playbooks</span>
+        </div>
+
+        <div class="playbook-layout">
+          <div class="playbook-list" id="playbookList" aria-label="Engagement delegation playbooks"></div>
+          <div class="detail-stack" id="playbookDetail"></div>
+        </div>
+      </section>
+    </section>
   </div>
 
   <script>
@@ -840,7 +1028,124 @@
       "dxc-agentic-commerce": { platform: "universal", generation: "modern", skills: ["agentic-checkout-ucp-acp", "composable-commerce-mesh", "catalog-pricing-feed-audit"], conflictsWith: [] },
       "dxc-composable-fe": { platform: "universal", generation: "modern", skills: ["dxc-edge-storefront", "atomic-ui-craft"], conflictsWith: [] },
       "dxc-migration-data": { platform: "universal", generation: "universal", skills: ["content-catalog-etl", "seo-redirect-parity"], conflictsWith: [] },
-      "dxc-qa-launch-growth": { platform: "universal", generation: "universal", skills: ["peak-launch-gate", "cro-analytics-geo", "launch-eval-scorecard"], conflictsWith: [] }
+      "dxc-qa-launch-growth": { platform: "universal", generation: "universal", skills: ["peak-launch-gate", "cro-analytics-geo", "launch-eval-scorecard"], conflictsWith: [] },
+      "dxc-cloud-data-ai": { platform: "universal", generation: "modern", skills: ["azure-dxc-cloud-arch", "enterprise-data-ai-context", "coveo-enterprise-search"], conflictsWith: [] },
+      "dxc-managed-ops": { platform: "universal", generation: "universal", skills: ["managed-sre-incident-ops", "value-realization-qbr", "client-codelivery-enablement"], conflictsWith: [] }
+    };
+
+    const DISCIPLINES = [
+      "All",
+      "Command & SecOps",
+      "Strategy / UX / BA",
+      "Platforms (Modern)",
+      "Platforms (Legacy)",
+      "Commerce / FE / Migration / QA",
+      "Cloud / Data / AI & Managed Ops"
+    ];
+
+    const SPECIALIST_META = {
+      "agency-engagement-director": {
+        plugin: "atomic-core",
+        discipline: "Command & SecOps",
+        packFocus: "agency-operator · strategy",
+        focus: "Chief of Staff for 1 human operator: decomposes RFPs/objectives via atomic_plan_delegation, sequences parallel tracks, enforces Human Operator Approval Gates, and prevents modern/legacy cross-contamination."
+      },
+      "secops-reviewer": {
+        plugin: "atomic-secops",
+        discipline: "Command & SecOps",
+        packFocus: "all 19 packs (mandatory floor)",
+        focus: "Audits PreToolUse client-workspace isolation (.atomic-dx.json boundaries), toxic-flow capability combinations, secret/PAN egress hygiene, and compliance gates."
+      },
+      "strategy-presales-partner": {
+        plugin: "dxc-strategy-presales",
+        discipline: "Strategy / UX / BA",
+        packFocus: "strategy · delivery · agency-operator",
+        focus: "Synthesizes RFP discovery briefs, scores Sitecore/Optimizely/Umbraco fit with 3-year TCO, and produces deterministic SOW footprint estimates."
+      },
+      "ux-design-director": {
+        plugin: "dxc-ux-design-systems",
+        discipline: "Strategy / UX / BA",
+        packFocus: "design",
+        focus: "Authorship of vendor-neutral Atomic Design schemas, checkout IA teardowns, WCAG 2.2 AA matrices, and atomic-dx generate multi-DXP contracts."
+      },
+      "delivery-ba-lead": {
+        plugin: "dxc-ba-delivery",
+        discipline: "Strategy / UX / BA",
+        packFocus: "delivery · agency-operator",
+        focus: "Translates capabilities into INVEST Gherkin stories, governs SteerCo RAID registers, and validates UAT & production cutover gates."
+      },
+      "sitecore-arch-reviewer": {
+        plugin: "dxc-sitecore",
+        discipline: "Platforms (Modern)",
+        packFocus: "sitecore · commerce · frontend",
+        focus: "Reviews SitecoreAI / XM Cloud Content SDK 1.x Next.js App Router, OneWeb multi-brand tenant cache tags, OrderCloud B2B PunchOut/approval rules, and MCP workflows."
+      },
+      "optimizely-arch-reviewer": {
+        plugin: "dxc-optimizely",
+        discipline: "Platforms (Modern)",
+        packFocus: "optimizely · commerce · frontend",
+        focus: "Reviews Optimizely CMS 13 (.NET 10), Visual Builder Blueprints, Optimizely Graph isolation, Commerce Connect 15 / Configured Commerce Spire, and Mark AI."
+      },
+      "umbraco-arch-reviewer": {
+        plugin: "dxc-umbraco",
+        discipline: "Platforms (Modern)",
+        packFocus: "umbraco · commerce · frontend",
+        focus: "Reviews Umbraco 17 LTS (.NET 10), Bellissima Lit + TypeScript backoffice extensions, Delivery API, Umbraco Compose, and Commerce 17.3+/18.1+."
+      },
+      "sitecore-legacy-specialist": {
+        plugin: "dxc-sitecore-legacy",
+        discipline: "Platforms (Legacy)",
+        packFocus: "sitecore-legacy · sitecore-migrate · migration",
+        focus: "Maintains Sitecore XP/XM 9-10.4.1 Helix/MVC/SXA/Solr/JSS estates, triages Dec 2026 EOL risk, and plans XP -> SitecoreAI migration bridges."
+      },
+      "optimizely-legacy-specialist": {
+        plugin: "dxc-optimizely-legacy",
+        discipline: "Platforms (Legacy)",
+        packFocus: "optimizely-legacy · optimizely-migrate · migration",
+        focus: "Stabilizes Optimizely CMS 11/12 & Commerce 14 (14.46+ BinaryFormatter remediation) and executes EPiServer.Find -> Optimizely Graph migrations."
+      },
+      "umbraco-legacy-specialist": {
+        plugin: "dxc-umbraco-legacy",
+        discipline: "Platforms (Legacy)",
+        packFocus: "umbraco-legacy · umbraco-migrate · migration",
+        focus: "Manages Umbraco 8/10/13 LTS Dec 2026 EOL/XLTS triage, inventories AngularJS App_Plugins, and executes v13 -> v17 Bellissima Lit upgrades."
+      },
+      "commerce-erp-architect": {
+        plugin: "dxc-agentic-commerce",
+        discipline: "Commerce / FE / Migration / QA",
+        packFocus: "commerce",
+        focus: "Architects UCP/ACP/MCP agentic checkout with delegated payment tokens, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, and ERP circuit-breakers."
+      },
+      "composable-fe-lead": {
+        plugin: "dxc-composable-fe",
+        discipline: "Commerce / FE / Migration / QA",
+        packFocus: "frontend · design",
+        focus: "Engineers multi-brand Next.js App Router storefronts with ISR/PPR, webhook cacheTag invalidation, semantic design tokens, and strict CWV/LCP budgets."
+      },
+      "migration-factory-lead": {
+        plugin: "dxc-migration-data",
+        discipline: "Commerce / FE / Migration / QA",
+        packFocus: "migration · *-migrate",
+        focus: "Runs idempotent SHA-256 content/SKU/DAM ETL pipelines and verifies 100k+ URL 301 redirect, hreflang, and canonical parity."
+      },
+      "launch-readiness-auditor": {
+        plugin: "dxc-qa-launch-growth",
+        discipline: "Commerce / FE / Migration / QA",
+        packFocus: "launch-growth · delivery",
+        focus: "Signs off peak checkout E2E gates, WCAG 2.2 AA, AEO/GEO @graph JSON-LD + llms.txt, CWV, Black Friday load readiness, and rollback runbooks."
+      },
+      "cloud-data-ai-architect": {
+        plugin: "dxc-cloud-data-ai",
+        discipline: "Cloud / Data / AI & Managed Ops",
+        packFocus: "cloud-data-ai",
+        focus: "Designs Azure Front Door/AKS/Private Link landing zones, FinOps autoscaling, Databricks/Fabric CDP & OCR/NER pipelines, and Coveo AI Search relevance."
+      },
+      "managed-ops-sre-lead": {
+        plugin: "dxc-managed-ops",
+        discipline: "Cloud / Data / AI & Managed Ops",
+        packFocus: "managed-ops",
+        focus: "Operates 24x7 SLA synthetic alerting & zero-downtime patching, executive Value Realization QBR scorecards, and client co-delivery enablement."
+      }
     };
 
     const RUNTIMES = ["antigravity", "claude-code", "cursor", "codex", "gemini-cli", "skills-sh"];
@@ -848,17 +1153,17 @@
     const FALLBACK_SCORECARD = /* SCORECARD_DATA:START */
 {
   "ok": true,
-  "generatedAt": "2026-11-28T17:55:13.136Z",
+  "generatedAt": "2026-11-28T18:39:47.360Z",
   "mode": "deterministic",
   "aggregate": {
-    "pluginsEvaluated": 15,
-    "skillsEvaluated": 43,
+    "pluginsEvaluated": 17,
+    "skillsEvaluated": 49,
     "triggerRecall": 1,
     "triggerPrecision": 1,
     "triggerF1": 1,
     "collisionCount": 0,
-    "tasksPassed": 43,
-    "tasksTotal": 43,
+    "tasksPassed": 49,
+    "tasksTotal": 49,
     "driftFlagCount": 0
   },
   "plugins": [
@@ -915,6 +1220,19 @@
       "driftStatus": "healthy"
     },
     {
+      "plugin": "dxc-cloud-data-ai",
+      "skillsEvaluated": 3,
+      "triggerRecall": 1,
+      "triggerPrecision": 1,
+      "triggerF1": 1,
+      "tasksPassed": 3,
+      "tasksTotal": 3,
+      "avgBaselinePassAt1": 42,
+      "avgCurrentPassAt1": 93.67,
+      "deltaPassAt1": 51.67,
+      "driftStatus": "healthy"
+    },
+    {
       "plugin": "dxc-composable-fe",
       "skillsEvaluated": 2,
       "triggerRecall": 1,
@@ -925,6 +1243,19 @@
       "avgBaselinePassAt1": 49.5,
       "avgCurrentPassAt1": 93.5,
       "deltaPassAt1": 44,
+      "driftStatus": "healthy"
+    },
+    {
+      "plugin": "dxc-managed-ops",
+      "skillsEvaluated": 3,
+      "triggerRecall": 1,
+      "triggerPrecision": 1,
+      "triggerF1": 1,
+      "tasksPassed": 3,
+      "tasksTotal": 3,
+      "avgBaselinePassAt1": 43,
+      "avgCurrentPassAt1": 93.67,
+      "deltaPassAt1": 50.67,
       "driftStatus": "healthy"
     },
     {
@@ -1066,8 +1397,8 @@
     const FALLBACK_PACKS = /* PACKS_DATA:START */
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T17:55:08.513Z",
-  "packCount": 16,
+  "generatedAt": "2026-11-28T18:39:42.028Z",
+  "packCount": 19,
   "packs": [
     {
       "id": "strategy",
@@ -1080,7 +1411,6 @@
         "architect"
       ],
       "plugins": [
-        "atomic-core",
         "atomic-secops",
         "dxc-strategy-presales"
       ]
@@ -1340,10 +1670,1300 @@
         "atomic-secops",
         "dxc-qa-launch-growth"
       ]
+    },
+    {
+      "id": "cloud-data-ai",
+      "displayName": "Cloud, Data & Enterprise AI",
+      "description": "Azure Cloud, Databricks/Fabric, Coveo AI Search & Context Architecture.",
+      "platform": "universal",
+      "generation": "modern",
+      "roles": [
+        "cloud",
+        "data-ai",
+        "architect"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-cloud-data-ai"
+      ]
+    },
+    {
+      "id": "managed-ops",
+      "displayName": "Managed Operations & Value Realization",
+      "description": "24x7 Managed SRE Support, Value Realization QBRs & Co-Delivery.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "ops",
+        "qa",
+        "growth"
+      ],
+      "plugins": [
+        "atomic-secops",
+        "dxc-managed-ops"
+      ]
+    },
+    {
+      "id": "agency-operator",
+      "displayName": "1-Human-Operator Full Agency Command",
+      "description": "Default delegation command center combining core skillshift, SecOps guardrails, strategy/presales, and BA delivery governance.",
+      "platform": "universal",
+      "generation": "universal",
+      "roles": [
+        "strategy",
+        "ba",
+        "architect"
+      ],
+      "plugins": [
+        "atomic-core",
+        "atomic-secops",
+        "dxc-ba-delivery",
+        "dxc-strategy-presales"
+      ]
     }
   ]
 }
     /* PACKS_DATA:END */;
+
+    const FALLBACK_TEAM = /* TEAM_DATA:START */
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-28T18:39:42.028Z",
+  "pluginCount": 17,
+  "plugins": [
+    {
+      "name": "atomic-core",
+      "displayName": "Atomic Core (Skill Authoring, Compiler & SkillShift)",
+      "version": "1.0.0",
+      "description": "Core skill-authoring discipline, SkillsBench token budgets, 6-target AAIF compilation, and SkillShift drift auditing for atomic-dx maintainers.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "architect",
+        "dev"
+      ],
+      "skills": [
+        "skill-author-eval",
+        "multi-runtime-compiler",
+        "skillshift-drift-audit"
+      ],
+      "agents": [
+        "agency-engagement-director"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": false
+      },
+      "source": "plugins/core/atomic-core"
+    },
+    {
+      "name": "atomic-secops",
+      "displayName": "Atomic SecOps (Client Isolation, Toxic-Flow & PCI Guardrails)",
+      "version": "1.0.0",
+      "description": "Mandatory enterprise safety floor across all 16 DXC packs: PreToolUse client-workspace isolation hook, toxic-flow capability auditing, and PCI/PII egress verification.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "architect",
+        "dev",
+        "qa"
+      ],
+      "skills": [
+        "client-isolation-guard",
+        "toxic-skills-auditor",
+        "pci-pii-egress-check"
+      ],
+      "agents": [
+        "secops-reviewer"
+      ],
+      "hookCount": 1,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/core/atomic-secops"
+    },
+    {
+      "name": "dxc-agentic-commerce",
+      "displayName": "Agentic Commerce (UCP / ACP / MCP)",
+      "version": "1.0.0",
+      "description": "Enterprise B2B/B2C agentic commerce protocols (Google/Shopify/Visa/Mastercard UCP, OpenAI/Stripe/Meta ACP delegated payment tokens, MCP Storefront bridges), ERP/PIM/OMS/Tax/PSP mesh contracts, and real-time SKU/tier pricing feed audits.",
+      "platform": "universal",
+      "generation": "modern",
+      "supportedVersions": [
+        "UCP-2026",
+        "ACP-2026",
+        "MCP-2025-11",
+        "OrderCloud",
+        "commercetools",
+        "Shopify-Plus"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "commerce",
+        "architect",
+        "dev"
+      ],
+      "skills": [
+        "agentic-checkout-ucp-acp",
+        "composable-commerce-mesh",
+        "catalog-pricing-feed-audit"
+      ],
+      "agents": [
+        "commerce-erp-architect"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": true,
+        "readOnly": false
+      },
+      "source": "plugins/cross-cutting/dxc-agentic-commerce"
+    },
+    {
+      "name": "dxc-ba-delivery",
+      "displayName": "DXC Business Analysis & Delivery Governance",
+      "version": "1.0.0",
+      "description": "Enterprise delivery lifecycle toolkit: INVEST user stories with Gherkin acceptance criteria, executive SteerCo RAID reporting, and UAT/cutover runbook orchestration.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "ba",
+        "qa"
+      ],
+      "skills": [
+        "dxc-story-ac-craft",
+        "exec-steerco-raid",
+        "uat-cutover-orchestrator"
+      ],
+      "agents": [
+        "delivery-ba-lead"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/team/dxc-ba-delivery"
+    },
+    {
+      "name": "dxc-cloud-data-ai",
+      "displayName": "DXC Cloud, Data, Coveo Search & Enterprise AI",
+      "version": "1.0.0",
+      "description": "Enterprise Azure cloud architecture (Front Door, Private Link, Bicep/Terraform IaC, FinOps), Databricks and Microsoft Fabric lakehouse/CDP pipelines, Enterprise AI Context Architecture with OCR/NER document-to-ERP automation, and Coveo AI Search & Relevance for headless DXPs.",
+      "platform": "universal",
+      "generation": "modern",
+      "supportedVersions": [
+        "Azure 2026 (Bicep/AKS/Front Door)",
+        "Databricks / Microsoft Fabric",
+        "Coveo AI Search & Relevance",
+        "Enterprise AI Context Architecture"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "cloud",
+        "data-ai",
+        "architect"
+      ],
+      "skills": [
+        "azure-dxc-cloud-arch",
+        "enterprise-data-ai-context",
+        "coveo-enterprise-search"
+      ],
+      "agents": [
+        "cloud-data-ai-architect"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": true,
+        "readOnly": false
+      },
+      "source": "plugins/cross-cutting/dxc-cloud-data-ai"
+    },
+    {
+      "name": "dxc-composable-fe",
+      "displayName": "Composable Frontend & Edge Storefront",
+      "version": "1.0.0",
+      "description": "Multi-brand Next.js App Router storefronts with ISR/PPR, webhook cache-tag invalidation, edge cart state, sub-second LCP budgets, and anti-AI-slop semantic design token craft.",
+      "platform": "universal",
+      "generation": "modern",
+      "supportedVersions": [
+        "Next.js-15",
+        "Next.js-16",
+        "React-19",
+        "Lit-3",
+        "Tailwind-4"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "frontend",
+        "ux"
+      ],
+      "skills": [
+        "dxc-edge-storefront",
+        "atomic-ui-craft"
+      ],
+      "agents": [
+        "composable-fe-lead"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/cross-cutting/dxc-composable-fe"
+    },
+    {
+      "name": "dxc-managed-ops",
+      "displayName": "DXC Managed SRE, Value Realization & Co-Delivery",
+      "version": "1.0.0",
+      "description": "24x7 enterprise Managed SRE operations (SLA runbooks, synthetic monitoring, predictive downtime triage, OpenTelemetry/App Insights alerts, zero-downtime cumulative security patching), executive Value Realization QBR scorecards, and zero-lock-in Client Co-Delivery enablement.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "24x7 Enterprise SLA",
+        "OpenTelemetry / App Insights",
+        "QBR Value Realization",
+        "Co-Delivery Enablement"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "ops",
+        "qa",
+        "growth"
+      ],
+      "skills": [
+        "managed-sre-incident-ops",
+        "value-realization-qbr",
+        "client-codelivery-enablement"
+      ],
+      "agents": [
+        "managed-ops-sre-lead"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": false
+      },
+      "source": "plugins/cross-cutting/dxc-managed-ops"
+    },
+    {
+      "name": "dxc-migration-data",
+      "displayName": "Cross-DXP Content ETL & SEO Redirect Parity",
+      "version": "1.0.0",
+      "description": "Idempotent, resumable cross-DXP content, SKU, B2B account, and DAM asset ETL pipelines with link rewriting, plus 100k+ URL pre/post SEO 301 redirect, hreflang, canonical, and crawl-budget parity checks.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "Sitecore-XP-to-XMCloud",
+        "Optimizely-12-to-13",
+        "Umbraco-13-to-17",
+        "Multi-DXP"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "migration",
+        "dev",
+        "qa"
+      ],
+      "skills": [
+        "content-catalog-etl",
+        "seo-redirect-parity"
+      ],
+      "agents": [
+        "migration-factory-lead"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": false
+      },
+      "source": "plugins/cross-cutting/dxc-migration-data"
+    },
+    {
+      "name": "dxc-optimizely",
+      "displayName": "DXC Optimizely Modern (CMS 13, SaaS, Graph, Commerce 15)",
+      "version": "1.0.0",
+      "description": "Modern Optimizely DXP engineering for CMS 13 (.NET 10), SaaS CMS, Visual Builder, Optimizely Graph, Opti ID, Commerce Connect 15, Configured Commerce, and Mark AI.",
+      "platform": "optimizely",
+      "generation": "modern",
+      "supportedVersions": [
+        "Optimizely CMS 13 (.NET 10)",
+        "Optimizely SaaS CMS",
+        "Optimizely Graph",
+        "Commerce Connect 15",
+        "Configured Commerce (.NET 10)",
+        "Mark AI"
+      ],
+      "conflictsWith": [
+        "dxc-optimizely-legacy"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "commerce",
+        "qa"
+      ],
+      "skills": [
+        "optimizely-cms13-graph-arch",
+        "optimizely-commerce-15-configured",
+        "optimizely-mark-experimentation-geo"
+      ],
+      "agents": [
+        "optimizely-arch-reviewer"
+      ],
+      "hookCount": 1,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": true,
+        "readOnly": false
+      },
+      "source": "plugins/platforms/optimizely/dxc-optimizely"
+    },
+    {
+      "name": "dxc-optimizely-legacy",
+      "displayName": "DXC Optimizely Legacy & Upgrade Bridge (CMS 11/12, Find -> CMS 13)",
+      "version": "1.0.0",
+      "description": "Legacy Optimizely CMS 11/12 stabilization, Commerce 14 BinaryFormatter remediation (14.46+), EPiServer.Find audit, and CMS 13 (.NET 10) + Optimizely Graph upgrade bridge.",
+      "platform": "optimizely",
+      "generation": "legacy",
+      "supportedVersions": [
+        "Optimizely CMS 11 (.NET Framework EOL Apr 2026)",
+        "Optimizely CMS 12 (.NET 8 EOL Nov 2026)",
+        "Optimizely Commerce 14 (14.46+ .NET 10 bridge)",
+        "EPiServer.Find"
+      ],
+      "conflictsWith": [
+        "dxc-optimizely"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "migration",
+        "qa"
+      ],
+      "skills": [
+        "optimizely-cms11-12-maint",
+        "optimizely-find-to-graph-migrator",
+        "optimizely-12-to-13-bridge"
+      ],
+      "agents": [
+        "optimizely-legacy-specialist"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/platforms/optimizely/dxc-optimizely-legacy"
+    },
+    {
+      "name": "dxc-qa-launch-growth",
+      "displayName": "QA Launch Gate, CRO Analytics & Eval Scorecard",
+      "version": "1.0.0",
+      "description": "Enterprise release readiness gates (E2E checkout, WCAG 2.2 AA, CWV/LCP, Black Friday load testing, PCI/GDPR/OWASP headers), GA4/CDP & SRM experimentation analytics, 2026 GEO JSON-LD graphs, and interactive regression Scorecard workflows.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "WCAG-2.2-AA",
+        "GA4",
+        "OWASP-ASVS",
+        "Schema.org-2026"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "qa",
+        "growth"
+      ],
+      "skills": [
+        "peak-launch-gate",
+        "cro-analytics-geo",
+        "launch-eval-scorecard"
+      ],
+      "agents": [
+        "launch-readiness-auditor"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/cross-cutting/dxc-qa-launch-growth"
+    },
+    {
+      "name": "dxc-sitecore",
+      "displayName": "SitecoreAI & XM Cloud (Modern)",
+      "version": "1.0.0",
+      "description": "Modern SitecoreAI, XM Cloud, Content SDK 1.x+ (Next.js App Router, Experience Edge), OrderCloud B2B/B2C commerce, and Developer/Marketer MCP workflows.",
+      "platform": "sitecore",
+      "generation": "modern",
+      "supportedVersions": [
+        "SitecoreAI",
+        "XM Cloud",
+        "Sitecore Content SDK 1.x",
+        "OrderCloud"
+      ],
+      "conflictsWith": [
+        "dxc-sitecore-legacy"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "commerce",
+        "qa"
+      ],
+      "skills": [
+        "sitecore-content-sdk-arch",
+        "sitecore-ordercloud-b2b",
+        "sitecore-mcp-orchestrator"
+      ],
+      "agents": [
+        "sitecore-arch-reviewer"
+      ],
+      "hookCount": 1,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": true,
+        "readOnly": false
+      },
+      "source": "plugins/platforms/sitecore/dxc-sitecore"
+    },
+    {
+      "name": "dxc-sitecore-legacy",
+      "displayName": "DXC Sitecore Legacy (XP / XM 9–10.4)",
+      "version": "1.0.0",
+      "description": "DXC Sitecore Legacy (dxc-sitecore-legacy): Sitecore XP/XM 9.x-10.4.1 (Helix, MVC, SXA, JSS, net48) maintenance, December 2026 EOL risk triage, and migration bridge to SitecoreAI Content SDK 1.x+.",
+      "platform": "sitecore",
+      "generation": "legacy",
+      "supportedVersions": [
+        "Sitecore XP 9.x",
+        "Sitecore XP 10.0-10.1 (EOL Dec 31 2026)",
+        "Sitecore XP 10.2-10.3",
+        "Sitecore XP 10.4.1",
+        "Sitecore JSS Legacy"
+      ],
+      "conflictsWith": [
+        "dxc-sitecore"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "migration",
+        "qa"
+      ],
+      "skills": [
+        "sitecore-xp-helix-maint",
+        "sitecore-xp-eol-triage",
+        "sitecore-xp-to-sitecoreai-bridge"
+      ],
+      "agents": [
+        "sitecore-legacy-specialist"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": false
+      },
+      "source": "plugins/platforms/sitecore/dxc-sitecore-legacy"
+    },
+    {
+      "name": "dxc-strategy-presales",
+      "displayName": "DXC Strategy & Presales (RFP, Platform Selection & SOW Sizing)",
+      "version": "1.0.0",
+      "description": "Enterprise presales and digital strategy toolkit: RFP discovery synthesis, DXP/commerce platform selection matrix, and deterministic SOW footprint estimation.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "strategy",
+        "architect"
+      ],
+      "skills": [
+        "rfp-discovery-synthesizer",
+        "dxc-platform-selector",
+        "sow-sizing-estimator"
+      ],
+      "agents": [
+        "strategy-presales-partner"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/team/dxc-strategy-presales"
+    },
+    {
+      "name": "dxc-umbraco",
+      "displayName": "Umbraco 17 LTS & Bellissima (Modern)",
+      "version": "1.0.0",
+      "description": "Modern Umbraco 17 LTS (.NET 10) and Umbraco 18 STS plugin covering Bellissima Lit + TypeScript backoffice extensions, Content Delivery API, Umbraco Compose, Umbraco Commerce 17.3+/18.1+, and @umbraco-cms/mcp-hosted MCP chaining.",
+      "platform": "umbraco",
+      "generation": "modern",
+      "supportedVersions": [
+        "Umbraco 17 LTS (.NET 10)",
+        "Umbraco 18 STS",
+        "Bellissima (Lit + TypeScript)",
+        "Umbraco Compose",
+        "Umbraco Commerce 17.3+ / 18.1+"
+      ],
+      "conflictsWith": [
+        "dxc-umbraco-legacy"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "frontend",
+        "commerce",
+        "qa"
+      ],
+      "skills": [
+        "umbraco-17-lts-compose",
+        "umbraco-bellissima-commerce",
+        "umbraco-mcp-chaining-ops"
+      ],
+      "agents": [
+        "umbraco-arch-reviewer"
+      ],
+      "hookCount": 1,
+      "capabilities": {
+        "humanApprovalRequired": true,
+        "externalNetworkEgress": true,
+        "readOnly": false
+      },
+      "source": "plugins/platforms/umbraco/dxc-umbraco"
+    },
+    {
+      "name": "dxc-umbraco-legacy",
+      "displayName": "Umbraco 8/10/13 LTS & v17 Upgrade Bridge (Legacy)",
+      "version": "1.0.0",
+      "description": "Legacy Umbraco 8, 10, and 13 LTS maintenance and upgrade bridge plugin covering .NET 8 / Umbraco 13 Dec 14 2026 EOL and XLTS triage, AngularJS App_Plugins inventory, and Umbraco 13 to Umbraco 17 LTS (.NET 10 + Bellissima Lit) migration.",
+      "platform": "umbraco",
+      "generation": "legacy",
+      "supportedVersions": [
+        "Umbraco 8 (.NET Framework EOL Feb 2025)",
+        "Umbraco 10 (EOL Jun 2025)",
+        "Umbraco 13 LTS (EOL Dec 14 2026 / XLTS)"
+      ],
+      "conflictsWith": [
+        "dxc-umbraco"
+      ],
+      "roles": [
+        "architect",
+        "dev",
+        "migration",
+        "qa"
+      ],
+      "skills": [
+        "umbraco-8-10-13-eol-maint",
+        "umbraco-angularjs-inventory",
+        "umbraco-13-to-17-bridge"
+      ],
+      "agents": [
+        "umbraco-legacy-specialist"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/platforms/umbraco/dxc-umbraco-legacy"
+    },
+    {
+      "name": "dxc-ux-design-systems",
+      "displayName": "DXC UX & Atomic Design Systems",
+      "version": "1.0.0",
+      "description": "Vendor-neutral Atomic Design content modeling, Figma-to-schema translation, checkout IA teardown, and WCAG 2.2 AA inclusive design governance.",
+      "platform": "universal",
+      "generation": "universal",
+      "supportedVersions": [
+        "AAIF-1.0",
+        "2026-DXC"
+      ],
+      "conflictsWith": [],
+      "roles": [
+        "ux",
+        "frontend"
+      ],
+      "skills": [
+        "atomic-design-to-schema",
+        "ux-ia-checkout-teardown",
+        "wcag-inclusive-design"
+      ],
+      "agents": [
+        "ux-design-director"
+      ],
+      "hookCount": 0,
+      "capabilities": {
+        "humanApprovalRequired": false,
+        "externalNetworkEgress": false,
+        "readOnly": true
+      },
+      "source": "plugins/team/dxc-ux-design-systems"
+    }
+  ]
+}
+    /* TEAM_DATA:END */;
+
+    const FALLBACK_PLAYBOOKS = /* PLAYBOOKS_DATA:START */
+{
+  "playbookCount": 5,
+  "playbooks": [
+    {
+      "$schema": "../schemas/playbook.schema.json",
+      "id": "azure-data-ai-search",
+      "title": "Azure Cloud, Databricks/Fabric AI Context & Coveo Search",
+      "summary": "Provisions resilient Azure landing zones with FinOps controls, governs Databricks/Microsoft Fabric AI context and OCR/NER pipelines, configures Coveo AI Search & merchandising relevance, passes SecOps review, and hands off to Managed SRE Ops.",
+      "clientOutcomes": [
+        "High-availability Azure Front Door + Private Link + AKS/App Service topology sized for peak transactional scale and FinOps budgets",
+        "Governed enterprise AI Context Architecture over Databricks/Fabric lakehouses with PII redaction and OCR/NER document-to-ERP automation",
+        "Coveo AI Search & Commerce merchandising relevance pipelines integrated cleanly with Sitecore, Optimizely, or Umbraco"
+      ],
+      "triggerKeywords": [
+        "azure",
+        "cloud",
+        "finops",
+        "databricks",
+        "fabric",
+        "coveo",
+        "search",
+        "ai context",
+        "rag",
+        "ocr",
+        "ner",
+        "lakehouse"
+      ],
+      "recommendedPacks": [
+        "agency-operator",
+        "cloud-data-ai",
+        "managed-ops"
+      ],
+      "estimatedHumanCheckpoints": 2,
+      "phases": [
+        {
+          "step": 1,
+          "id": "azure-landing-zone-finops",
+          "title": "Azure Landing Zone, Private Link & FinOps Architecture",
+          "ownerAgent": "cloud-data-ai-architect",
+          "parallelWith": [],
+          "inputs": [
+            "Traffic/order throughput projections, RPO/RTO SLAs, and regional compliance constraints",
+            "Target DXP hosting topology (XM Cloud/SitecoreAI, Optimizely PaaS/SaaS, or Umbraco Cloud/Azure)"
+          ],
+          "outputs": [
+            "Bicep/Terraform landing zone spec (Azure Front Door, WAF, Private Link, Managed Identity, AKS/App Service)",
+            "Monthly FinOps budget model with autoscaling ceiling alerts"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-cloud-data-ai/skills/azure-dxc-cloud-arch/scripts/check-azure-readiness.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Approve Azure regional topology, Private Link network boundaries, and FinOps monthly spend ceiling before provisioning data and AI pipelines."
+        },
+        {
+          "step": 2,
+          "id": "databricks-ai-context-ocr",
+          "title": "Databricks/Fabric AI Context Governance & OCR/NER Pipeline",
+          "ownerAgent": "cloud-data-ai-architect",
+          "parallelWith": [
+            "coveo-ai-search-relevance"
+          ],
+          "inputs": [
+            "Enterprise CDP/ERP data sources and unstructured document streams (POs, invoices, spec sheets)",
+            "AI privacy, tenant isolation, and RAG/MCP grounding policies"
+          ],
+          "outputs": [
+            "Medallion lakehouse & governed AI Context contract with PII/tenant ACL enforcement",
+            "Document-to-ERP OCR/NER extraction and confidence-threshold human-escalation pipeline"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-cloud-data-ai/skills/enterprise-data-ai-context/scripts/check-ai-context-governance.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 3,
+          "id": "coveo-ai-search-relevance",
+          "title": "Coveo AI Search Indexing, ML Relevance & Merchandising",
+          "ownerAgent": "cloud-data-ai-architect",
+          "parallelWith": [
+            "databricks-ai-context-ocr"
+          ],
+          "inputs": [
+            "DXP content/catalog feeds and B2B entitlement/security cache rules",
+            "Top search queries, zero-result logs, and commerce merchandising KPIs"
+          ],
+          "outputs": [
+            "Coveo query pipelines, ML Automatic Relevance Tuning (ART) & query suggestions",
+            "Atomic/Headless search UI integration spec for Sitecore/Optimizely/Umbraco"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-cloud-data-ai/skills/coveo-enterprise-search/scripts/check-coveo-pipeline.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 4,
+          "id": "cloud-ai-secops-review",
+          "title": "SecOps Toxic-Flow, Secret & Data Egress Review",
+          "ownerAgent": "secops-reviewer",
+          "parallelWith": [],
+          "inputs": [
+            "Azure IaC manifests, Databricks/Fabric RAG ACLs, and Coveo security identities",
+            "Key Vault / Managed Identity secret bindings"
+          ],
+          "outputs": [
+            "Toxic-flow and egress hygiene verification report",
+            "Zero-static-secret and tenant-ACL attestation"
+          ],
+          "verifierCommand": "node plugins/core/atomic-secops/skills/toxic-skills-auditor/scripts/check-toxic-flow.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Confirm AI RAG/Coveo index permissions enforce tenant/buyer-group ACLs and zero raw PII/secrets leak across boundaries."
+        },
+        {
+          "step": 5,
+          "id": "sre-ops-handoff",
+          "title": "24x7 Telemetry, Synthetic Probes & Managed Ops Handoff",
+          "ownerAgent": "managed-ops-sre-lead",
+          "parallelWith": [],
+          "inputs": [
+            "Azure App Insights / OpenTelemetry dashboards, FinOps alerts, and Coveo/Databricks SLIs"
+          ],
+          "outputs": [
+            "24x7 SRE escalation runbook, SLO error-budget alerts, and client co-delivery handoff checklist"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs",
+          "humanApprovalGate": false
+        }
+      ]
+    },
+    {
+      "$schema": "../schemas/playbook.schema.json",
+      "id": "legacy-eol-modernization",
+      "title": "Legacy DXP EOL Triage & Zero-Downtime Modernization",
+      "summary": "Detects Sitecore XP 9-10.4, Optimizely CMS 11/12 + Find, and Umbraco 8/10/13 LTS estates facing 2026 EOL cliffs, enforces SecOps isolation, inventories legacy debt, and executes parallel target-platform + ETL/301 migration.",
+      "clientOutcomes": [
+        "Automated codebase detection of legacy TFMs (net48/net8), EOL packages, and recommended upgrade bridge pack",
+        "Zero cross-contamination between legacy source APIs and modern SitecoreAI, Optimizely CMS 13, or Umbraco 17 LTS targets",
+        "SHA-256 verified content/DAM ETL parity and 100k+ URL 301 redirect protection with zero organic traffic drop"
+      ],
+      "triggerKeywords": [
+        "eol",
+        "legacy",
+        "upgrade",
+        "modernization",
+        "sitecore xp",
+        "umbraco 13",
+        "cms 12",
+        "episerver find",
+        "angularjs",
+        "migrate",
+        "301"
+      ],
+      "recommendedPacks": [
+        "agency-operator",
+        "sitecore-migrate",
+        "optimizely-migrate",
+        "umbraco-migrate",
+        "migration"
+      ],
+      "estimatedHumanCheckpoints": 2,
+      "phases": [
+        {
+          "step": 1,
+          "id": "estate-detection",
+          "title": "Automated DXP Estate & EOL Cliff Detection",
+          "ownerAgent": "agency-engagement-director",
+          "parallelWith": [],
+          "inputs": [
+            "Target client solution directory (.sln, .csproj, packages.config, package.json, App_Plugins)"
+          ],
+          "outputs": [
+            "Deterministic Estate Detection report (platform, generation, TFMs, EOL flags, recommended bridge pack)"
+          ],
+          "verifierCommand": "npx tsx packages/cli/src/cli.ts detect benchmarks/fixtures/sitecore-xp-10-4 --json",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 2,
+          "id": "eol-secops-audit",
+          "title": "SecOps Workspace Isolation & EOL Security Audit",
+          "ownerAgent": "secops-reviewer",
+          "parallelWith": [],
+          "inputs": [
+            "Estate Detection report and client workspace configuration",
+            "Legacy dependency graph (BinaryFormatter, net48 CVEs, secret/config hygiene)"
+          ],
+          "outputs": [
+            "Client-isolated workspace (.atomic-dx.json, .agents/plugins.json) with strict boundary rules",
+            "EOL security remediation & PCI/PII egress clearance report"
+          ],
+          "verifierCommand": "node plugins/core/atomic-secops/skills/pci-pii-egress-check/scripts/check-egress-hygiene.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Approve legacy-to-modern workspace isolation boundaries, EOL remediation scope (XLTS bridge vs direct replatform), and credential handling rules."
+        },
+        {
+          "step": 3,
+          "id": "legacy-code-inventory",
+          "title": "Legacy Helix / EPiServer.Find / AngularJS Inventory",
+          "ownerAgent": "sitecore-legacy-specialist",
+          "parallelWith": [],
+          "inputs": [
+            "Legacy source repository and App_Plugins / Helix / Find configuration",
+            "Active production sitemap and URL traffic baseline"
+          ],
+          "outputs": [
+            "Component & serialization inventory (Glass.Mapper/MVC, EPiServer.Find facets, AngularJS package.manifest)",
+            "Target-state Atomic content model parity mapping"
+          ],
+          "verifierCommand": "node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 4,
+          "id": "parallel-platform-build",
+          "title": "Modern Target Platform Architecture & Codegen",
+          "ownerAgent": "sitecore-arch-reviewer",
+          "parallelWith": [
+            "parallel-etl-301-parity"
+          ],
+          "inputs": [
+            "Canonical Atomic content model and legacy component inventory",
+            "Target modern pack guardrails (Content SDK 1.x / CMS 13 Graph / Umbraco 17 Bellissima)"
+          ],
+          "outputs": [
+            "Clean-room modern DXP templates, Graph/Delivery schemas, and Next.js/Lit components",
+            "Zero-legacy-bleed verification report"
+          ],
+          "verifierCommand": "node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-content-sdk-arch/scripts/check-content-sdk.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 5,
+          "id": "parallel-etl-301-parity",
+          "title": "Resumable Content/DAM ETL & 100k+ URL 301 Parity",
+          "ownerAgent": "migration-factory-lead",
+          "parallelWith": [
+            "parallel-platform-build"
+          ],
+          "inputs": [
+            "Source content/DAM exports and canonical target schema",
+            "Production URL inventory, hreflang maps, and canonical rules"
+          ],
+          "outputs": [
+            "Idempotent SHA-256 checkpointed ETL manifest and media parity log",
+            "Loop-free 301 redirect map and pre/post crawl parity matrix"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-migration-data/skills/seo-redirect-parity/scripts/check-redirect-parity.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 6,
+          "id": "modernization-launch-gate",
+          "title": "Cutover Dry-Run, Peak Launch Gate & DNS Switch",
+          "ownerAgent": "launch-readiness-auditor",
+          "parallelWith": [],
+          "inputs": [
+            "Modern platform build, ETL parity ledger, and 301 redirect verification",
+            "WCAG 2.2 AA, CWV/LCP, OWASP headers, and rollback runbook"
+          ],
+          "outputs": [
+            "Signed Launch Readiness scorecard and DNS TTL cutover checklist",
+            "Production go-live & rollback verification pack"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-qa-launch-growth/skills/peak-launch-gate/scripts/run-launch-gate.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Authorize production DNS cutover after verifying 0 redirect loops, 100% ETL SHA-256 parity, CWV/WCAG pass, and tested rollback."
+        }
+      ]
+    },
+    {
+      "$schema": "../schemas/playbook.schema.json",
+      "id": "managed-ops-qbr",
+      "title": "24x7 Managed SRE Ops, Drift Audit & Value Realization QBR",
+      "summary": "Operates continuous 24x7 SRE incident prevention, cumulative security patching and SkillShift drift audits, executive Value Realization QBR scorecards, and structured client co-delivery enablement.",
+      "clientOutcomes": [
+        "Proactive 24x7 SLA adherence via synthetic probes, OpenTelemetry SLOs, and zero-downtime security patching",
+        "Verified AI agent/skill quality with zero SkillShift regression across model updates",
+        "Executive QBR scorecard proving conversion, CWV, search relevance, and editorial velocity ROI alongside client team enablement"
+      ],
+      "triggerKeywords": [
+        "managed ops",
+        "sre",
+        "24x7",
+        "sla",
+        "qbr",
+        "value realization",
+        "co-delivery",
+        "patch",
+        "incident",
+        "drift",
+        "telemetry"
+      ],
+      "recommendedPacks": [
+        "agency-operator",
+        "managed-ops",
+        "launch-growth"
+      ],
+      "estimatedHumanCheckpoints": 2,
+      "phases": [
+        {
+          "step": 1,
+          "id": "sre-sla-predictive-alerting",
+          "title": "24x7 SRE SLA Baseline & Predictive Incident Triage",
+          "ownerAgent": "managed-ops-sre-lead",
+          "parallelWith": [],
+          "inputs": [
+            "Production App Insights / OpenTelemetry traces, uptime SLOs, and synthetic checkout/search probes",
+            "Last quarter incident log and error-budget burn rate"
+          ],
+          "outputs": [
+            "SLA readiness & predictive alerting matrix (P1/P2 escalation, saturation thresholds)",
+            "Zero-downtime cumulative security patch schedule"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/managed-sre-incident-ops/scripts/check-sla-readiness.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 2,
+          "id": "secops-patch-drift-audit",
+          "title": "Security Patch Hygiene & SkillShift Eval Drift Audit",
+          "ownerAgent": "secops-reviewer",
+          "parallelWith": [
+            "value-realization-qbr-scorecard"
+          ],
+          "inputs": [
+            "Installed plugin/agent suite, SkillsBench budgets, and eval harness baselines",
+            "Dependency CVE scan and client workspace isolation audit"
+          ],
+          "outputs": [
+            "Security & SkillsBench audit attestation (0 errors, 0 toxic-flow leaks)",
+            "SkillShift drift report confirming deltaPassAt1 >= +2pp across target models"
+          ],
+          "verifierCommand": "node plugins/core/atomic-core/skills/skillshift-drift-audit/scripts/check-drift-thresholds.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Review CVE patch window and SkillShift drift audit; approve maintenance window or model-pinning adjustments if any skill shows drift."
+        },
+        {
+          "step": 3,
+          "id": "value-realization-qbr-scorecard",
+          "title": "Executive Value Realization QBR Scorecard & ROI Attribution",
+          "ownerAgent": "managed-ops-sre-lead",
+          "parallelWith": [
+            "secops-patch-drift-audit"
+          ],
+          "inputs": [
+            "GA4/CDP conversion telemetry, Core Web Vitals trends, Coveo/Graph search CTR, and author publish velocity",
+            "Baseline business case KPIs from SOW"
+          ],
+          "outputs": [
+            "QBR Value Realization Scorecard with ROI attribution and next-quarter optimization backlog",
+            "Experimentation & GEO citation growth summary"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/value-realization-qbr/scripts/check-qbr-scorecard.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 4,
+          "id": "codelivery-enablement-signoff",
+          "title": "Client Co-Delivery Enablement & Next-Quarter Charter",
+          "ownerAgent": "managed-ops-sre-lead",
+          "parallelWith": [],
+          "inputs": [
+            "QBR scorecard, engineering handoff rubrics, and editorial training completion metrics",
+            "Client team skill matrix and backlog priorities"
+          ],
+          "outputs": [
+            "Zero-lock-in co-delivery handoff & training readiness report",
+            "Signed QBR executive summary and next-quarter roadmap"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-managed-ops/skills/client-codelivery-enablement/scripts/check-handoff-readiness.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Approve QBR Value Realization report, next-quarter optimization roadmap, and client co-delivery ownership transitions."
+        }
+      ]
+    },
+    {
+      "$schema": "../schemas/playbook.schema.json",
+      "id": "multi-brand-b2b-commerce",
+      "title": "Multi-Brand OneWeb & B2B Agentic Commerce Launch",
+      "summary": "Delivers OneWeb multi-brand DXP foundations with OrderCloud/Configured Commerce B2B PunchOut, LTL freight, ERP circuit-breakers, UCP/ACP agentic checkout, composable Next.js storefronts, and peak-load launch gating.",
+      "clientOutcomes": [
+        "Single OneWeb Atomic Design system powering multiple brands, locales, and tenant design tokens",
+        "Enterprise B2B capabilities: Buyer Groups, Cost Centers, cXML/OCI PunchOut, Avalara/Vertex tax exemptions, LTL freight, and ERP resilience",
+        "Agent-ready commerce via UCP discovery, ACP delegated payment tokens, and sub-second ISR/PPR edge storefronts"
+      ],
+      "triggerKeywords": [
+        "b2b",
+        "commerce",
+        "ordercloud",
+        "configured commerce",
+        "punchout",
+        "ltl",
+        "ucp",
+        "acp",
+        "multi-brand",
+        "oneweb",
+        "checkout",
+        "erp"
+      ],
+      "recommendedPacks": [
+        "agency-operator",
+        "commerce",
+        "frontend",
+        "sitecore",
+        "optimizely",
+        "launch-growth"
+      ],
+      "estimatedHumanCheckpoints": 2,
+      "phases": [
+        {
+          "step": 1,
+          "id": "oneweb-atomic-schema",
+          "title": "OneWeb Multi-Brand Atomic Schema & Checkout IA",
+          "ownerAgent": "ux-design-director",
+          "parallelWith": [],
+          "inputs": [
+            "Multi-brand taxonomy, locale fallback matrix, and B2B buyer journey",
+            "WCAG 2.2 AA and Checkout IA conversion benchmarks"
+          ],
+          "outputs": [
+            "Multi-brand canonical atomic-content-model.json and token contract",
+            "Cross-DXP generated schemas and B2B checkout IA teardown"
+          ],
+          "verifierCommand": "node plugins/team/dxc-ux-design-systems/skills/ux-ia-checkout-teardown/scripts/check-checkout-ia.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 2,
+          "id": "dxp-tenant-foundation",
+          "title": "Multi-Brand DXP Tenant & Experience Edge Architecture",
+          "ownerAgent": "sitecore-arch-reviewer",
+          "parallelWith": [
+            "b2b-erp-agentic-commerce"
+          ],
+          "inputs": [
+            "OneWeb canonical atomic model and brand host/site definitions",
+            "Target modern DXP SDK constraints (Content SDK / CMS 13 / Umbraco 17)"
+          ],
+          "outputs": [
+            "Tenant-isolated site/cache-tag architecture and Graph/Edge schema",
+            "Multi-brand host routing and localization configuration"
+          ],
+          "verifierCommand": "node plugins/platforms/sitecore/dxc-sitecore/skills/sitecore-content-sdk-arch/scripts/check-content-sdk.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 3,
+          "id": "b2b-erp-agentic-commerce",
+          "title": "B2B OrderCloud/Configured Commerce, PunchOut & UCP/ACP Mesh",
+          "ownerAgent": "commerce-erp-architect",
+          "parallelWith": [
+            "dxp-tenant-foundation"
+          ],
+          "inputs": [
+            "Canonical commerce-contract.json (ERP, PIM, OMS, Tax, PSP mesh)",
+            "B2B contract pricing, cXML/OCI PunchOut, and UCP/ACP checkout policies"
+          ],
+          "outputs": [
+            "Hardened B2B RBAC, LTL split-shipment, Avalara/Vertex exemption, and ERP circuit-breaker spec",
+            "UCP/ACP delegated tokenized checkout & catalog pricing feed contract"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-agentic-commerce/skills/agentic-checkout-ucp-acp/scripts/validate-agentic-feed.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Confirm PCI zero-raw-card tokenization, ACP/UCP human-confirmation guardrails, B2B credit/approval limits, and ERP outage fallback pricing rules."
+        },
+        {
+          "step": 4,
+          "id": "composable-edge-storefront",
+          "title": "Multi-Brand Composable Next.js Edge Storefront & CWV Hardening",
+          "ownerAgent": "composable-fe-lead",
+          "parallelWith": [],
+          "inputs": [
+            "DXP tenant cache-tag contracts and UCP/ACP commerce APIs",
+            "Multi-brand semantic design tokens and LCP/INP/CLS budgets"
+          ],
+          "outputs": [
+            "App Router ISR/PPR storefront with webhook cache-tag invalidation and edge cart",
+            "Verified Core Web Vitals & semantic token compliance report"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-composable-fe/skills/dxc-edge-storefront/scripts/check-storefront-budget.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 5,
+          "id": "commerce-peak-launch-gate",
+          "title": "Peak-Load, PCI Egress, AEO/GEO & Launch Readiness Gate",
+          "ownerAgent": "launch-readiness-auditor",
+          "parallelWith": [],
+          "inputs": [
+            "E2E B2B/agentic checkout suite and Black Friday load test telemetry",
+            "GA4/CDP tracking, Schema.org Product/Offer JSON-LD, and OWASP headers"
+          ],
+          "outputs": [
+            "Peak Launch Gate go/no-go attestation and GEO structured-data audit",
+            "UAT cutover runbook with rollback triggers"
+          ],
+          "verifierCommand": "node plugins/team/dxc-ba-delivery/skills/uat-cutover-orchestrator/scripts/check-cutover-gate.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Approve production commerce cutover after verifying peak load SLA, PCI zero-PAN compliance, PunchOut/LTL E2E pass, and rollback readiness."
+        }
+      ]
+    },
+    {
+      "$schema": "../schemas/playbook.schema.json",
+      "id": "rfp-to-proposal",
+      "title": "RFP Discovery to Executive Proposal & SOW",
+      "summary": "Transforms raw enterprise DXP/commerce RFPs into platform selection matrices, canonical Atomic content models, B2B/Cloud/Search architecture blueprints, INVEST SOW sizing, and SteerCo approval packs.",
+      "clientOutcomes": [
+        "Defensible 3-year DXP & Commerce TCO comparison across SitecoreAI, Optimizely CMS 13, and Umbraco 17 LTS",
+        "Vendor-neutral canonical Atomic Design content model validated via cross-DXP codegen",
+        "Traceable effort breakdown, RAID log, and fixed/hybrid SOW ready for executive SteerCo sign-off"
+      ],
+      "triggerKeywords": [
+        "rfp",
+        "proposal",
+        "sow",
+        "presales",
+        "platform selection",
+        "tco",
+        "discovery",
+        "estimate",
+        "bid"
+      ],
+      "recommendedPacks": [
+        "agency-operator",
+        "strategy",
+        "design",
+        "delivery",
+        "cloud-data-ai"
+      ],
+      "estimatedHumanCheckpoints": 2,
+      "phases": [
+        {
+          "step": 1,
+          "id": "rfp-strategy-selection",
+          "title": "RFP Synthesis & DXP Platform Selection Matrix",
+          "ownerAgent": "strategy-presales-partner",
+          "parallelWith": [],
+          "inputs": [
+            "Client RFP PDF/brief and stakeholder interview notes",
+            "Target brand/tenant count, ERP/PIM constraints, and 3-year budget envelope"
+          ],
+          "outputs": [
+            "Structured discovery brief (discovery-brief.json)",
+            "Scored DXP & Commerce TCO platform recommendation (SitecoreAI / Optimizely / Umbraco)"
+          ],
+          "verifierCommand": "node plugins/team/dxc-strategy-presales/skills/rfp-discovery-synthesizer/scripts/validate-discovery-brief.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Confirm target DXP platform, OneWeb multi-brand tenant model, and 3-year license/cloud TCO assumptions before drafting architecture and SOW."
+        },
+        {
+          "step": 2,
+          "id": "canonical-atomic-schema",
+          "title": "Canonical Atomic Design Content & Component Contract",
+          "ownerAgent": "ux-design-director",
+          "parallelWith": [
+            "b2b-cloud-search-arch"
+          ],
+          "inputs": [
+            "Approved discovery brief and brand/channel inventory",
+            "Figma token specs and WCAG 2.2 AA accessibility targets"
+          ],
+          "outputs": [
+            "Canonical atomic-content-model.json conforming to schemas/atomic-content-model.schema.json",
+            "Cross-DXP generated starter artifacts and Gherkin feature stubs"
+          ],
+          "verifierCommand": "node plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/scripts/validate-atomic-schema.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 3,
+          "id": "b2b-cloud-search-arch",
+          "title": "B2B Commerce, Azure Cloud & AI Search Reference Architecture",
+          "ownerAgent": "cloud-data-ai-architect",
+          "parallelWith": [
+            "canonical-atomic-schema"
+          ],
+          "inputs": [
+            "Approved discovery brief and non-functional SLAs (peak orders/hr, RPO/RTO)",
+            "ERP/PunchOut/Tax/Search integration requirements"
+          ],
+          "outputs": [
+            "Azure landing zone, FinOps cost model, and Coveo/Graph search topology",
+            "B2B commerce & ERP circuit-breaker integration blueprint"
+          ],
+          "verifierCommand": "node plugins/cross-cutting/dxc-agentic-commerce/skills/composable-commerce-mesh/scripts/validate-mesh-contract.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 4,
+          "id": "ba-sow-effort-raid",
+          "title": "BA Work Breakdown, SOW Effort Sizing & RAID Register",
+          "ownerAgent": "delivery-ba-lead",
+          "parallelWith": [],
+          "inputs": [
+            "Canonical Atomic content model and component/template counts",
+            "B2B commerce, cloud, and search integration architecture"
+          ],
+          "outputs": [
+            "Deterministic SOW footprint & sprint staffing model",
+            "INVEST epic/story backlog with Gherkin ACs and SteerCo RAID register"
+          ],
+          "verifierCommand": "node plugins/team/dxc-strategy-presales/skills/sow-sizing-estimator/scripts/estimate-footprint.mjs",
+          "humanApprovalGate": false
+        },
+        {
+          "step": 5,
+          "id": "steerco-proposal-gate",
+          "title": "Executive SteerCo Proposal & Risk Sign-Off",
+          "ownerAgent": "agency-engagement-director",
+          "parallelWith": [],
+          "inputs": [
+            "Scored platform TCO brief, Atomic schema, cloud/commerce blueprint, and SOW sizing",
+            "RAID register and SecOps isolation boundary checklist"
+          ],
+          "outputs": [
+            "Client-ready executive proposal deck outline and SOW pricing schedule",
+            "Signed SteerCo commercial & risk approval record"
+          ],
+          "verifierCommand": "node plugins/team/dxc-ba-delivery/skills/exec-steerco-raid/scripts/check-raid-register.mjs",
+          "humanApprovalGate": true,
+          "gatePrompt": "Approve commercial SOW scope, delivery milestones, margin/contingency assumptions, and RAID mitigations prior to client submission."
+        }
+      ]
+    }
+  ]
+}
+    /* PLAYBOOKS_DATA:END */;
 
     const CANONICAL_MODEL = {
       schemaVersion: "1.0.0",
@@ -1437,9 +3057,13 @@
 
     let currentReport = FALLBACK_SCORECARD;
     let currentPacks = FALLBACK_PACKS;
+    let currentTeam = FALLBACK_TEAM;
+    let currentPlaybooks = FALLBACK_PLAYBOOKS.playbooks;
     let filteredPlugins = [];
-    let selectedPackId = "sitecore";
+    let selectedPackId = "agency-operator";
     let selectedRuntime = "antigravity";
+    let selectedDiscipline = "All";
+    let selectedPlaybookId = "rfp-to-proposal";
 
     function inferPlatform(pluginName) {
       if (FALLBACK_META[pluginName]) return FALLBACK_META[pluginName].platform;
@@ -1452,7 +3076,7 @@
     function inferGeneration(pluginName) {
       if (FALLBACK_META[pluginName]) return FALLBACK_META[pluginName].generation;
       if (pluginName.includes("legacy")) return "legacy";
-      if (pluginName.includes("strategy") || pluginName.includes("ux") || pluginName.includes("ba") || pluginName.includes("qa") || pluginName.includes("migration")) {
+      if (pluginName.includes("strategy") || pluginName.includes("ux") || pluginName.includes("ba") || pluginName.includes("qa") || pluginName.includes("migration") || pluginName.includes("managed-ops")) {
         return "universal";
       }
       return "modern";
@@ -1712,7 +3336,7 @@
         '</tbody></table>';
     }
 
-    /* ---------- TAB 2: ROLE + GENERATION PACK EXPLORER ---------- */
+    /* ---------- TAB 2: 19-PACK EXPLORER ---------- */
     function buildInstallCommands(pack, runtime) {
       const plugins = pack.plugins || [];
       if (runtime === "antigravity") {
@@ -2044,30 +3668,10 @@
       }, null, 2);
 
       const cards = [
-        {
-          id: "sitecore",
-          title: "SitecoreAI Content SDK 1.x",
-          badge: "TSX + SCS · Zero @sitecore-jss",
-          code: renderSitecorePreview(entity)
-        },
-        {
-          id: "optimizely",
-          title: "Optimizely CMS 13 (.NET 10)",
-          badge: "C# + Graph · Zero EPiServer.Find",
-          code: renderOptimizelyPreview(entity)
-        },
-        {
-          id: "umbraco",
-          title: "Umbraco 17 LTS",
-          badge: "uSync XML + Lit · Zero AngularJS",
-          code: renderUmbracoPreview(entity)
-        },
-        {
-          id: "gherkin",
-          title: "BA / QA Gherkin",
-          badge: "WCAG AA + Multi-Locale AC",
-          code: renderGherkinPreview(entity)
-        }
+        { id: "sitecore", title: "SitecoreAI Content SDK 1.x", badge: "TSX + SCS · Zero @sitecore-jss", code: renderSitecorePreview(entity) },
+        { id: "optimizely", title: "Optimizely CMS 13 (.NET 10)", badge: "C# + Graph · Zero EPiServer.Find", code: renderOptimizelyPreview(entity) },
+        { id: "umbraco", title: "Umbraco 17 LTS", badge: "uSync XML + Lit · Zero AngularJS", code: renderUmbracoPreview(entity) },
+        { id: "gherkin", title: "BA / QA Gherkin", badge: "WCAG AA + Multi-Locale AC", code: renderGherkinPreview(entity) }
       ].filter((c) => targetView === "all" || c.id === targetView);
 
       const grid = document.getElementById("codegenTargetsGrid");
@@ -2081,6 +3685,239 @@
         '  <pre>' + esc(c.code) + '</pre>',
         '</article>'
       ].join("\n")).join("\n");
+    }
+
+    /* ---------- TAB 4: VIRTUAL TEAM & DELEGATION STUDIO ---------- */
+    function inferDiscipline(plugin, agentName) {
+      const meta = SPECIALIST_META[agentName];
+      if (meta && meta.discipline) return meta.discipline;
+      if (plugin.name === "atomic-core" || plugin.name === "atomic-secops") return "Command & SecOps";
+      if (plugin.name.includes("strategy") || plugin.name.includes("ux") || plugin.name.includes("ba-delivery")) return "Strategy / UX / BA";
+      if (plugin.name.includes("cloud-data-ai") || plugin.name.includes("managed-ops")) return "Cloud / Data / AI & Managed Ops";
+      if (plugin.generation === "legacy") return "Platforms (Legacy)";
+      if (plugin.platform === "sitecore" || plugin.platform === "optimizely" || plugin.platform === "umbraco") return "Platforms (Modern)";
+      return "Commerce / FE / Migration / QA";
+    }
+
+    function buildSpecialistsList() {
+      const livePlugins = (currentTeam && Array.isArray(currentTeam.plugins)) ? currentTeam.plugins : [];
+      const fallbackPlugins = (FALLBACK_TEAM && Array.isArray(FALLBACK_TEAM.plugins)) ? FALLBACK_TEAM.plugins : [];
+
+      const byName = new Map();
+      for (const fp of fallbackPlugins) byName.set(fp.name, fp);
+      for (const lp of livePlugins) {
+        const fb = byName.get(lp.name);
+        const mergedAgents = Array.isArray(lp.agents) && lp.agents.length > 0
+          ? lp.agents
+          : (fb && Array.isArray(fb.agents) ? fb.agents : []);
+        byName.set(lp.name, { ...(fb || {}), ...lp, agents: mergedAgents });
+      }
+
+      const specialists = [];
+      for (const plugin of byName.values()) {
+        const agentEntries = Array.isArray(plugin.agents) && plugin.agents.length > 0
+          ? plugin.agents
+          : [plugin.name + "-specialist"];
+        for (const agentEntry of agentEntries) {
+          const agentName = typeof agentEntry === "string" ? agentEntry : (agentEntry && agentEntry.name) || plugin.name;
+          const meta = SPECIALIST_META[agentName] || {};
+          const agentDesc = typeof agentEntry === "object" && agentEntry && agentEntry.description ? agentEntry.description : "";
+          specialists.push({
+            name: agentName,
+            plugin: plugin.name,
+            displayName: plugin.displayName || plugin.name,
+            platform: plugin.platform || inferPlatform(plugin.name),
+            generation: plugin.generation || inferGeneration(plugin.name),
+            roles: Array.isArray(plugin.roles) ? plugin.roles : [],
+            skills: Array.isArray(plugin.skills) ? plugin.skills : [],
+            hookCount: Number(plugin.hookCount || 0),
+            humanApprovalRequired: Boolean(plugin.capabilities && plugin.capabilities.humanApprovalRequired),
+            discipline: inferDiscipline(plugin, agentName),
+            packFocus: meta.packFocus || (plugin.roles || []).join(", "),
+            focus: meta.focus || agentDesc || plugin.description || ""
+          });
+        }
+      }
+      return specialists;
+    }
+
+    function renderTeamOrgChart() {
+      const allSpecialists = buildSpecialistsList();
+      document.getElementById("tabCountTeam").textContent = String(allSpecialists.length);
+
+      const bar = document.getElementById("disciplineFilters");
+      bar.innerHTML = DISCIPLINES.map((disc) => {
+        const count = disc === "All"
+          ? allSpecialists.length
+          : allSpecialists.filter((s) => s.discipline === disc).length;
+        return '<button type="button" class="discipline-btn" data-discipline="' + esc(disc) + '" aria-pressed="' + (disc === selectedDiscipline ? "true" : "false") + '">' + esc(disc) + ' (' + count + ')</button>';
+      }).join("\n");
+
+      for (const btn of bar.querySelectorAll("[data-discipline]")) {
+        btn.addEventListener("click", () => {
+          selectedDiscipline = btn.getAttribute("data-discipline");
+          renderTeamOrgChart();
+        });
+      }
+
+      const q = document.getElementById("teamSearchInput").value.trim().toLowerCase();
+      const filtered = allSpecialists.filter((sp) => {
+        if (selectedDiscipline !== "All" && sp.discipline !== selectedDiscipline) return false;
+        if (q) {
+          const hay = [sp.name, sp.plugin, sp.displayName, sp.discipline, sp.packFocus, sp.focus, ...sp.roles, ...sp.skills].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("teamGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-note">No specialists match the current discipline or search filter.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((sp) => {
+        const genClass = "badge-" + esc(sp.generation || "universal");
+        return [
+          '<article class="specialist-card">',
+          '  <div class="specialist-head">',
+          '    <div>',
+          '      <div class="specialist-name">@' + esc(sp.name) + '</div>',
+          '      <div class="mono" style="font-size:0.76rem; color:var(--fg-muted);">' + esc(sp.plugin) + '</div>',
+          '    </div>',
+          '    <span class="badge ' + genClass + '">' + esc(sp.generation) + '</span>',
+          '  </div>',
+          '  <div class="specialist-meta">',
+          '    <span class="badge badge-modern">' + esc(sp.discipline) + '</span>',
+          '    <span>roles: <strong>' + esc(sp.roles.join(", ") || "universal") + '</strong></span>',
+          '  </div>',
+          '  <div style="font-size:0.76rem; color:var(--fg-muted);">Packs: <span class="mono">' + esc(sp.packFocus) + '</span></div>',
+          '  <p class="specialist-focus">' + esc(sp.focus) + '</p>',
+          '  <div class="pill-grid">',
+          '    <span class="badge">' + sp.skills.length + ' skills</span>',
+          sp.hookCount > 0 ? '    <span class="badge badge-healthy">PreToolUse Guard</span>' : '',
+          sp.humanApprovalRequired ? '    <span class="badge badge-gate">Approval Gate</span>' : '',
+          '  </div>',
+          '</article>'
+        ].join("\n");
+      }).join("\n");
+    }
+
+    function renderPlaybooksViewer() {
+      const playbooks = Array.isArray(currentPlaybooks) ? currentPlaybooks : [];
+      document.getElementById("playbookCountBadge").textContent = playbooks.length + " playbooks";
+
+      const listEl = document.getElementById("playbookList");
+      const detailEl = document.getElementById("playbookDetail");
+
+      if (playbooks.length === 0) {
+        listEl.innerHTML = '<div class="empty-note">No engagement playbooks loaded.</div>';
+        detailEl.innerHTML = '<div class="empty-note">Add playbooks/*.json and run evals to sync.</div>';
+        return;
+      }
+
+      if (!playbooks.some((pb) => pb.id === selectedPlaybookId)) {
+        selectedPlaybookId = playbooks[0].id;
+      }
+
+      listEl.innerHTML = playbooks.map((pb) => {
+        const active = pb.id === selectedPlaybookId;
+        const phases = Array.isArray(pb.phases) ? pb.phases : [];
+        const gateCount = phases.filter((ph) => ph.humanApprovalGate).length;
+        return [
+          '<button type="button" class="playbook-item" data-playbook-id="' + esc(pb.id) + '" aria-pressed="' + (active ? "true" : "false") + '">',
+          '  <span class="pack-item-top">',
+          '    <strong class="mono">' + esc(pb.id) + '</strong>',
+          '    <span><span class="badge">' + phases.length + ' phases</span> <span class="badge badge-gate">' + gateCount + ' gates</span></span>',
+          '  </span>',
+          '  <span style="font-weight:600; font-size:0.86rem;">' + esc(pb.title) + '</span>',
+          '  <span class="pack-item-desc">' + esc(pb.summary) + '</span>',
+          '</button>'
+        ].join("\n");
+      }).join("\n");
+
+      for (const btn of listEl.querySelectorAll("[data-playbook-id]")) {
+        btn.addEventListener("click", () => {
+          selectedPlaybookId = btn.getAttribute("data-playbook-id");
+          renderPlaybooksViewer();
+        });
+      }
+
+      const selected = playbooks.find((pb) => pb.id === selectedPlaybookId) || playbooks[0];
+      const phases = Array.isArray(selected.phases) ? selected.phases : [];
+      const delegateCmd = "atomic-dx delegate " + selected.id;
+      const totalGates = selected.estimatedHumanCheckpoints ?? phases.filter((ph) => ph.humanApprovalGate).length;
+
+      const phasesHtml = phases.map((ph) => {
+        const parallel = Array.isArray(ph.parallelWith) && ph.parallelWith.length > 0
+          ? '<span class="badge badge-bridge">Parallel with: ' + esc(ph.parallelWith.join(", ")) + '</span>'
+          : '<span class="badge">Sequential</span>';
+        const gateBadge = ph.humanApprovalGate
+          ? '<span class="badge badge-gate">HUMAN OPERATOR APPROVAL GATE</span>'
+          : '<span class="badge badge-healthy">Auto-Advance (Verified)</span>';
+        const inputs = (Array.isArray(ph.inputs) ? ph.inputs : []).map((i) => '<li>' + esc(i) + '</li>').join("");
+        const outputs = (Array.isArray(ph.outputs) ? ph.outputs : []).map((o) => '<li class="mono">' + esc(o) + '</li>').join("");
+
+        return [
+          '<article class="phase-card' + (ph.humanApprovalGate ? ' has-gate' : '') + '">',
+          '  <div class="phase-head">',
+          '    <div class="phase-title-group">',
+          '      <span class="step-pill">Phase ' + esc(ph.step) + '</span>',
+          '      <strong>' + esc(ph.title) + '</strong>',
+          '      <span class="mono" style="color:var(--fg-muted); font-size:0.76rem;">(' + esc(ph.id) + ')</span>',
+          '    </div>',
+          '    <div class="pill-grid">',
+          '      <span class="badge badge-modern">@' + esc(ph.ownerAgent) + '</span>',
+          '      ' + parallel,
+          '      ' + gateBadge,
+          '    </div>',
+          '  </div>',
+          '  <div class="io-grid">',
+          '    <div class="io-box"><div class="kpi-label" style="margin:0;">Input Contracts</div><ul>' + (inputs || '<li>None</li>') + '</ul></div>',
+          '    <div class="io-box"><div class="kpi-label" style="margin:0;">Output Contracts</div><ul>' + (outputs || '<li>None</li>') + '</ul></div>',
+          '  </div>',
+          ph.humanApprovalGate && ph.gatePrompt
+            ? '  <div class="gate-callout"><strong>Operator Gate Prompt:</strong> ' + esc(ph.gatePrompt) + '</div>'
+            : '',
+          ph.verifierCommand
+            ? '  <div class="verifier-row"><span><strong>Verifier:</strong> ' + esc(ph.verifierCommand) + '</span></div>'
+            : '',
+          '</article>'
+        ].join("\n");
+      }).join("\n");
+
+      detailEl.innerHTML = [
+        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start;">',
+        '  <div>',
+        '    <h3 style="margin:0 0 4px; font-size:1.15rem;">' + esc(selected.title) + ' <span class="mono" style="color:var(--accent);">(' + esc(selected.id) + ')</span></h3>',
+        '    <p class="panel-desc">' + esc(selected.summary) + '</p>',
+        '  </div>',
+        '  <div class="pill-grid">',
+        '    <span class="badge">' + phases.length + ' phases</span>',
+        '    <span class="badge badge-gate">' + esc(totalGates) + ' Human Checkpoints</span>',
+        '  </div>',
+        '</div>',
+        '<div class="cli-bar" style="margin-bottom:0;">',
+        '  <code>' + esc(delegateCmd) + '</code>',
+        '  <button type="button" class="btn-primary" id="copyDelegateCmdBtn">Copy atomic-dx delegate Command</button>',
+        '</div>',
+        '<div class="pill-grid">',
+        '  <span class="kpi-label" style="margin:4px 4px 0 0;">Recommended Packs:</span>',
+        (selected.recommendedPacks || []).map((pk) => '<span class="plugin-chip">' + esc(pk) + '</span>').join(""),
+        '</div>',
+        '<div>',
+        '  <div class="kpi-label" style="margin-bottom:4px;">Client Outcomes</div>',
+        '  <ul class="outcomes-list">' + (selected.clientOutcomes || []).map((o) => '<li>' + esc(o) + '</li>').join("") + '</ul>',
+        '</div>',
+        '<div>',
+        '  <div class="kpi-label" style="margin-bottom:8px;">Execution Phases &amp; Approval Gates</div>',
+        '  <div class="phase-list">' + phasesHtml + '</div>',
+        '</div>'
+      ].join("\n");
+
+      document.getElementById("copyDelegateCmdBtn").addEventListener("click", (e) => {
+        copyTextWithFeedback(delegateCmd, e.currentTarget, "Copied Command!");
+      });
     }
 
     /* ---------- DATA LOADING ---------- */
@@ -2114,9 +3951,47 @@
         currentPacks = FALLBACK_PACKS;
       }
 
+      try {
+        const teamRes = await fetch("../registry.json", { cache: "no-store" });
+        if (teamRes.ok) {
+          const teamData = await teamRes.json();
+          if (Array.isArray(teamData.plugins) && teamData.plugins.length > 0) {
+            currentTeam = teamData;
+            scorecardLabel += " + ../registry.json";
+          }
+        }
+      } catch {
+        currentTeam = FALLBACK_TEAM;
+      }
+
+      const basePlaybooks = Array.isArray(FALLBACK_PLAYBOOKS)
+        ? FALLBACK_PLAYBOOKS
+        : (FALLBACK_PLAYBOOKS && Array.isArray(FALLBACK_PLAYBOOKS.playbooks) ? FALLBACK_PLAYBOOKS.playbooks : []);
+      currentPlaybooks = basePlaybooks;
+
+      try {
+        const knownIds = basePlaybooks.map((pb) => pb.id);
+        const fetched = await Promise.all(
+          knownIds.map(async (id) => {
+            const r = await fetch("../playbooks/" + id + ".json", { cache: "no-store" });
+            if (!r.ok) return null;
+            return await r.json();
+          })
+        );
+        const valid = fetched.filter((x) => x && x.id && Array.isArray(x.phases));
+        if (valid.length === knownIds.length && valid.length > 0) {
+          currentPlaybooks = valid;
+          scorecardLabel += " + ../playbooks/*.json";
+        }
+      } catch {
+        // Keep FALLBACK_PLAYBOOKS when offline via file://
+      }
+
       renderScorecard(currentReport, scorecardLabel);
       renderPacksExplorer();
       renderCodegenPreview();
+      renderTeamOrgChart();
+      renderPlaybooksViewer();
     }
 
     document.getElementById("themeToggle").addEventListener("click", () => {
@@ -2142,6 +4017,11 @@
     document.getElementById("codegenTargetSelect").addEventListener("change", renderCodegenPreview);
     document.getElementById("copyCodegenCmdBtn").addEventListener("click", (e) => {
       copyTextWithFeedback(document.getElementById("codegenCliCmd").textContent, e.currentTarget, "Copied Command!");
+    });
+
+    document.getElementById("teamSearchInput").addEventListener("input", renderTeamOrgChart);
+    document.getElementById("copyTeamCmdBtn").addEventListener("click", (e) => {
+      copyTextWithFeedback(document.getElementById("teamCliCmd").textContent, e.currentTarget, "Copied Command!");
     });
 
     if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {

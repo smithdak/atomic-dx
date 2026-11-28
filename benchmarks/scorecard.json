@@ -1,16 +1,16 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-28T17:55:13.136Z",
+  "generatedAt": "2026-11-28T18:39:47.360Z",
   "mode": "deterministic",
   "aggregate": {
-    "pluginsEvaluated": 15,
-    "skillsEvaluated": 43,
+    "pluginsEvaluated": 17,
+    "skillsEvaluated": 49,
     "triggerRecall": 1,
     "triggerPrecision": 1,
     "triggerF1": 1,
     "collisionCount": 0,
-    "tasksPassed": 43,
-    "tasksTotal": 43,
+    "tasksPassed": 49,
+    "tasksTotal": 49,
     "driftFlagCount": 0
   },
   "plugins": [
@@ -67,6 +67,19 @@
       "driftStatus": "healthy"
     },
     {
+      "plugin": "dxc-cloud-data-ai",
+      "skillsEvaluated": 3,
+      "triggerRecall": 1,
+      "triggerPrecision": 1,
+      "triggerF1": 1,
+      "tasksPassed": 3,
+      "tasksTotal": 3,
+      "avgBaselinePassAt1": 42,
+      "avgCurrentPassAt1": 93.67,
+      "deltaPassAt1": 51.67,
+      "driftStatus": "healthy"
+    },
+    {
       "plugin": "dxc-composable-fe",
       "skillsEvaluated": 2,
       "triggerRecall": 1,
@@ -77,6 +90,19 @@
       "avgBaselinePassAt1": 49.5,
       "avgCurrentPassAt1": 93.5,
       "deltaPassAt1": 44,
+      "driftStatus": "healthy"
+    },
+    {
+      "plugin": "dxc-managed-ops",
+      "skillsEvaluated": 3,
+      "triggerRecall": 1,
+      "triggerPrecision": 1,
+      "triggerF1": 1,
+      "tasksPassed": 3,
+      "tasksTotal": 3,
+      "avgBaselinePassAt1": 43,
+      "avgCurrentPassAt1": 93.67,
+      "deltaPassAt1": 50.67,
       "driftStatus": "healthy"
     },
     {

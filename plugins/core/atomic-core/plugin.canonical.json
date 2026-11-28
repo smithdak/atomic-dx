@@ -15,6 +15,9 @@
     "architect",
     "dev"
   ],
+  "packs": [
+    "agency-operator"
+  ],
   "skills": [
     {
       "name": "skill-author-eval",
@@ -33,7 +36,23 @@
     }
   ],
   "hooks": [],
-  "mcpServers": {},
+  "agents": [
+    {
+      "name": "agency-engagement-director",
+      "path": "agents/agency-engagement-director.md",
+      "description": "Chief of Staff orchestrator for a solo human operator or lean team, coordinating the 17-specialist DXC roster, parallel workstreams, approval gates, and workspace isolation."
+    }
+  ],
+  "mcpServers": {
+    "atomic-dx": {
+      "command": "node",
+      "args": [
+        "./packages/mcp-server/dist/index.js"
+      ],
+      "transport": "stdio",
+      "description": "Local atomic-dx agency delegation, detection, codegen, and audit MCP server"
+    }
+  },
   "capabilities": {
     "untrustedExternalInput": false,
     "externalNetworkEgress": false,

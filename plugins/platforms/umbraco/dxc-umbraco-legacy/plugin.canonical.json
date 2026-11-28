@@ -38,6 +38,13 @@
     }
   ],
   "hooks": [],
+  "agents": [
+    {
+      "name": "umbraco-legacy-specialist",
+      "path": "agents/umbraco-legacy-specialist.md",
+      "description": "Umbraco 8/10/13 LTS legacy specialist for Nov/Dec 2026 EOL and XLTS triage, AngularJS App_Plugins inventory, and Umbraco 17 LTS Bellissima Lit migration bridges."
+    }
+  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,

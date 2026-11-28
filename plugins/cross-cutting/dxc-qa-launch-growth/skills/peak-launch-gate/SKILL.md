@@ -1,6 +1,6 @@
 ---
 name: peak-launch-gate
-description: "Verify production launch readiness across E2E checkout journeys, WCAG 2.2 AA accessibility, Core Web Vitals (LCP/INP/CLS), Black Friday peak load headroom, and PCI/GDPR/OWASP security headers."
+description: "Verify go-live production launch readiness across E2E checkout journeys, WCAG 2.2 AA accessibility, Core Web Vitals (LCP/INP/CLS), Black Friday peak load headroom, zero raw PAN leaks, and PCI/GDPR/OWASP security headers."
 ---
 
 # Peak Launch Gate & Black Friday Readiness

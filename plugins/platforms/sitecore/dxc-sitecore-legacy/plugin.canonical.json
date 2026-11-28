@@ -40,6 +40,13 @@
     }
   ],
   "hooks": [],
+  "agents": [
+    {
+      "name": "sitecore-legacy-specialist",
+      "path": "agents/sitecore-legacy-specialist.md",
+      "description": "Sitecore XP/XM 9.x-10.4.1 legacy specialist for Helix/SXA/Solr/JSS maintenance, Dec 31 2026 EOL triage, security hardening, and XP to SitecoreAI migration bridges."
+    }
+  ],
   "mcpServers": {},
   "capabilities": {
     "untrustedExternalInput": false,
