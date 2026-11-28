@@ -16,7 +16,7 @@ Maintain and stabilize **Sitecore XP / XM 9.x through 10.4.1** solutions adherin
 ## Helix & Platform Maintenance Workflow
 
 1. **Validate Helix Layer Boundaries**:
-   - Run `node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-helix-maint/scripts/check-helix-layers.mjs --fixture <dir> --self-test` to verify unidirectional `Project -> Feature -> Foundation` dependency rules.
+   - Run `node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-helix-maint/scripts/check-helix-layers.mjs --fixture <dir> --self-test` to verify unidirectional `Project -> Feature -> Foundation` dependency rules.
    - Keep shared abstractions (`Sitecore.Kernel`, indexing, logging, DI containers) in `Foundation` and isolated business capabilities in `Feature`.
 2. **Verify Runtime & Search Compatibility**:
    - Confirm XP 10.4.1 runtime targets `.NET Framework 4.8` for CM/CD roles while **Sitecore Identity Server 10.4.1 runs on .NET 8** (not EOL .NET Core 3.1 / .NET 6).

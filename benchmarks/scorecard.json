@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-28T17:15:14.460Z",
+  "generatedAt": "2026-11-28T17:29:07.257Z",
   "mode": "deterministic",
   "aggregate": {
     "pluginsEvaluated": 15,
@@ -145,7 +145,7 @@
       "driftStatus": "healthy"
     },
     {
-      "plugin": "dxc-sitecore-xp",
+      "plugin": "dxc-sitecore-legacy",
       "skillsEvaluated": 3,
       "triggerRecall": 1,
       "triggerPrecision": 1,

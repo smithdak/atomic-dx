@@ -1,6 +1,23 @@
 #!/usr/bin/env node
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+
+function printHelp() {
+  console.log(`Usage: estimate-footprint.mjs [--dir <path> | --file <path>] [--help]
+
+Estimate DXP platform, complexity tier, and SOW delivery workstreams
+from a target repository directory or project manifest JSON file.`);
+}
+
+function getFlagValue(args, flag) {
+  const eq = args.find((a) => a.startsWith(`${flag}=`));
+  if (eq) return { present: true, value: eq.slice(flag.length + 1) };
+  const idx = args.indexOf(flag);
+  if (idx === -1) return { present: false, value: null };
+  const next = args[idx + 1];
+  if (!next || next.startsWith('-')) return { present: true, value: '' };
+  return { present: true, value: next };
+}
 
 async function walkFiles(dir, acc = []) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -16,23 +33,7 @@ async function walkFiles(dir, acc = []) {
   return acc;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
-  const idx = args.indexOf('--dir');
-  const targetRel =
-    idx !== -1 && args[idx + 1]
-      ? args[idx + 1]
-      : './benchmarks/fixtures/sitecore-ai-content-sdk';
-
-  const targetAbs = path.resolve(process.cwd(), targetRel);
-  const files = await walkFiles(targetAbs);
-  const relNames = files.map((f) => path.relative(targetAbs, f).replace(/\\/g, '/'));
-  const combinedText = (
-    await Promise.all(
-      files.slice(0, 25).map((f) => readFile(f, 'utf8').catch(() => ''))
-    )
-  ).join('\n');
-
+function detectPlatform(relNames, combinedText) {
   let platformGuess = 'universal';
   let isLegacy = false;
 
@@ -53,6 +54,50 @@ async function main() {
     platformGuess = 'umbraco-17';
   }
 
+  return { platformGuess, isLegacy };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    printHelp();
+    return;
+  }
+
+  const dirFlag = getFlagValue(args, '--dir');
+  const fileFlag = getFlagValue(args, '--file');
+  if ((dirFlag.present && !dirFlag.value) || (fileFlag.present && !fileFlag.value)) {
+    console.error(JSON.stringify({ ok: false, error: 'Missing path argument for --dir / --file' }, null, 2));
+    process.exitCode = 1;
+    return;
+  }
+
+  let targetRel = './benchmarks/fixtures/sitecore-ai-content-sdk';
+  let files = [];
+  let relNames = [];
+  let combinedText = '';
+
+  if (fileFlag.present) {
+    targetRel = fileFlag.value;
+    const absFile = path.resolve(process.cwd(), targetRel);
+    const info = await stat(absFile);
+    if (!info.isFile()) {
+      throw new Error(`--file target is not a file: ${targetRel}`);
+    }
+    files = [absFile];
+    relNames = [path.basename(absFile)];
+    combinedText = await readFile(absFile, 'utf8');
+  } else {
+    if (dirFlag.present) targetRel = dirFlag.value;
+    const targetAbs = path.resolve(process.cwd(), targetRel);
+    files = await walkFiles(targetAbs);
+    relNames = files.map((f) => path.relative(targetAbs, f).replace(/\\/g, '/'));
+    combinedText = (
+      await Promise.all(files.slice(0, 25).map((f) => readFile(f, 'utf8').catch(() => '')))
+    ).join('\n');
+  }
+
+  const { platformGuess, isLegacy } = detectPlatform(relNames, combinedText);
   const complexityTier = isLegacy
     ? 'remediation'
     : files.length >= 6
@@ -86,6 +131,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(JSON.stringify({ ok: false, error: err.message }));
+  console.error(JSON.stringify({ ok: false, error: err.message }, null, 2));
   process.exitCode = 1;
 });

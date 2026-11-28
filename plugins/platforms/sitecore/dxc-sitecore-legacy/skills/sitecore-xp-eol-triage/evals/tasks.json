@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../../schemas/evals.schema.json",
   "skill": "sitecore-xp-eol-triage",
-  "plugin": "dxc-sitecore-xp",
+  "plugin": "dxc-sitecore-legacy",
   "drift": {
     "baselinePassAt1": 35,
     "currentPassAt1": 85,
@@ -20,7 +20,7 @@
       "prompt": "Run audit-xp-solution.mjs against benchmarks/fixtures/sitecore-xp-10-4 to extract targetFramework, detectedPackages, eolRisk, and recommendedPath.",
       "fixture": "benchmarks/fixtures/sitecore-xp-10-4",
       "verifier": {
-        "command": "node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-eol-triage/scripts/audit-xp-solution.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4",
+        "command": "node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-eol-triage/scripts/audit-xp-solution.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4",
         "expectedExitCode": 0,
         "expectedJsonFields": [
           "ok",

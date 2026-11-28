@@ -1,9 +1,9 @@
 {
   "$schema": "../../../schemas/plugin.canonical.schema.json",
-  "name": "dxc-sitecore-xp",
-  "displayName": "Sitecore XP 9.x–10.4.1 & SitecoreAI Bridge",
+  "name": "dxc-sitecore-legacy",
+  "displayName": "DXC Sitecore Legacy (XP / XM 9–10.4)",
   "version": "1.0.0",
-  "description": "Legacy Sitecore XP 9.x-10.4.1 (Helix, MVC, SXA, JSS, net48) maintenance, December 2026 EOL risk triage, and migration bridge to SitecoreAI Content SDK 1.x+.",
+  "description": "DXC Sitecore Legacy (dxc-sitecore-legacy): Sitecore XP/XM 9.x-10.4.1 (Helix, MVC, SXA, JSS, net48) maintenance, December 2026 EOL risk triage, and migration bridge to SitecoreAI Content SDK 1.x+.",
   "platform": "sitecore",
   "generation": "legacy",
   "supportedVersions": [
@@ -50,6 +50,7 @@
     "readOnly": false,
     "tags": [
       "sitecore",
+      "sitecore-legacy",
       "sitecore-xp",
       "helix",
       "mvc",
@@ -63,7 +64,7 @@
       "name": "sitecore-rules",
       "path": "rules/AGENTS.md",
       "alwaysApply": true,
-      "description": "Sitecore XP legacy maintenance, EOL triage, and SitecoreAI migration bridge rules."
+      "description": "Sitecore XP/XM legacy maintenance, EOL triage, and SitecoreAI migration bridge rules for dxc-sitecore-legacy."
     }
   ],
   "suggestedPrompts": [

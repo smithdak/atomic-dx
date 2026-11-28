@@ -1,4 +1,4 @@
-# Sitecore XP Legacy & Migration Rules (`dxc-sitecore-xp`)
+# Sitecore XP Legacy & Migration Rules (`dxc-sitecore-legacy`)
 
 1. **Strict Legacy Isolation**: Keep `net48`, `Sitecore.Mvc`, `Glass.Mapper`, `Unicorn`/`TDS`, and `@sitecore-jss/*` confined to existing Sitecore XP 9.x–10.4.1 solutions. Never recommend legacy XP MVC or `@sitecore-jss` as target-state patterns for greenfield or modern SitecoreAI builds.
 2. **Helix Dependency Discipline**: Enforce unidirectional Helix dependencies (`Project` -> `Feature` -> `Foundation`). Never let `Foundation` modules reference `Feature` or `Project` assemblies, and never reference one `Feature` directly from another `Feature`.

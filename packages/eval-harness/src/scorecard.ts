@@ -39,6 +39,8 @@ export interface EvalReport {
 
 const START_MARKER = '<!-- SCORECARD:START -->';
 const END_MARKER = '<!-- SCORECARD:END -->';
+const HTML_START_MARKER = '/* SCORECARD_DATA:START */';
+const HTML_END_MARKER = '/* SCORECARD_DATA:END */';
 
 function formatPercent(val: number): string {
   return `${(val * 100).toFixed(1)}%`;
@@ -70,13 +72,14 @@ function buildScorecardMarkdown(report: EvalReport): string {
 }
 
 /**
- * Writes benchmarks/scorecard.json and updates README.md between
- * <!-- SCORECARD:START --> and <!-- SCORECARD:END --> while preserving all other content.
+ * Writes benchmarks/scorecard.json, updates README.md between
+ * <!-- SCORECARD:START --> and <!-- SCORECARD:END -->, and syncs
+ * benchmarks/scorecard.html between SCORECARD_DATA markers.
  */
 export async function writeScorecard(
   rootDir: string,
   report: EvalReport,
-  options?: { updateReadme?: boolean }
+  options?: { updateReadme?: boolean; updateHtml?: boolean }
 ): Promise<void> {
   const benchmarksDir = path.join(rootDir, 'benchmarks');
   await fs.mkdir(benchmarksDir, { recursive: true });
@@ -84,28 +87,39 @@ export async function writeScorecard(
   const scorecardPath = path.join(benchmarksDir, 'scorecard.json');
   await fs.writeFile(scorecardPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
-  if (options?.updateReadme === false) {
-    return;
+  if (options?.updateReadme !== false) {
+    const readmePath = path.join(rootDir, 'README.md');
+    try {
+      const readmeContent = await fs.readFile(readmePath, 'utf8');
+      const startIdx = readmeContent.indexOf(START_MARKER);
+      const endIdx = readmeContent.indexOf(END_MARKER);
+      if (startIdx !== -1 && endIdx !== -1 && endIdx >= startIdx) {
+        const before = readmeContent.slice(0, startIdx + START_MARKER.length);
+        const after = readmeContent.slice(endIdx);
+        const table = buildScorecardMarkdown(report);
+        const updated = `${before}\n${table}\n${after}`.replace(/\r\n/g, '\n');
+        await fs.writeFile(readmePath, updated, 'utf8');
+      }
+    } catch {
+      // README.md absent or unreadable
+    }
   }
 
-  const readmePath = path.join(rootDir, 'README.md');
-  let readmeContent: string;
-  try {
-    readmeContent = await fs.readFile(readmePath, 'utf8');
-  } catch {
-    return;
+  if (options?.updateHtml !== false) {
+    const htmlPath = path.join(benchmarksDir, 'scorecard.html');
+    try {
+      const htmlContent = await fs.readFile(htmlPath, 'utf8');
+      const startIdx = htmlContent.indexOf(HTML_START_MARKER);
+      const endIdx = htmlContent.indexOf(HTML_END_MARKER);
+      if (startIdx !== -1 && endIdx !== -1 && endIdx >= startIdx) {
+        const before = htmlContent.slice(0, startIdx + HTML_START_MARKER.length);
+        const after = htmlContent.slice(endIdx);
+        const jsonBlob = JSON.stringify(report, null, 2).replace(/<\//g, '<\\/');
+        const updatedHtml = `${before}\n${jsonBlob}\n    ${after}`.replace(/\r\n/g, '\n');
+        await fs.writeFile(htmlPath, updatedHtml, 'utf8');
+      }
+    } catch {
+      // scorecard.html absent or unreadable
+    }
   }
-
-  const startIdx = readmeContent.indexOf(START_MARKER);
-  const endIdx = readmeContent.indexOf(END_MARKER);
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-    return;
-  }
-
-  const before = readmeContent.slice(0, startIdx + START_MARKER.length);
-  const after = readmeContent.slice(endIdx);
-  const table = buildScorecardMarkdown(report);
-  const updated = `${before}\n${table}\n${after}`.replace(/\r\n/g, '\n');
-
-  await fs.writeFile(readmePath, updated, 'utf8');
 }

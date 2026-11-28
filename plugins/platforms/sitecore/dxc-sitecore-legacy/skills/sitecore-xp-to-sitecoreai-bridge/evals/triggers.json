@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../../schemas/evals.schema.json",
   "skill": "sitecore-xp-to-sitecoreai-bridge",
-  "plugin": "dxc-sitecore-xp",
+  "plugin": "dxc-sitecore-legacy",
   "shouldTrigger": [
     "Migrate our Sitecore XP 10.4 Helix MVC and SXA renderings to SitecoreAI Content SDK 1.x+ in waves.",
     "Inventory Unicorn/TDS items and legacy @sitecore-jss components for XM Cloud Content SDK transition.",

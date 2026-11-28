@@ -1,0 +1,46 @@
+# Contributing to `atomic-dx`
+
+Thank you for contributing to `atomic-dx`. Every plugin, skill, script, and manifest in this repository is governed by strict deterministic quality, security, and cross-runtime compilation standards.
+
+## 1. Canonical Authoring & Compilation
+
+- Author plugins exclusively under `plugins/<category>/<plugin-name>/plugin.canonical.json`.
+- **Never hand-edit `dist/`, `registry.json`, or `packs.json`.** They are generated deterministically by `pnpm compile`.
+- Modern and legacy plugins for the same DXP (`dxc-sitecore` vs `dxc-sitecore-legacy`, `dxc-optimizely` vs `dxc-optimizely-legacy`, `dxc-umbraco` vs `dxc-umbraco-legacy`) MUST mutually list each other in `conflictsWith`.
+
+## 2. SkillsBench Modularity & Token Budgets
+
+Every plugin is audited by `pnpm audit:skills` (`@atomic-dx/security-scanner`):
+
+- **Skills per plugin:** 1 to 3 focused skills maximum (`SkillsBench` modularity limit).
+- **Frontmatter `name`:** lowercase kebab-case (`^[a-z0-9-]+$`), `<= 64` characters, matching the skill directory name.
+- **Frontmatter `description`:** `<= 120` estimated tokens (`Math.ceil(chars / 4)`); hard error above 150 tokens.
+- **`SKILL.md` body:** `<= 2000` estimated tokens (target `<= 1400` tokens). Move detailed API tables, schemas, and checklists into `references/`.
+- **`rules/AGENTS.md`:** `<= 800` estimated tokens.
+
+## 3. Trigger F1 & Eval Harness Gates
+
+Every skill must include `evals/triggers.json` and `evals/tasks.json` validated against `schemas/evals.schema.json`:
+
+- **Trigger F1 (`evals/triggers.json`):** Include both `positive` and `negative` prompts. `pnpm eval:all` checks BM25 cross-catalog trigger F1 and verifies **0 cross-catalog or cross-generation collisions**.
+- **Task Verification (`evals/tasks.json`):** Include deterministic Node `.mjs` task checks (`baselinePassAt1`, `currentPassAt1`, `verifier.command`). SkillShift drift detection flags any skill with `deltaPassAt1 < 2.0` as `candidate-for-deprecation`.
+- **Scorecard Sync:** Running `pnpm eval:all` (without `--plugin`) updates `benchmarks/scorecard.json`, `README.md` (`<!-- SCORECARD:START -->` .. `<!-- SCORECARD:END -->`), and `benchmarks/scorecard.html` (`/* SCORECARD_DATA:START */` .. `/* SCORECARD_DATA:END */`).
+
+## 4. Security & Portability Checklist
+
+- **Cross-platform hooks:** All hook commands in `plugin.canonical.json` MUST invoke Node ESM directly: `node ./hooks/<script>.mjs` (never `bash`, `sh`, `pwsh`, or `*.sh`).
+- **PreToolUse contract:** Hooks read tool-call JSON from `stdin` and write `{ "decision": "allow" | "deny", "reason"?: "..." }` to `stdout`.
+- **Toxic-Flow guardrail:** Any plugin combining `untrustedExternalInput: true` + (`secrets.length > 0` or `broadFilesystemRead: true`) + `externalNetworkEgress: true` MUST set `"humanApprovalRequired": true`.
+- **Zero-secret & hygiene rules:** No stealth/bidi Unicode characters, prompt-injection strings, AWS/GitHub/Stripe tokens, PEM private keys, Luhn-valid payment card numbers (PANs), or hardcoded OS user paths (`/Users/...`, `C:\Users\...`, `C:/Users/...`).
+- **Zero-dependency Node ESM scripts:** Skill and hook `.mjs` scripts must support `--file <path>` (or `--fixture <dir>`) validation with non-zero exit codes on invalid inputs, plus backwards-compatible sample execution when invoked without `--file`.
+
+## 5. Line Endings & Verification Gate
+
+- **LF (`\n`) ONLY:** `.gitattributes` enforces LF everywhere. Never commit CRLF (`\r\n`) in `.mjs`, `.ts`, `.json`, `.md`, `.yml`, or `.html` files.
+- Before opening a pull request, run the full verification suite:
+
+```bash
+pnpm test
+```
+
+This runs `pnpm typecheck && pnpm build && pnpm compile && pnpm audit:skills && pnpm eval:all && pnpm verify`.

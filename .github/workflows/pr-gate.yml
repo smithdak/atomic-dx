@@ -23,8 +23,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,17 +33,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile || pnpm install
 
-      - name: Typecheck all packages
-        run: pnpm typecheck
-
-      - name: Compile canonical plugins into 6 targets
-        run: pnpm compile
-
-      - name: Run security & SkillsBench audit
-        run: pnpm audit:skills
-
-      - name: Run deterministic eval harness
-        run: pnpm eval:all
+      - name: Run full test suite (typecheck, build, compile, audit, eval, verify)
+        run: pnpm test
 
       - name: Upload eval scorecard
         if: always()

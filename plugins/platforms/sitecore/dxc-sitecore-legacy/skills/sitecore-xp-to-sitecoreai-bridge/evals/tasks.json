@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../../schemas/evals.schema.json",
   "skill": "sitecore-xp-to-sitecoreai-bridge",
-  "plugin": "dxc-sitecore-xp",
+  "plugin": "dxc-sitecore-legacy",
   "drift": {
     "baselinePassAt1": 35,
     "currentPassAt1": 85,
@@ -20,7 +20,7 @@
       "prompt": "Run inventory-xp-migration.mjs against benchmarks/fixtures/sitecore-xp-10-4 to map Sitecore.Mvc, Sitecore.LayoutService, and legacy JSS to Content SDK 1.x+ waves.",
       "fixture": "benchmarks/fixtures/sitecore-xp-10-4",
       "verifier": {
-        "command": "node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4",
+        "command": "node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4",
         "expectedExitCode": 0,
         "expectedJsonFields": [
           "ok",

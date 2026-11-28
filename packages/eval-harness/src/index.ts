@@ -132,6 +132,7 @@ export async function runEvals(
 
   await writeScorecard(absRoot, report, {
     updateReadme: !options?.plugin,
+    updateHtml: !options?.plugin,
   });
 
   return report;

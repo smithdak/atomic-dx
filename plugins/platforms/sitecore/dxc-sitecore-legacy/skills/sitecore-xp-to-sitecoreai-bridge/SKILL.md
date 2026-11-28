@@ -16,7 +16,7 @@ Plan and execute a structured migration from **Sitecore XP 9.x–10.4.1** (Helix
 ## Phased Migration Bridge Workflow
 
 1. **Generate Deterministic Migration Inventory**:
-   - Execute `node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs --fixture <dir>` to extract detected legacy packages, `.NET Framework` (`net48`) assemblies, and `migrationWaves`.
+   - Execute `node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-to-sitecoreai-bridge/scripts/inventory-xp-migration.mjs --fixture <dir>` to extract detected legacy packages, `.NET Framework` (`net48`) assemblies, and `migrationWaves`.
 2. **Wave 1 — Serialization & Content Schema (Unicorn/TDS -> SCS)**:
    - Convert `Unicorn` YAML predicates and `TDS` `.scproj` definitions into **Sitecore CLI Serialization (SCS)** `*.module.json` modules.
    - Audit custom XP templates and pipeline processors; replace `Glass.Mapper` models with strongly typed Experience Edge GraphQL fragments.
@@ -29,4 +29,4 @@ Plan and execute a structured migration from **Sitecore XP 9.x–10.4.1** (Helix
 ## Guardrails
 
 - Never recommend `@sitecore-jss/*`, `Sitecore.Mvc`, or `Unicorn` as target-state patterns in the migrated SitecoreAI workspace.
-- Keep `dxc-sitecore-xp` isolated from `dxc-sitecore`; switch packs (`sitecore-migrate` -> `sitecore`) once cutover is verified.
+- Keep `dxc-sitecore-legacy` isolated from `dxc-sitecore`; switch packs (`sitecore-legacy` / `sitecore-migrate` -> `sitecore`) once cutover is verified.

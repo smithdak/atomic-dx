@@ -16,7 +16,7 @@ Produce an evidence-backed **End-of-Life (EOL) risk** and **security posture aud
 ## Evidence-Backed Triage Workflow
 
 1. **Run Deterministic Solution Audit**:
-   - Execute `node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-eol-triage/scripts/audit-xp-solution.mjs --fixture <dir>` against the target repository.
+   - Execute `node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-eol-triage/scripts/audit-xp-solution.mjs --fixture <dir>` against the target repository.
    - Inspect the emitted JSON fields: `targetFramework`, `detectedPackages`, `eolRisk`, `eolFindings`, and `recommendedPath`.
 2. **Classify EOL & Runtime Posture**:
    - **High Risk**: Sitecore XP 9.x or XP 10.0–10.1 (hitting **Dec 31, 2026** EOL) or EOL Identity Server runtimes (`.NET Core 3.1` / `.NET 6`).

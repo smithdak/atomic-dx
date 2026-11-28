@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { resolvePacks } from "./packs.js";
-import type { CanonicalPluginManifest, CompileResult, DiscoveredPlugin, HookEntry } from "./types.js";
+import type { CanonicalPluginManifest, CompileResult, DiscoveredPlugin, HookEntry, HookEvent } from "./types.js";
 import { discoverPlugins, validatePlugins } from "./validate.js";
 
 const TEXT_EXTENSIONS = new Set([
@@ -112,23 +112,29 @@ function toClaudeHooksJson(hooks: HookEntry[]): Record<string, unknown> {
   return { hooks: grouped };
 }
 
-function toAntigravityHooksJson(hooks: HookEntry[]): Record<string, unknown> {
-  const grouped: Record<string, Array<{ matcher?: string; hooks: Array<{ type: "command"; command: string; timeoutMs?: number }> }>> = {};
+const TOOL_HOOK_EVENTS = new Set<HookEvent>(["PreToolUse", "PostToolUse"]);
+
+function toAntigravityHooksJson(pluginName: string, hooks: HookEntry[]): Record<string, unknown> {
+  const events: Record<string, unknown[]> = {};
   for (const h of hooks) {
-    const entry: { matcher?: string; hooks: Array<{ type: "command"; command: string; timeoutMs?: number }> } = {
-      hooks: [
-        {
-          type: "command",
-          command: h.command,
-          ...(h.timeoutMs ? { timeoutMs: h.timeoutMs } : {})
-        }
-      ]
+    const handler: { type: "command"; command: string; timeout?: number } = {
+      type: "command",
+      command: h.command,
+      ...(h.timeoutMs ? { timeout: Math.ceil(h.timeoutMs / 1000) } : {})
     };
-    if (h.matcher) entry.matcher = h.matcher;
-    grouped[h.event] ??= [];
-    grouped[h.event].push(entry);
+    events[h.event] ??= [];
+    if (TOOL_HOOK_EVENTS.has(h.event)) {
+      events[h.event].push({
+        matcher: h.matcher ?? "*",
+        hooks: [handler]
+      });
+    } else {
+      events[h.event].push(handler);
+    }
   }
-  return { hooks: grouped };
+  return {
+    [`${pluginName}-hooks`]: events
+  };
 }
 
 function prefixMcpServers(pluginName: string, mcpServers: CanonicalPluginManifest["mcpServers"]): Record<string, unknown> {
@@ -249,6 +255,7 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
     const rulesContent = await resolveRulesMarkdown(plugin);
     const hasAgentsDir = await pathExists(path.join(plugin.pluginDir, "agents"));
     const hasHooksDir = await pathExists(path.join(plugin.pluginDir, "hooks"));
+    const hasAssetsDir = await pathExists(path.join(plugin.pluginDir, "assets"));
 
     // 1. skills.sh
     await compilePluginSkills(plugin, skillsShRoot);
@@ -257,10 +264,13 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
     const agDir = path.join(antigravityRoot, m.name);
     await writeJsonLf(path.join(agDir, "plugin.json"), buildAntigravityPluginJson(m));
     if (hasHooks) {
-      await writeJsonLf(path.join(agDir, "hooks.json"), toAntigravityHooksJson(m.hooks));
+      await writeJsonLf(path.join(agDir, "hooks.json"), toAntigravityHooksJson(m.name, m.hooks));
     }
     if (hasHooksDir) {
       await copyDirLf(path.join(plugin.pluginDir, "hooks"), path.join(agDir, "hooks"));
+    }
+    if (hasAssetsDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "assets"), path.join(agDir, "assets"));
     }
     if (hasMcp) {
       await writeJsonLf(path.join(agDir, "mcp_config.json"), {
@@ -288,6 +298,9 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
     await writeJsonLf(path.join(ccDir, ".claude-plugin", "plugin.json"), ccManifest);
     if (hasHooksDir) {
       await copyDirLf(path.join(plugin.pluginDir, "hooks"), path.join(ccDir, "hooks"));
+    }
+    if (hasAssetsDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "assets"), path.join(ccDir, "assets"));
     }
     if (hasHooks) {
       await writeJsonLf(path.join(ccDir, "hooks", "hooks.json"), toClaudeHooksJson(m.hooks));
@@ -329,6 +342,12 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
     ].join("\n");
     await writeTextLf(path.join(curDir, ".cursor", "rules", `${m.name}.mdc`), mdcHeader);
     await compilePluginSkills(plugin, path.join(curDir, "skills"));
+    if (hasHooksDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "hooks"), path.join(curDir, "hooks"));
+    }
+    if (hasAssetsDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "assets"), path.join(curDir, "assets"));
+    }
     if (hasMcp) {
       await writeJsonLf(path.join(curDir, "mcp.json"), { mcpServers: m.mcpServers });
     }
@@ -361,6 +380,12 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
       }
     });
     await compilePluginSkills(plugin, path.join(codexDir, "skills"));
+    if (hasHooksDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "hooks"), path.join(codexDir, "hooks"));
+    }
+    if (hasAssetsDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "assets"), path.join(codexDir, "assets"));
+    }
     if (hasMcp) {
       await writeJsonLf(path.join(codexDir, ".mcp.json"), { mcpServers: m.mcpServers });
     }
@@ -381,6 +406,9 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
       contextFileName: "GEMINI.md",
       ...(hasMcp ? { mcpServers: m.mcpServers } : {})
     });
+    if (hasAssetsDir) {
+      await copyDirLf(path.join(plugin.pluginDir, "assets"), path.join(gemDir, "assets"));
+    }
     await compilePluginSkills(plugin, path.join(gemDir, ".agents", "skills"));
   }
 
@@ -415,6 +443,12 @@ export async function compileAll(rootDir: string, options: { clean?: boolean } =
       conflictsWith: p.manifest.conflictsWith,
       roles: p.manifest.roles,
       skills: p.manifest.skills.map((s) => s.name),
+      hookCount: p.manifest.hooks.length,
+      capabilities: {
+        humanApprovalRequired: p.manifest.capabilities.humanApprovalRequired,
+        externalNetworkEgress: p.manifest.capabilities.externalNetworkEgress,
+        readOnly: p.manifest.capabilities.readOnly ?? false
+      },
       source: p.relativePluginDir
     }))
   };

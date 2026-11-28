@@ -15,7 +15,8 @@
     "compile": "tsx packages/cli/src/cli.ts compile",
     "audit:skills": "tsx packages/cli/src/cli.ts audit",
     "eval:all": "tsx packages/cli/src/cli.ts eval",
-    "test": "pnpm typecheck && pnpm compile && pnpm audit:skills && pnpm eval:all"
+    "verify": "node scripts/verify-repo.mjs",
+    "test": "pnpm typecheck && pnpm build && pnpm compile && pnpm audit:skills && pnpm eval:all && pnpm verify"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../../schemas/evals.schema.json",
   "skill": "sitecore-xp-helix-maint",
-  "plugin": "dxc-sitecore-xp",
+  "plugin": "dxc-sitecore-legacy",
   "shouldTrigger": [
     "Fix cross-Feature Helix Foundation/Feature/Project dependency issues in our Sitecore XP 10.4.1 solution.",
     "Configure Solr 9.8.1 and .NET 8 Identity Server for Sitecore XP 10.4.1 with Unicorn, TDS, SCS, and SPE.",

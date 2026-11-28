@@ -13,7 +13,7 @@
     "OrderCloud"
   ],
   "conflictsWith": [
-    "dxc-sitecore-xp"
+    "dxc-sitecore-legacy"
   ],
   "roles": [
     "architect",

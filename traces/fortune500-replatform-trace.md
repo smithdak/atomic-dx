@@ -1,7 +1,7 @@
 # Enterprise Replatform Trace: Meridian Industrial Group (Anonymized Fortune 500)
 
 > **Profile:** Global B2B2C industrial manufacturer & distributor ($4.8B revenue, 18 locales, 65,000 SKUs, 3,100 B2B contract accounts)
-> **Scope:** Legacy monoliths (Sitecore XP 10.4, Optimizely CMS 12 + Find, Umbraco 13 backoffice portals) -> Composable Modern Spine (`atomic-dx` Role + Generation Packs)
+> **Scope:** Legacy monoliths (Sitecore XP / XM 9–10.4 via `sitecore-legacy` / `dxc-sitecore-legacy`, Optimizely CMS 12 + Find via `optimizely-legacy`, Umbraco 13 backoffice portals via `umbraco-legacy`) -> Composable Modern Spine (`atomic-dx` Role + Generation Packs)
 
 ## Executive Before / After Comparison
 
@@ -36,7 +36,7 @@
 ### Stage 4: Platform Implementation & Anti-Legacy Hook (`dxc-sitecore` / `dxc-optimizely` / `dxc-umbraco`)
 - **Before (Hallucination Cliff):** Without generation separation, coding agents routinely mixed Sitecore XP `net48` `Sitecore.Mvc` controllers into XM Cloud PRs, emitted `EPiServer.Find` queries against Optimizely CMS 13 SaaS Graph, and scaffolded AngularJS `package.manifest` files inside Umbraco 17 projects.
 - **With `atomic-dx`:**
-  - `atomic-dx detect` identified target project TFMs (`net10.0` vs `net48`/`net8.0`) and selected the strict modern Role Packs (`sitecore`, `optimizely`, `umbraco`) with mutual `conflictsWith` guards.
+  - `atomic-dx detect` identified target project TFMs (`net10.0` vs `net48`/`net8.0`), classifying legacy XP 10.4 estates into `sitecore-legacy` (`dxc-sitecore-legacy`) and greenfield targets into strict modern Role Packs (`sitecore`, `optimizely`, `umbraco`) with mutual `conflictsWith` guards.
   - **Anti-Legacy Hook Trace:** When an agent attempted to suggest an AngularJS `App_Plugins` controller during an Umbraco 17 Bellissima property-editor task, the plugin rule + hook intercepted the stale pattern and redirected immediately to Lit Web Components + `umbraco-package.json`.
   - Meanwhile, `dxc-migration-data` ran resumable SHA-256 DAM deduplication and ETL across 78,370 items (`99.98%` parity, `0` unresolved media links) and verified `118,400` 301 redirect rules (`0` loops, `0` chains).
 

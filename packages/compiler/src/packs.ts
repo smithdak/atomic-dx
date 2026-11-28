@@ -34,9 +34,9 @@ export const PACK_TEMPLATES: Omit<PackDefinition, "plugins">[] = [
     roles: ["architect", "dev", "frontend", "qa"]
   },
   {
-    id: "sitecore-xp",
-    displayName: "Sitecore XP 10.x (Legacy)",
-    description: "Legacy Sitecore XP 10.x (net48, MVC, Helix, JSS) maintenance and hardening.",
+    id: "sitecore-legacy",
+    displayName: "Sitecore Legacy (XP / XM 9–10.4)",
+    description: "Legacy Sitecore XP / XM 9–10.4 (net48, MVC, Helix, JSS) maintenance and hardening.",
     platform: "sitecore",
     generation: "legacy",
     roles: ["architect", "dev", "qa"]
@@ -142,7 +142,7 @@ function pluginMatchesPackByRule(plugin: DiscoveredPlugin, pack: Omit<PackDefini
   if (!sharesRole) return false;
 
   if (pack.id === "sitecore") return m.platform === "sitecore" && m.generation === "modern";
-  if (pack.id === "sitecore-xp") return m.platform === "sitecore" && m.generation === "legacy";
+  if (pack.id === "sitecore-legacy") return m.platform === "sitecore" && m.generation === "legacy";
   if (pack.id === "sitecore-migrate") {
     return m.platform === "sitecore" && m.roles.includes("migration");
   }

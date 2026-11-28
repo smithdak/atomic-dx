@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../../schemas/evals.schema.json",
   "skill": "sitecore-xp-eol-triage",
-  "plugin": "dxc-sitecore-xp",
+  "plugin": "dxc-sitecore-legacy",
   "shouldTrigger": [
     "Audit our Sitecore XP 10.1 net48 packages.config and csproj for December 31 2026 EOL risk and security posture.",
     "Run an evidence-backed EOL triage on our Sitecore XP 9.x and legacy JSS codebase.",

@@ -250,7 +250,7 @@ export async function detectProject(targetDir: string): Promise<DetectionResult>
       generation = "legacy";
       recommendedPack =
         platform === "sitecore"
-          ? "sitecore-xp"
+          ? "sitecore-legacy"
           : platform === "optimizely"
             ? "optimizely-legacy"
             : "umbraco-legacy";

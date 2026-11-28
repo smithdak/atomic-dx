@@ -95,7 +95,7 @@ async function main() {
   for (const pattern of LEGACY_PATTERNS) {
     if (pattern.regex.test(inspectedText)) {
       deny(
-        `Blocked legacy XP pattern "${pattern.name}" in modern SitecoreAI project (dxc-sitecore guard). ${pattern.advice}`
+        `Blocked legacy XP pattern "${pattern.name}" in modern SitecoreAI project (dxc-sitecore guard; switch to dxc-sitecore-legacy / sitecore-legacy pack for XP maintenance). ${pattern.advice}`
       );
       return;
     }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../../schemas/evals.schema.json",
   "skill": "sitecore-xp-helix-maint",
-  "plugin": "dxc-sitecore-xp",
+  "plugin": "dxc-sitecore-legacy",
   "drift": {
     "baselinePassAt1": 35,
     "currentPassAt1": 85,
@@ -20,7 +20,7 @@
       "prompt": "Run check-helix-layers.mjs --self-test against Sitecore XP fixture context to confirm unidirectional Helix layer enforcement.",
       "fixture": "benchmarks/fixtures/sitecore-xp-10-4",
       "verifier": {
-        "command": "node plugins/platforms/sitecore/dxc-sitecore-xp/skills/sitecore-xp-helix-maint/scripts/check-helix-layers.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4 --self-test",
+        "command": "node plugins/platforms/sitecore/dxc-sitecore-legacy/skills/sitecore-xp-helix-maint/scripts/check-helix-layers.mjs --fixture benchmarks/fixtures/sitecore-xp-10-4 --self-test",
         "expectedExitCode": 0,
         "expectedJsonFields": [
           "ok",

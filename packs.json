@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-28T17:15:08.937Z",
+  "generatedAt": "2026-11-28T17:29:02.723Z",
   "packCount": 16,
   "packs": [
     {
@@ -70,9 +70,9 @@
       ]
     },
     {
-      "id": "sitecore-xp",
-      "displayName": "Sitecore XP 10.x (Legacy)",
-      "description": "Legacy Sitecore XP 10.x (net48, MVC, Helix, JSS) maintenance and hardening.",
+      "id": "sitecore-legacy",
+      "displayName": "Sitecore Legacy (XP / XM 9–10.4)",
+      "description": "Legacy Sitecore XP / XM 9–10.4 (net48, MVC, Helix, JSS) maintenance and hardening.",
       "platform": "sitecore",
       "generation": "legacy",
       "roles": [
@@ -82,7 +82,7 @@
       ],
       "plugins": [
         "atomic-secops",
-        "dxc-sitecore-xp"
+        "dxc-sitecore-legacy"
       ]
     },
     {
@@ -99,7 +99,7 @@
       "plugins": [
         "atomic-secops",
         "dxc-migration-data",
-        "dxc-sitecore-xp"
+        "dxc-sitecore-legacy"
       ]
     },
     {
@@ -255,7 +255,7 @@
         "atomic-secops",
         "dxc-migration-data",
         "dxc-optimizely-legacy",
-        "dxc-sitecore-xp",
+        "dxc-sitecore-legacy",
         "dxc-umbraco-legacy"
       ]
     },

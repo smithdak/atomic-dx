@@ -2,12 +2,41 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+function printHelp() {
+  console.log(`Usage: validate-atomic-schema.mjs [--file <path> | --model <path>] [--sample] [--help]
+
+Validate an Atomic Design content model JSON file against schemas/atomic-content-model.schema.json.`);
+}
+
+function getFlagValue(args, flag) {
+  const eq = args.find((a) => a.startsWith(`${flag}=`));
+  if (eq) return { present: true, value: eq.slice(flag.length + 1) };
+  const idx = args.indexOf(flag);
+  if (idx === -1) return { present: false, value: null };
+  const next = args[idx + 1];
+  if (!next || next.startsWith('-')) return { present: true, value: '' };
+  return { present: true, value: next };
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  const idx = args.indexOf('--model');
-  const modelRel = idx !== -1 && args[idx + 1]
-    ? args[idx + 1]
-    : './plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/assets/sample-atomic-model.json';
+  if (args.includes('--help') || args.includes('-h')) {
+    printHelp();
+    return;
+  }
+
+  const fileFlag = getFlagValue(args, '--file');
+  const modelFlag = getFlagValue(args, '--model');
+  if ((fileFlag.present && !fileFlag.value) || (modelFlag.present && !modelFlag.value)) {
+    console.error(JSON.stringify({ ok: false, valid: false, error: 'Missing path argument for --file / --model' }, null, 2));
+    process.exitCode = 1;
+    return;
+  }
+
+  const modelRel =
+    !args.includes('--sample') && (fileFlag.value || modelFlag.value)
+      ? fileFlag.value || modelFlag.value
+      : './plugins/team/dxc-ux-design-systems/skills/atomic-design-to-schema/assets/sample-atomic-model.json';
 
   const schemaPath = path.resolve(process.cwd(), './schemas/atomic-content-model.schema.json');
   const modelPath = path.resolve(process.cwd(), modelRel);
@@ -68,6 +97,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(JSON.stringify({ ok: false, valid: false, error: err.message }));
+  console.error(JSON.stringify({ ok: false, valid: false, error: err.message }, null, 2));
   process.exitCode = 1;
 });
